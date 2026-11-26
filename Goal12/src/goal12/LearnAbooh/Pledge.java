@@ -16,7 +16,7 @@ public abstract class Pledge {
         this.description = description;
         this.category = category;
     }
-''
+
     public String getDescription() {
         return description;
     }
