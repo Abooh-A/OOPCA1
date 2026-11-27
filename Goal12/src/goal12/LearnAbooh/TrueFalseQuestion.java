@@ -24,10 +24,10 @@ public class TrueFalseQuestion extends Question {
 
     @Override
     public boolean checkAnswer(int selectedAnswer) {
-        if (selectedAnswer == 0) {
-            return true == correctAnswer;
+        if (selectedAnswer == 0) {//checking selected option is true
+            return true == correctAnswer;//checking if the correct answere is true
         } else {
-            return false == correctAnswer;
+            return false == correctAnswer; //checking if the correct answere is false
         }
     }
 }

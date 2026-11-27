@@ -27,14 +27,14 @@ public class Quiz {
     }
 
     public int getQuestionCount() {
-        return questionList.size();
+        return questionList.size(); //number of questions
     }
 
     public int getTotalPoints() {
         int totalPts = 0;
         for (Question question : questionList) {
             totalPts += question.getPoints();
-        }
+        }//calculating the total number of points a player could aquire
         return totalPts;
     }
 

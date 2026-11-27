@@ -8,7 +8,7 @@ package goal12.LearnAbooh;
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
-public abstract class Pledge {
+public abstract class Pledge implements FileSaveable {
 
     protected String description, category;
 
@@ -34,7 +34,5 @@ public abstract class Pledge {
     }
 
     public abstract String getSummary();
-
-    public abstract String toFileString();
 
 }
