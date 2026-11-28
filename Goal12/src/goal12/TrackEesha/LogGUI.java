@@ -14,7 +14,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 /**
  *
- * @author appsd
+ * @author Eesha Penkey
  */
 public class LogGUI extends javax.swing.JFrame {
     
@@ -22,13 +22,14 @@ public class LogGUI extends javax.swing.JFrame {
     /**
      * Creates new form LogGUI
      */
-    private final TrackManager manager;
-    private DefaultTableModel tableModel;
+    private final TrackManager manager;     // the shared list of entries
+    private DefaultTableModel tableModel;   // the data shown in the table
     
     public LogGUI() {
         this(TrackManager.getShared());
     }
     
+    //Used by the navbar and other screens (new LogGUI()); it hands over the shared manager.
     public LogGUI(TrackManager manager) {
         this.manager = manager;
         initComponents();
@@ -40,14 +41,15 @@ public class LogGUI extends javax.swing.JFrame {
     }
     private void setUpForm() {
         categoryCB.setModel(new DefaultComboBoxModel<>(TrackData.CATEGORIES));
-        updateItemTypes();
+        updateItemTypes(); // fill the item type box for the first category
 
+        // radio buttons in one group, so only one status can be picked at a time
         buttonGroup1.add(newRB);
         buttonGroup1.add(secondHandRB);
         buttonGroup1.add(discardedRB);
-        newRB.setSelected(true);
+        newRB.setSelected(true); // "new" is the default status
 
-        dateTF.setText(LocalDate.now().toString());
+        dateTF.setText(LocalDate.now().toString()); // today's date, format yyyy-mm-dd
 
         // table cannot be edited by typing in the cells
         tableModel = new DefaultTableModel(
@@ -59,19 +61,20 @@ public class LogGUI extends javax.swing.JFrame {
         };
         logTBL.setModel(tableModel);
         logTBL.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-
+        
+        // buttons that had no listener in the form: "e -> ..." means "when clicked, run this method
         addBTN.addActionListener(e -> enterEntry());
         searchBTN.addActionListener(e -> searchEntries());
         showAllBTN.addActionListener(e -> displayEntries());
     }
 
-    /** Item type list depends on the chosen category. */
+    //Item type list depends on the chosen category. 
     private void updateItemTypes() {
         String category = (String) categoryCB.getSelectedItem();
         itemTypeCB.setModel(new DefaultComboBoxModel<>(TrackData.getItemTypes(category)));
     }
 
-    /** Checks the weight and date fields; shows a message and returns false if wrong. */
+    //Checks the weight and date fields; shows a message and returns false if wrong. 
     private boolean validateInput() {
         try {
             double weight = Double.parseDouble(weightTF.getText().trim());
@@ -93,35 +96,40 @@ public class LogGUI extends javax.swing.JFrame {
             showError("Please enter the date as yyyy-mm-dd, e.g. 2026-11-20", dateTF);
             return false;
         }
-        return true;
+        return true; // both fields are fine
     }
-
+    
+    //Shows a warning dialog and puts the cursor back in the field with the mistake.
     private void showError(String message, javax.swing.JComponent field) {
         JOptionPane.showMessageDialog(this, message, "Check your input", JOptionPane.WARNING_MESSAGE);
         field.requestFocus();
     }
 
-    /** Add button: builds the right type of entry and stores it. */
+    //Add button: builds the right type of entry and stores it. 
     private void enterEntry() {
         if (!validateInput()) {
-            return;
+            return; // stop if the input is not valid
         }
+        // read the form (the fields were already checked, so parsing is safe here)
         String category = (String) categoryCB.getSelectedItem();
         String itemType = (String) itemTypeCB.getSelectedItem();
         double weight = Double.parseDouble(weightTF.getText().trim());
         LocalDate date = LocalDate.parse(dateTF.getText().trim());
         int id = manager.getNextId();
-
+        
+        // a LogEntry variable can hold any of the three child objects
         LogEntry entry;
         if (newRB.isSelected()) {
             entry = new NewPurchaseEntry(id, category, itemType, weight, date,
                     TrackData.isSingleUse(itemType));
         } else if (secondHandRB.isSelected()) {
+            // ask whether it was repaired (Yes) or just second-hand (No)
             int repaired = JOptionPane.showConfirmDialog(this, "Was this item repaired?",
                     "Second-hand / repaired", JOptionPane.YES_NO_OPTION);
             entry = new SecondHandEntry(id, category, itemType, weight, date,
                     repaired == JOptionPane.YES_OPTION);
         } else {
+            // discarded: ask for the reason from a list
             String reason = (String) JOptionPane.showInputDialog(this, "Why was it discarded?",
                     "Discarded", JOptionPane.QUESTION_MESSAGE, null,
                     TrackData.WASTE_REASONS, TrackData.WASTE_REASONS[0]);
@@ -132,32 +140,34 @@ public class LogGUI extends javax.swing.JFrame {
         }
 
         manager.addEntry(entry);
-        if (!manager.saveToFile()) {
+        if (!manager.saveToFile()) { // save to the file straight away
             JOptionPane.showMessageDialog(this, "The entry was added but could not be saved to file.",
                     "Save problem", JOptionPane.WARNING_MESSAGE);
         }
-        weightTF.setText("");
-        showEntries(manager.getEntries());
+        weightTF.setText(""); // clear the weight ready for the next entry
+        showEntries(manager.getEntries()); // refresh the table and totals
     }
 
-    /** Show all button. */
+    // Show all button. 
     private void displayEntries() {
         searchTF.setText("");
         showEntries(manager.getEntries());
     }
 
-    /** Fills the table with the given entries and refreshes the totals. */
+    // Fills the table with the given entries and refreshes the totals. 
     private void showEntries(ArrayList<LogEntry> list) {
-        tableModel.setRowCount(0);
+        tableModel.setRowCount(0); // remove old rows
         for (LogEntry entry : list) {
+            // one row per entry; column 0 is the id (used when deleting)
             tableModel.addRow(new Object[]{entry.getId(), entry.getCategory(), entry.getItemType(),
                 entry.getStatus(), entry.getDate(), String.format("%.2f", entry.getWeightKg())});
         }
+        // the totals are always for all entries, not just the ones shown
         totalsJL.setText(String.format("Footprint: %.1f kg | Waste: %.1f kg | Circularity: %.0f%%",
                 manager.getTotalFootprintKg(), manager.getTotalWasteKg(), manager.getCircularityPercent()));
     }
 
-    /** Search by category text, or by one date / a range ("2026-11-01 to 2026-11-20"). */
+    //Search by category text, or by one date / a range ("2026-11-01 to 2026-11-20"). 
     private void searchEntries() {
         String text = searchTF.getText().trim();
         if (text.isEmpty()) {
@@ -169,9 +179,11 @@ public class LogGUI extends javax.swing.JFrame {
             found = manager.searchByCategory(text);
         } else {
             try {
+                // split on "to" or a comma: one date gives 1 part, a range gives 2
                 String[] parts = text.split("\\s*(to|,)\\s*");
                 LocalDate from = LocalDate.parse(parts[0].trim());
                 LocalDate to = parts.length > 1 ? LocalDate.parse(parts[1].trim()) : from;
+                // more than 2 dates, or a start date after the end date, is not valid
                 if (parts.length > 2 || from.isAfter(to)) {
                     throw new DateTimeParseException("bad range", text, 0);
                 }
@@ -183,7 +195,7 @@ public class LogGUI extends javax.swing.JFrame {
                 return;
             }
         }
-        showEntries(found);
+        showEntries(found); // the table now shows only the matches
         if (found.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No entries found.");
         }
@@ -266,6 +278,7 @@ public class LogGUI extends javax.swing.JFrame {
         topPNL.add(headPNL, java.awt.BorderLayout.SOUTH);
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 102, 0));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("EESHA PENKEY");
         topPNL.add(jLabel2, java.awt.BorderLayout.CENTER);
