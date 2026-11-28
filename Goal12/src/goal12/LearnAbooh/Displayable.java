@@ -8,8 +8,8 @@ package goal12.LearnAbooh;
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
-public interface FileSaveable {
+public interface Displayable {
 
-    public abstract String toFileString();
+    public abstract String getDetails();
 
 }

@@ -8,7 +8,9 @@ package goal12.LearnAbooh;
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
-public abstract class Pledge implements FileSaveable {
+import java.io.Serializable;
+
+public abstract class Pledge implements Displayable, Serializable {
 
     protected String description, category;
 
@@ -32,7 +34,5 @@ public abstract class Pledge implements FileSaveable {
     public void setCategory(String category) {
         this.category = category;
     }
-
-    public abstract String getSummary();
 
 }

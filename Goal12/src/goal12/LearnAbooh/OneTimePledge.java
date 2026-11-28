@@ -8,8 +8,8 @@ package goal12.LearnAbooh;
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
-public class OneTimePledge extends Pledge{
-    
+public class OneTimePledge extends Pledge {
+
     private boolean completed;
     private String targetDate;
 
@@ -19,22 +19,17 @@ public class OneTimePledge extends Pledge{
         this.targetDate = targetDate;
     }
 
-
-    
-    public void markComplete(){
+    public void markComplete() {
         completed = true;
     }
-    
-    public boolean isCompleted(){
+
+    public boolean isCompleted() {
         return completed;
     }
     
-    public String getSummary(){
-        return ""+description+category+completed;//TODO
+    @Override
+    public String getDetails() {
+        return "Target Date: " + targetDate + " - " + ((completed) ? "Done" : "Not Done");
     }
-    
-    public String toFileString(){
-        return "";//TODO
-    }
-    
+
 }
