@@ -79,6 +79,26 @@ public class Player {
         return pledgeList.size();
     }
 
+    private boolean isValidIndex(int index) { //private variable to avoid repeatedly typing out checks
+        if (pledgeList.isEmpty() || index >= pledgeList.size() || index < 0) {
+            //checking if list is empty 
+            //checking searched pledge index is a valid number in the list
+            return false;
+        }
+        return true;
+    }
+
+    public boolean removePledge(int index) {
+        if (isValidIndex(index)) {
+            pledgeList.remove(index);
+            return true;//pledge removed
+        }
+    }
+
+    public void updatePledge(int index, Pledge pledge) {
+        pledgeList.get(index);
+    }
+
     public int findPledge(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
             return -1;//no input
