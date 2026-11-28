@@ -8,18 +8,20 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 /**
  *
- * @author appsd
+ * @author Eesha Penkey
  */
 public class BenchmarkGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BenchmarkGUI.class.getName());
-    private final TrackManager manager;
-    private final CommunityBenchmark community;
+    private final TrackManager manager;          // the same shared list the Log screen adds to
+    private final CommunityBenchmark community;  // community records read from the file
     
+    //Used by the navbar and other screens (new BenchmarkGUI()); it hands over the shared manager
     public BenchmarkGUI() {
-        this(TrackManager.getShared()); //Used by the other screens/navbar: shares one manager so data is kept
+        this(TrackManager.getShared()); 
     }
-    public BenchmarkGUI(TrackManager manager) { // why only manager
+    //The manager is passed in so both Track screens work on the same data.
+    public BenchmarkGUI(TrackManager manager) { 
         this.manager = manager;
         this.community = new CommunityBenchmark(); 
         initComponents();
@@ -27,34 +29,42 @@ public class BenchmarkGUI extends javax.swing.JFrame {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         benchmarkNavBTN.setEnabled(false);
-        categoryCB.setModel(new DefaultComboBoxModel<>(TrackData.BENCHMARK_CATEGORIES));// whats this
-        resultTA.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 14));//whats this
-        compareBTN.addActionListener(e -> runComparison());//whats with the e -> 
+        // fill the category box from TrackData so it uses the same names as the Log screen (plus "all categories")
+        categoryCB.setModel(new DefaultComboBoxModel<>(TrackData.BENCHMARK_CATEGORIES));
+        // fixed-width font so the columns of the comparison line up
+        resultTA.setFont(new java.awt.Font(java.awt.Font.MONOSPACED, java.awt.Font.PLAIN, 14));
+        // "e -> runComparison()" is a lambda: when the compare button is clicked, run that method
+        compareBTN.addActionListener(e -> runComparison());
     }
+    //Compare button: builds the user's record from the log and shows it next to the community average.
     private void runComparison() {
         int size = ((Number) householdSizeSP.getValue()).intValue();
         String category = readFilterChoice();
-
+        
+        // nothing logged yet, so there is nothing to compare
         if (manager.getEntryCount() == 0) {
             resultTA.setText("You have not logged anything yet. Add some entries in Log items first.");
             return;
         }
+        // a single category was chosen but nothing has been logged in it
         if (!TrackData.ALL_CATEGORIES.equals(category) && manager.searchByCategory(category).isEmpty()) {
             resultTA.setText("You have no logged entries in \"" + category + "\" yet.");
             return;
         }
+        // the user's own totals for that category, taken from the logged entries
         HouseholdRecord mine = new HouseholdRecord(size, category,
                 manager.getTotalFootprintKg(category),
                 manager.getTotalWasteKg(category),
                 manager.getCircularityPercent(category));
-        displayResult(community.compare(mine));
+        displayResult(community.compare(mine)); // community.compare builds the comparison text
     }
-
+    //Puts the text in the result box and scrolls back to the top.
     private void displayResult(String text) {
         resultTA.setText(text);
         resultTA.setCaretPosition(0);
     }
 
+    //The category currently selected in the combo box.
     private String readFilterChoice() {
         return (String) categoryCB.getSelectedItem();
     }
@@ -116,6 +126,7 @@ public class BenchmarkGUI extends javax.swing.JFrame {
         topPNL.add(headPNL, java.awt.BorderLayout.SOUTH);
 
         nameLB.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        nameLB.setForeground(new java.awt.Color(0, 102, 0));
         nameLB.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         nameLB.setText("EESHA PENKEY");
         topPNL.add(nameLB, java.awt.BorderLayout.CENTER);
@@ -163,7 +174,7 @@ public class BenchmarkGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_categoryCBActionPerformed
 
     private void logNavBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logNavBTNActionPerformed
-        // TODO add your handling code here:
+        //// open the Log screen and close this one
         new LogGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_logNavBTNActionPerformed
