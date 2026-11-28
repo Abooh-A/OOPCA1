@@ -26,10 +26,10 @@ public class OneTimePledge extends Pledge {
     public boolean isCompleted() {
         return completed;
     }
-    
+
     @Override
     public String getDetails() {
-        return "Target Date: " + targetDate + " - " + ((completed) ? "Done" : "Not Done");
+        return "Target Date: " + targetDate + " - " + ((completed) ? "Done" : "Not Done"); //shorthand if else https://www.w3schools.com/java/java_conditions_shorthand.asp
     }
 
 }
