@@ -38,7 +38,6 @@ public class Score implements Displayable, Serializable {
 
     public double getPercentage() {
         return ((double) points / (double) totalPoints) * 100;
-
     }
 
     @Override
