@@ -11,6 +11,7 @@ package goal12.LearnAbooh;
 import java.util.ArrayList;
 
 public class Player {
+
     private Details playerDetails;
     private ArrayList<Score> scoreList;
     private int attemptCount;
@@ -23,6 +24,11 @@ public class Player {
         pledgeList = new ArrayList<Pledge>();
     }
 
+    public Details getPlayerDetails() {
+        return playerDetails;
+    }
+
+    //Score relevant methods
     public ArrayList<Score> getScoreList() {
         return scoreList;
     }
@@ -31,41 +37,68 @@ public class Player {
         return attemptCount;
     }
 
+    public void addScore(Score score) {
+        scoreList.add(score);
+        attemptCount += 1;
+    }
+
+    public double findScoreByAttempt(int attemptNo) {
+        for (Score score : scoreList) {//for-each loop
+            if (score.getAttemptNo() == attemptNo) {
+                return score.getPercentage();
+            }
+        }
+        return -1;
+    }
+
+    public Score getBestScore() {
+        if (scoreList.size() == 0) {
+            return null;
+        }
+        Score bestScore = scoreList.get(0);
+        double bestScorePercent = bestScore.getPercentage();
+        for (Score score : scoreList) {
+            if (score.getPercentage() > bestScorePercent) {
+                bestScore = score;
+                bestScorePercent = score.getPercentage();
+            }
+        }
+        return bestScore;
+    }
+
+    //Pledge relevant methods
     public ArrayList<Pledge> getPledgeList() {
         return pledgeList;
     }
 
-    public Details getPlayerDetails() {
-        return playerDetails;
+    public void addPledge(Pledge pledge) {
+        pledgeList.add(pledge);
     }
-    
-    public boolean removeScoreByAttempt(int attemptNo){
-        scoreList.remove(attemptNo-1);
-        return true;
+
+    public int getPledgeCount() {
+        return pledgeList.size();
     }
-    
-    public double findScoreByAttempt(int attemptNo){
-        return scoreList.get(attemptNo-1).getPercentage();
-    }
-    
-    public String getBestScore(){
-        if (scoreList.size() == 0){
-            return "You have not made any attempts";
+
+    public int findPledge(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return -1;//no input
         }
-        double bestScore = findScoreByAttempt(0);
-        int bestScoreIndex = 0;
-        for (int i = 0; i < scoreList.size(); i++) {
-            double currentScore = findScoreByAttempt(i);
-            if (currentScore > bestScore){
-                bestScore = currentScore;
-                bestScoreIndex = i;
+        if (pledgeList.isEmpty()) {
+            return -2;//no pledges
+        }
+
+        keyword = keyword.toLowerCase().trim();
+
+        for (int i = 0; i < pledgeList.size(); i++) {
+            Pledge currentPledge = pledgeList.get(i);
+            if (currentPledge != null && currentPledge.getDescription() != null) {
+                if (currentPledge.getDescription().toLowerCase().contains(keyword)) {
+                    return i;
+                }
             }
         }
-        return String.format("Your best Score was Attempt Number %d with a score of (%.2f%%)", (bestScoreIndex+1), bestScore) ;
-        //string format https://www.w3schools.com/java/ref_string_format.asp
+
+        return -3;//not found
     }
-    
-    
-    
-    
+
 }

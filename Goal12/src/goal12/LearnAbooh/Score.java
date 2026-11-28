@@ -44,6 +44,7 @@ public class Score implements Displayable, Serializable {
     public String getDetails() {
         if (totalPoints != 0) {
             return String.format("Attempt Number: %d - Score: %d/%d (%.2f%%)", attemptNo, points, totalPoints, getPercentage());
+            //string format https://www.w3schools.com/java/ref_string_format.asp
         } else {
             return "Quiz Generation Error - Please try again";
         }
