@@ -79,7 +79,7 @@ public class Player {
         return pledgeList.size();
     }
 
-    private boolean isValidIndex(int index) { //private variable to avoid repeatedly typing out checks
+    private boolean isValidIndex(int index) { //private method to avoid repeatedly typing out checks
         if (pledgeList.isEmpty() || index >= pledgeList.size() || index < 0) {
             //checking if list is empty 
             //checking searched pledge index is a valid number in the list
@@ -96,8 +96,12 @@ public class Player {
         return false;
     }
 
-    public void updatePledge(int index, Pledge pledge) {
-        pledgeList.get(index);
+    public boolean updatePledge(int index, Pledge pledge) {
+        if (isValidIndex(index)) {
+            pledgeList.set(index, pledge);
+            return true;//pledge updated
+        }
+        return false;
     }
 
     public int findPledge(String keyword) {
