@@ -93,6 +93,7 @@ public class Player {
             pledgeList.remove(index);
             return true;//pledge removed
         }
+        return false;
     }
 
     public void updatePledge(int index, Pledge pledge) {
