@@ -6,7 +6,7 @@ package goal12.TrackEesha;
 
 /**
  *
- * @author appsd
+ * @author Eesha Penkey
  */
 public class TrackMenuGUI extends javax.swing.JFrame {
     
