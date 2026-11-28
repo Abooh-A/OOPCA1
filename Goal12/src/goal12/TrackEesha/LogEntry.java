@@ -10,12 +10,14 @@ import java.time.LocalDate;
  */
 public abstract class LogEntry {
 
-    protected int id;
-    protected String category;
-    protected String itemType;
-    protected double weightKg;
-    protected LocalDate date;
+    // protected so the child classes can use them directly
+    protected int id;              // unique number, used to find the entry when deleting
+    protected String category;     // e.g. food
+    protected String itemType;     // e.g. produce
+    protected double weightKg;     // weight in kg
+    protected LocalDate date;      // date of the purchase/disposal
 
+    // protected constructor: only the child classes call it (through super)
     protected LogEntry(int id, String category, String itemType, double weightKg, LocalDate date) {
         this.id = id;
         this.category = category;
@@ -23,7 +25,8 @@ public abstract class LogEntry {
         this.weightKg = weightKg;
         this.date = date;
     }
-
+    
+    // getters (the fields are protected, so other classes read them through these)
     public int getId() { return id; } // get unique id
     public String getCategory() { return category; } // category per entry
     public String getItemType() { return itemType; } // specific item type
