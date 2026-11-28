@@ -9,18 +9,25 @@ package goal12.TrackEesha;
  * @author Eesha Penkey <your.name at your.org>
  */
 public class TrackData {
+    // text used for "no category filter" in the totals and in the benchmark
     public static final String ALL_CATEGORIES = "all categories";
+    
+    // categories offered on the log screen
     public static final String[] CATEGORIES = {
         "food", "electronics", "clothing", "furniture", "plastic", "chemicals", "metals"
     };
+        
+    // categories offered on the benchmark screen: the same list plus "all categories"
     public static final String[] BENCHMARK_CATEGORIES = {
         "food", "electronics", "clothing", "furniture", "plastic", "chemicals", "metals", ALL_CATEGORIES
     };
+    
+    // reasons offered in the dialog when an item is logged as discarded
     public static final String[] WASTE_REASONS = {"broken", "unwanted", "expired / spoiled", "packaging"};
 
     private TrackData() { }
 
-    /** Item types offered for a category. */
+    // Item types offered for a category. 
     public static String[] getItemTypes(String category) {
         if ("electronics".equals(category)) {
             return new String[]{"phone", "laptop", "small appliance", "accessories"};
@@ -35,10 +42,12 @@ public class TrackData {
         } else if ("metals".equals(category)){
             return new String[]{"cans / tins", "foil / trays", "scrap metal / tools", "cookware"};
         }
+        
+    // anything else is food (the first category, so it is also the default)
         return new String[]{"produce", "meat/dairy", "bakery", "packaged goods"};
     }
 
-    /** Packaged goods and packaging are treated as single-use items. */
+    //Packaged goods and packaging are treated as single-use items. 
     public static boolean isSingleUse(String itemType) {
         return "packaged goods".equals(itemType)
             || "food packaging".equals(itemType)
