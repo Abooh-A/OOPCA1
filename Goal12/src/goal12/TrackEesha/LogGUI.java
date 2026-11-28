@@ -390,7 +390,7 @@ public class LogGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_weightTFActionPerformed
 
     private void categoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryCBActionPerformed
-        // TODO add your handling code here:
+        // when the category changes, refill the item type box with that category's items
         updateItemTypes();
     }//GEN-LAST:event_categoryCBActionPerformed
 
@@ -404,17 +404,17 @@ public class LogGUI extends javax.swing.JFrame {
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        int row = logTBL.getSelectedRow();
+        int row = logTBL.getSelectedRow(); // -1 means no row is selected
         if (row == -1) {
             JOptionPane.showMessageDialog(this, "Select an entry in the table to delete.");
             return;
         }
-        int id = (Integer) tableModel.getValueAt(row, 0);
+        int id = (Integer) tableModel.getValueAt(row, 0); // column 0 holds the entry id
         int sure = JOptionPane.showConfirmDialog(this, "Delete entry " + id + "?",
                 "Confirm delete", JOptionPane.YES_NO_OPTION);
         if (sure == JOptionPane.YES_OPTION) {
-            manager.deleteEntry(id);
-            manager.saveToFile();
+            manager.deleteEntry(id); // remove it from the list
+            manager.saveToFile(); // update the file too
             showEntries(manager.getEntries());
         }
     }//GEN-LAST:event_deleteBTNActionPerformed
