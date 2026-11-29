@@ -5,6 +5,7 @@
 package goal12.LearnAbooh;
 
 import javax.swing.JOptionPane;
+import javax.swing.JRadioButton;
 
 /**
  *
@@ -123,6 +124,7 @@ public class QuizGUI extends javax.swing.JFrame {
 
         nextBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         nextBTN.setText("Next Question");
+        nextBTN.addActionListener(this::nextBTNActionPerformed);
 
         javax.swing.GroupLayout quizPNLLayout = new javax.swing.GroupLayout(quizPNL);
         quizPNL.setLayout(quizPNLLayout);
@@ -220,6 +222,46 @@ public class QuizGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_viewScoresBTNActionPerformed
 
+    private void nextBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBTNActionPerformed
+        // TODO add your handling code here:
+        JRadioButton[] buttons = {option1RB, option2RB, option3RB, option4RB};
+        int selected = -1;
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i].isVisible() && buttons[i].isSelected()) {
+                selected = i;
+                break;
+            }
+        }
+
+        if (selected == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an answer");
+            return;
+        }
+
+        Question currentQuestion = quiz.getQuestion(currentIndex);
+        if (currentQuestion.checkAnswer(selected)) {
+            runningScore += currentQuestion.getPoints();
+        }
+
+        currentIndex++;
+        quizPB.setValue(currentIndex);
+
+        if (currentIndex < quiz.getQuestionCount()) {
+            showQuestion();
+        } else {
+            Score score = new Score(runningScore, quiz.getTotalPoints(), currentPlayer.getAttemptCount() + 1);
+            currentPlayer.addScore(score);
+
+            JOptionPane.showMessageDialog(this, score.getDetails());
+
+            currentIndex = 0;
+            runningScore = 0;
+            quizPB.setValue(currentIndex);
+            showQuestion();
+        }
+    }//GEN-LAST:event_nextBTNActionPerformed
+
     private void buildQuiz() {
         quiz = new Quiz();
         String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
@@ -231,6 +273,29 @@ public class QuizGUI extends javax.swing.JFrame {
             nextBTN.setEnabled(false);
             return;
         }
+        quizPB.setMaximum(quiz.getQuestionCount());
+        showQuestion();
+    }
+
+    private void showQuestion() {
+        Question question = quiz.getQuestion(currentIndex);
+
+        questionLBL.setText("<html>" + question.getText() + "</html>");//https://stackoverflow.com/questions/2420742/make-a-jlabel-wrap-its-text-by-setting-a-max-width
+
+        String[] options = question.getOptions();
+        JRadioButton[] buttons = {option1RB, option2RB, option3RB, option4RB};
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (options != null && i < options.length) {
+                buttons[i].setText(options[i]);
+                buttons[i].setVisible(true);
+            } else {
+                buttons[i].setText("");
+                buttons[i].setVisible(false);
+            }
+        }
+
+        answersBtnG.clearSelection();
     }
 
     /**
