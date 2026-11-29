@@ -463,7 +463,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         saveListBTN.addActionListener(this::saveListBTNActionPerformed);
 
         downloadFileBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        downloadFileBTN.setText("Download as a File");
+        downloadFileBTN.setText("Download txt File");
         downloadFileBTN.addActionListener(this::downloadFileBTNActionPerformed);
 
         listMsgLBL.setFont(new java.awt.Font("Helvetica Neue", 2, 13)); // NOI18N
@@ -758,12 +758,13 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        if( (typeWasteCB.getSelectedIndex() > 0) && ( (placesDisplayTBL.getSelectedRow()>-1) || (!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)) )){
+        if( (typeWasteCB.getSelectedIndex() > 0) && ( ((placesDisplayTBL.getSelectedRow()>-1) || userInfo.getDistrict().equals("0")) )){
             
             Recycle tempR = new Recycle();
                
-            if(typeWasteCB.getSelectedIndex()==5){
-                tempR = (Deposit) drsResults;
+            if(typeWasteCB.getSelectedIndex()==5){   
+                //if(!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)){
+                    tempR = (Deposit) drsResults;
             }
 
             tempR.setWasteType(typeWasteCB.getItemAt(typeWasteCB.getSelectedIndex()));
