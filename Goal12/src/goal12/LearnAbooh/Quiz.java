@@ -5,6 +5,7 @@
 package goal12.LearnAbooh;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  *
@@ -36,6 +37,19 @@ public class Quiz {
             totalPts += question.getPoints();
         }//calculating the total number of points a player could aquire
         return totalPts;
+    }
+
+    public void shuffleAndLimit(int max) {
+        //setting max num of questions and shuffling chosen questions to avoid xtra long quizes
+        if (questionList == null || max < 0) {
+            return;
+        }
+
+        Collections.shuffle(questionList); //https://www.geeksforgeeks.org/java/collections-shuffle-method-in-java-with-examples/
+
+        while (questionList.size() > max) {
+            questionList.remove(questionList.size() - 1);
+        }
     }
 
 }
