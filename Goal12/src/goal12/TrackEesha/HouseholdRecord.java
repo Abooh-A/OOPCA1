@@ -6,7 +6,7 @@ package goal12.TrackEesha;
 
 /**
  *
- * @author Eesha Penkey <your.name at your.org>
+ * @author Eesha Penkey
  */
 public class HouseholdRecord {
 

@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 /**
  *
- * @author Eesha Penkey <your.name at your.org>
+ * @author Eesha Penkey
  */
 public class NewPurchaseEntry extends LogEntry {
     // single-use items count for 25% more material than their weight

@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 /**
  *
- * @author Eesha Penkey <your.name at your.org>
+ * @author Eesha Penkey 
  */
 public class DiscardedEntry extends LogEntry {
 

@@ -13,7 +13,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Eesha Penkey <your.name at your.org>
+ * @author Eesha Penkey 
  */
 public class CommunityBenchmark {
     private static final String COMMUNITY_FILE = "community_benchmark.txt";

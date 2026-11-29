@@ -33,6 +33,7 @@ public class LogGUI extends javax.swing.JFrame {
     public LogGUI(TrackManager manager) {
         this.manager = manager;
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(900, 700);
         logNavBTN.setEnabled(false);
         setLocationRelativeTo(null);

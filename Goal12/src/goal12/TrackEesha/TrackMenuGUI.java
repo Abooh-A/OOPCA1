@@ -17,6 +17,7 @@ public class TrackMenuGUI extends javax.swing.JFrame {
      */
     public TrackMenuGUI() {
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setSize(900, 700);
         setLocationRelativeTo(null);
     }

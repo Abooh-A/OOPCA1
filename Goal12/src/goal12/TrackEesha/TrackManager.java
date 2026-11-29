@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Eesha Penkey <your.name at your.org>
+ * @author Eesha Penkey
  */
 public class TrackManager {
     // file the entries are saved to (created in the project folder)
