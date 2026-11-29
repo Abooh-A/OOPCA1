@@ -8,6 +8,7 @@ import java.awt.Color;
 import java.awt.Font;
 import javax.swing.JLabel;
 import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
 /**
@@ -15,31 +16,34 @@ import javax.swing.table.JTableHeader;
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
 public class PledgeGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PledgeGUI.class.getName());
     // JDateChooserhttps://www.youtube.com/watch?v=LxV4h4if9Cc
     /**
      * Creates new form PledgeGUI
      */
     private Player currentPlayer;
+
     public PledgeGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        
+
         JTableHeader pledgeHeader = pledgeTBL.getTableHeader();
         pledgeHeader.setFont(pledgeHeader.getFont().deriveFont(Font.BOLD, 20f));
-        pledgeHeader.setBackground(new Color(0,102,204));
+        pledgeHeader.setBackground(new Color(0, 102, 204));
         pledgeHeader.setForeground(Color.white);
 
         DefaultTableCellRenderer pledgeHeaderTableCellRenderer = (DefaultTableCellRenderer) pledgeHeader.getDefaultRenderer();
         pledgeHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
     }
+
     public PledgeGUI(Player currentPlayer) {
         this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
         this.currentPlayer = currentPlayer;
         learnNavbar.setPlayer(currentPlayer);
+        refreshTable();
     }
 
     /**
@@ -312,7 +316,23 @@ public class PledgeGUI extends javax.swing.JFrame {
     private void searchPlgTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchPlgTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchPlgTFActionPerformed
+    
+    private void refreshTable() {
+        //Clear out table 
+        //code snippet based on: https://ateraimemo.com/en/Swing/ClearTable.html
+        DefaultTableModel model = (DefaultTableModel) pledgeTBL.getModel(); //casting table to DefaultTableModel type
+        model.setRowCount(0);
 
+        for (Pledge pledge : currentPlayer.getPledgeList()) {//for-each loop repopulting the table
+            model.addRow(new Object[]{
+                pledge.getDescription(),
+                pledge.getCategory(),
+                pledge.getType(),
+                pledge.getDetails()
+            });
+        }
+    }
+    
     private void newPledgeTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newPledgeTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_newPledgeTFActionPerformed
