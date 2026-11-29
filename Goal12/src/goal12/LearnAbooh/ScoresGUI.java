@@ -145,7 +145,16 @@ public class ScoresGUI extends javax.swing.JFrame {
         searchBTN.setText("Search Quiz Attempt");
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
-        searchTF.setText("search");
+        searchTF.setForeground(java.awt.Color.gray);
+        searchTF.setText("Enter search number");
+        searchTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                searchTFFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                searchTFFocusLost(evt);
+            }
+        });
         searchTF.addActionListener(this::searchTFActionPerformed);
 
         javax.swing.GroupLayout controlPNLLayout = new javax.swing.GroupLayout(controlPNL);
@@ -227,6 +236,22 @@ public class ScoresGUI extends javax.swing.JFrame {
     private void searchTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchTFActionPerformed
+
+    private void searchTFFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchTFFocusGained
+        // TODO add your handling code here:
+        if ("Enter search number".equalsIgnoreCase(searchTF.getText())) {//ignoring case just in case but should work with standard .equals as default txt is exact
+            searchTF.setText("");
+            searchTF.setForeground(Color.black);//changing the colour so user text looks normal not greyed
+        }
+    }//GEN-LAST:event_searchTFFocusGained
+
+    private void searchTFFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchTFFocusLost
+        // TODO add your handling code here:
+        if (searchTF.getText().trim().isEmpty()) { //refilling the default text in case user didnt type anything
+            searchTF.setText("Enter search number");
+            searchTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_searchTFFocusLost
     private void refreshTable() {
         DefaultTableModel model = (DefaultTableModel) scoresTBL.getModel();
 

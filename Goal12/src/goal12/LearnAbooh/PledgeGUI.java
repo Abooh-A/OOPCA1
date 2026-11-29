@@ -40,6 +40,11 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         DefaultTableCellRenderer pledgeHeaderTableCellRenderer = (DefaultTableCellRenderer) pledgeHeader.getDefaultRenderer();
         pledgeHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+        
+        targetDateLBL.setVisible(true);
+        targetDateDC.setVisible(true);
+        frequencyLBL.setVisible(false);
+        frequencyCB.setVisible(false);
 
     }
 
@@ -157,6 +162,7 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         typeBG.add(ongoingPlgRB);
         ongoingPlgRB.setText("Ongoing Pledge");
+        ongoingPlgRB.addActionListener(this::ongoingPlgRBActionPerformed);
 
         createBTN.setText("Create Pledge");
         createBTN.addActionListener(this::createBTNActionPerformed);
@@ -200,6 +206,7 @@ public class PledgeGUI extends javax.swing.JFrame {
         typeBG.add(oneTimePlgRB);
         oneTimePlgRB.setSelected(true);
         oneTimePlgRB.setText("One Time Pledge");
+        oneTimePlgRB.addActionListener(this::oneTimePlgRBActionPerformed);
 
         categoryCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Waste", "Food", "Energy", "Transport", "Shopping" }));
         categoryCB.addActionListener(this::categoryCBActionPerformed);
@@ -583,6 +590,22 @@ public class PledgeGUI extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Please select a pledge to update");
         }
     }//GEN-LAST:event_updateBTNActionPerformed
+
+    private void oneTimePlgRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_oneTimePlgRBActionPerformed
+        // TODO add your handling code here:
+        targetDateLBL.setVisible(true);
+        targetDateDC.setVisible(true);
+        frequencyLBL.setVisible(false);
+        frequencyCB.setVisible(false);
+    }//GEN-LAST:event_oneTimePlgRBActionPerformed
+
+    private void ongoingPlgRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ongoingPlgRBActionPerformed
+        // TODO add your handling code here:
+        targetDateLBL.setVisible(false);
+        targetDateDC.setVisible(false);
+        frequencyLBL.setVisible(true);
+        frequencyCB.setVisible(true);
+    }//GEN-LAST:event_ongoingPlgRBActionPerformed
 
     /**
      * @param args the command line arguments
