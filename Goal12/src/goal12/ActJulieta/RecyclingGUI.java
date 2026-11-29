@@ -127,7 +127,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         listModel.clear();
 
         for (Recycle r : listRecycle) {
-            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") +  "<br> -------- </div></html>");
+            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") +  "<br> \n-------- </div></html>");
         }
     }
     
@@ -659,9 +659,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
         // TODO add your handling code here:
 
         if(!userInfo.getListRecycle().isEmpty()) {
-            userInfo.saveListTxt(listTitleTF.getText());
+            //userInfo.saveListTxt(listTitleTF.getText());
             
-            listMsgLBL.setText("Your list's been saved in a txt file");
+            listMsgLBL.setText(userInfo.saveListTxt(listTitleTF.getText()));
+        }else{
+            listMsgLBL.setText("Your list is empty.");
         }
     }//GEN-LAST:event_downloadFileBTNActionPerformed
 
@@ -805,9 +807,9 @@ public class RecyclingGUI extends javax.swing.JPanel {
         // TODO add your handling code here:
         
         if(!userInfo.getListRecycle().isEmpty()) {
-            userInfo.saveListDat(listTitleTF.getText());
+            //userInfo.saveListDat(listTitleTF.getText());
             
-            listMsgLBL.setText("Your list's been saved as .dat file");
+            listMsgLBL.setText(userInfo.saveListDat(listTitleTF.getText()));
         }else{
             listMsgLBL.setText("Your list is empty. Cannot be saved");
         }
