@@ -96,14 +96,6 @@ public class Player {
         return false;
     }
 
-    public boolean updatePledge(int index, Pledge pledge) {
-        if (isValidIndex(index)) {
-            pledgeList.set(index, pledge);
-            return true;//pledge updated
-        }
-        return false;
-    }
-
     public int findPledge(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) {
             return -1;//no input

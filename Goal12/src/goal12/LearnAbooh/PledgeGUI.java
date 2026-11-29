@@ -458,8 +458,19 @@ public class PledgeGUI extends javax.swing.JFrame {
                                 frequencies,
                                 ((OngoingPledge) selectedPledge).getFrequency()//casting to ongoing pledge object
                         );
-                        if (newFrequency != null) {
+                        if (newFrequency != null && !newFrequency.equals(((OngoingPledge) selectedPledge).getFrequency())) {
+
+                            int result = JOptionPane.showConfirmDialog(
+                                    null,
+                                    "Would you like your length kept to reset to 0? ",
+                                    "Edit Frequency",
+                                    JOptionPane.YES_NO_OPTION
+                            );
+                            if (result == JOptionPane.YES_OPTION) {
+                                ((OngoingPledge) selectedPledge).resetLengthKept();
+                            }
                             ((OngoingPledge) selectedPledge).setFrequency(newFrequency);
+
                         }
                     }
                     break;

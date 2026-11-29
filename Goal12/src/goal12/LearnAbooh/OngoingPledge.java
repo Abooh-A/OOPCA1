@@ -26,6 +26,10 @@ public class OngoingPledge extends Pledge {
     public int getLengthKept() {
         return lengthKept;
     }
+    
+    public void resetLengthKept() {
+        lengthKept = 0;
+    }
 
     public String getFrequency() {
         return frequency;

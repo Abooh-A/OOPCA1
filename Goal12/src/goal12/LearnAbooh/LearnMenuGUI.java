@@ -30,6 +30,10 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         if (savedPlayer != null) {
             currentPlayer = savedPlayer;
             welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
+            
+            quizBTN.setEnabled(true);
+            pledgeBTN.setEnabled(true);
+            viewScoresBTN.setEnabled(true);
         }
     }
 
@@ -116,6 +120,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         quizBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         quizBTN.setText("QUIZ");
+        quizBTN.setEnabled(false);
         quizBTN.setMaximumSize(new java.awt.Dimension(193, 35));
         quizBTN.setMinimumSize(new java.awt.Dimension(193, 35));
         quizBTN.setPreferredSize(new java.awt.Dimension(193, 35));
@@ -124,6 +129,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         pledgeBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         pledgeBTN.setText("PLEDGE");
+        pledgeBTN.setEnabled(false);
         pledgeBTN.setMaximumSize(new java.awt.Dimension(193, 35));
         pledgeBTN.setMinimumSize(new java.awt.Dimension(193, 35));
         pledgeBTN.setPreferredSize(new java.awt.Dimension(193, 35));
@@ -137,6 +143,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         viewScoresBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         viewScoresBTN.setText("VIEW SCORES");
+        viewScoresBTN.setEnabled(false);
         viewScoresBTN.addActionListener(this::viewScoresBTNActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridy = 4;
@@ -222,6 +229,9 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         fm.loadScores(savedPlayer);
 
         welcomeMsgLBL.setText("Welcome, " + username);//https://www.geeksforgeeks.org/java/jlabel-java-swing/
+        quizBTN.setEnabled(true);
+        pledgeBTN.setEnabled(true);
+        viewScoresBTN.setEnabled(true);
     }//GEN-LAST:event_submitBTNActionPerformed
 
     private void viewScoresBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewScoresBTNActionPerformed
