@@ -251,7 +251,7 @@
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" max="-2" attributes="0"/>
                       <Component id="newPledgeTF" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="oneTimePlgRB" min="-2" max="-2" attributes="0"/>
@@ -308,9 +308,14 @@
             </Component>
             <Component class="javax.swing.JTextField" name="searchPlgTF">
               <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="80" green="80" id="gray" palette="1" red="80" type="palette"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Enter pledge to search"/>
               </Properties>
               <Events>
+                <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="searchPlgTFFocusGained"/>
+                <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="searchPlgTFFocusLost"/>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchPlgTFActionPerformed"/>
               </Events>
             </Component>
@@ -326,6 +331,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Delete Pledge"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deletePlgBTNActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="updateBTN">
               <Properties>
@@ -336,6 +344,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search Pledge"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchBTNActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="newPledgeTF">
               <Properties>

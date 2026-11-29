@@ -160,17 +160,28 @@ public class PledgeGUI extends javax.swing.JFrame {
         createBTN.setText("Create Pledge");
         createBTN.addActionListener(this::createBTNActionPerformed);
 
+        searchPlgTF.setForeground(java.awt.Color.gray);
         searchPlgTF.setText("Enter pledge to search");
+        searchPlgTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                searchPlgTFFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                searchPlgTFFocusLost(evt);
+            }
+        });
         searchPlgTF.addActionListener(this::searchPlgTFActionPerformed);
 
         editPlgBTN.setText("Edit Pledge");
         editPlgBTN.addActionListener(this::editPlgBTNActionPerformed);
 
         deletePlgBTN.setText("Delete Pledge");
+        deletePlgBTN.addActionListener(this::deletePlgBTNActionPerformed);
 
         updateBTN.setText("Update Progress");
 
         searchBTN.setText("Search Pledge");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
 
         newPledgeTF.setForeground(java.awt.Color.gray);
         newPledgeTF.setText("New Pledge");
@@ -248,7 +259,7 @@ public class PledgeGUI extends javax.swing.JFrame {
         controlsPNLLayout.setVerticalGroup(
             controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(controlsPNLLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
+                .addContainerGap()
                 .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(oneTimePlgRB)
@@ -398,6 +409,72 @@ public class PledgeGUI extends javax.swing.JFrame {
             newPledgeTF.setForeground(Color.gray);//changing colour back so default txt is greyed
         }
     }//GEN-LAST:event_newPledgeTFFocusLost
+
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+        if (searchPlgTF.getText().trim().equals("") || searchPlgTF.getText().trim().equals("Enter pledge to search")) {//incase nothing is typed in or just a " " space is left
+            JOptionPane.showMessageDialog(null, "Please enter a pledge to search");
+        } else {
+            String searchKeyword = searchPlgTF.getText().trim();
+            int foundIndex = currentPlayer.findPledge(searchKeyword);
+            if (foundIndex >= 0) {
+                pledgeTBL.setRowSelectionInterval(foundIndex, foundIndex);
+                pledgeTBL.scrollRectToVisible(pledgeTBL.getCellRect(foundIndex, 0, true));
+                return;
+            }//better to check in advance before switch for the rest
+            switch (foundIndex) {
+                case -1:
+                    JOptionPane.showMessageDialog(null, "Please enter a pledge to search"); //should never happen due to first check
+                    break;
+                case -2:
+                    JOptionPane.showMessageDialog(null, "There are currently no pledges.\nPlease make a pledge.\nHelp save our Planet!!");
+                    break;
+                case -3:
+                    JOptionPane.showMessageDialog(null, "Pledge not found.");
+                    break;
+                //no default as no other cases possible
+            }
+        }
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void searchPlgTFFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchPlgTFFocusGained
+        // TODO add your handling code here:
+        if ("Enter pledge to search".equalsIgnoreCase(searchPlgTF.getText())) {//ignoring case just in case but should work with standard .equals as default txt is exact
+            searchPlgTF.setText("");
+            searchPlgTF.setForeground(Color.black);//changing the colour so user text looks normal not greyed
+        }
+    }//GEN-LAST:event_searchPlgTFFocusGained
+
+    private void searchPlgTFFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchPlgTFFocusLost
+        // TODO add your handling code here:
+        if (searchPlgTF.getText().trim().isEmpty()) { //refilling the default text in case user didnt type anything
+            searchPlgTF.setText("Enter pledge to search");
+            searchPlgTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_searchPlgTFFocusLost
+
+    private void deletePlgBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletePlgBTNActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            String deletedPledge = currentPlayer.getPledgeList().get(selectedRow).getDescription();//retrieving the desctription of the pledge being deleted
+            //confirming deletion //https://www.tutorialspoint.com/swingexamples/show_confirm_dialog_with_yesno.htm
+            int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete the pledge: " + deletedPledge, "Delete Pledge", JOptionPane.YES_NO_OPTION);
+
+            if (result == JOptionPane.YES_OPTION) {
+                currentPlayer.removePledge(selectedRow);
+                refreshTable();
+                JOptionPane.showMessageDialog(null, "The Pledge: " + deletedPledge + "\nHas been deleted succesfully.");
+                
+            } else if (result == JOptionPane.NO_OPTION) {
+                return;
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to delete");
+        }
+
+    }//GEN-LAST:event_deletePlgBTNActionPerformed
 
     /**
      * @param args the command line arguments
