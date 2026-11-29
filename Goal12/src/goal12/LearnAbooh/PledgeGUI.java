@@ -17,7 +17,7 @@ import javax.swing.table.JTableHeader;
 public class PledgeGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PledgeGUI.class.getName());
-
+    // JDateChooserhttps://www.youtube.com/watch?v=LxV4h4if9Cc
     /**
      * Creates new form PledgeGUI
      */
@@ -70,6 +70,12 @@ public class PledgeGUI extends javax.swing.JFrame {
         searchBTN = new javax.swing.JButton();
         newPledgeTF = new javax.swing.JTextField();
         oneTimePlgRB = new javax.swing.JRadioButton();
+        categoryCB = new javax.swing.JComboBox<>();
+        categoryLBL = new javax.swing.JLabel();
+        targetDateLBL = new javax.swing.JLabel();
+        targetDateJDC = new com.toedter.calendar.JDateChooser();
+        frequencyCB = new javax.swing.JComboBox<>();
+        frequencyLBL = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -111,15 +117,21 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         pledgeTBL.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+
             },
             new String [] {
-                "Pledge", "Type", "Progress"
+                "Pledge", "Category", "Type", "Progress"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        pledgeTBL.setToolTipText("");
         pledgeTBL.setMinimumSize(new java.awt.Dimension(600, 500));
         pledgeTblSP.setViewportView(pledgeTBL);
 
@@ -157,7 +169,19 @@ public class PledgeGUI extends javax.swing.JFrame {
         newPledgeTF.addActionListener(this::newPledgeTFActionPerformed);
 
         pledgeTypeBG.add(oneTimePlgRB);
+        oneTimePlgRB.setSelected(true);
         oneTimePlgRB.setText("One Time Pledge");
+
+        categoryCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Waste", "Food", "Energy", "Transport", "Shopping" }));
+        categoryCB.addActionListener(this::categoryCBActionPerformed);
+
+        categoryLBL.setText("Category");
+
+        targetDateLBL.setText("Target Date");
+
+        frequencyCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Daily", "Weekly", "Monthly" }));
+
+        frequencyLBL.setText("Frequency");
 
         javax.swing.GroupLayout controlsPNLLayout = new javax.swing.GroupLayout(controlsPNL);
         controlsPNL.setLayout(controlsPNLLayout);
@@ -165,21 +189,42 @@ public class PledgeGUI extends javax.swing.JFrame {
             controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(controlsPNLLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(pledgeCrteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(editPlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(deletePlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(updateBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(controlsPNLLayout.createSequentialGroup()
-                            .addGap(6, 6, 6)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                        .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(ongoingPlgRB)
-                                .addComponent(oneTimePlgRB)))
-                        .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(17, Short.MAX_VALUE))
+                                .addComponent(pledgeCrteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(editPlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(deletePlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(updateBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(controlsPNLLayout.createSequentialGroup()
+                                    .addGap(6, 6, 6)
+                                    .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(ongoingPlgRB)
+                                        .addComponent(oneTimePlgRB)))
+                                .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                        .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(controlsPNLLayout.createSequentialGroup()
+                                .addComponent(targetDateLBL)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(targetDateJDC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(controlsPNLLayout.createSequentialGroup()
+                                .addGap(15, 15, 15)
+                                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                                        .addComponent(categoryLBL)
+                                        .addGap(24, 24, 24)
+                                        .addComponent(categoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                                        .addComponent(frequencyLBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(frequencyCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         controlsPNLLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {deletePlgBTN, editPlgBTN, newPledgeTF, pledgeCrteBTN, searchBTN, searchPlgTF, updateBTN});
@@ -193,7 +238,19 @@ public class PledgeGUI extends javax.swing.JFrame {
                 .addComponent(oneTimePlgRB)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ongoingPlgRB)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(categoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(categoryLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(targetDateJDC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(targetDateLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(frequencyCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(frequencyLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pledgeCrteBTN)
                 .addGap(18, 18, 18)
                 .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -260,6 +317,10 @@ public class PledgeGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_newPledgeTFActionPerformed
 
+    private void categoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_categoryCBActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -286,9 +347,13 @@ public class PledgeGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> categoryCB;
+    private javax.swing.JLabel categoryLBL;
     private javax.swing.JPanel controlsPNL;
     private javax.swing.JButton deletePlgBTN;
     private javax.swing.JButton editPlgBTN;
+    private javax.swing.JComboBox<String> frequencyCB;
+    private javax.swing.JLabel frequencyLBL;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private goal12.LearnAbooh.learnNavbar learnNavbar;
@@ -302,6 +367,8 @@ public class PledgeGUI extends javax.swing.JFrame {
     private javax.swing.ButtonGroup pledgeTypeBG;
     private javax.swing.JButton searchBTN;
     private javax.swing.JTextField searchPlgTF;
+    private com.toedter.calendar.JDateChooser targetDateJDC;
+    private javax.swing.JLabel targetDateLBL;
     private javax.swing.JLabel titleLBL;
     private javax.swing.JPanel titlePNL;
     private javax.swing.JButton updateBTN;
