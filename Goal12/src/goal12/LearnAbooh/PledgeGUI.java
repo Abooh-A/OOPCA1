@@ -4,6 +4,7 @@
  */
 package goal12.LearnAbooh;
 
+import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.awt.Font;
 import java.util.Date;
@@ -363,6 +364,98 @@ public class PledgeGUI extends javax.swing.JFrame {
 
     private void editPlgBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editPlgBTNActionPerformed
         // TODO add your handling code here:
+        //https://www.tutorialspoint.com/swingexamples/show_confirm_dialog_with_custom.htm
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            Pledge selectedPledge = currentPlayer.getPledgeList().get(selectedRow);
+            boolean pledgeTypeOneTime = selectedPledge instanceof OneTimePledge; //true for onetime false for ongoing
+            String[] options = {
+                "Description",
+                "Category",
+                (pledgeTypeOneTime) ? "Target Date" : "Frequency", // depending on pledge type
+                "Cancel"
+            };
+
+            int choice = JOptionPane.showOptionDialog(
+                    null,
+                    "What would you like to change?",
+                    "Edit Pledge",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[3]
+            );
+
+            switch (choice) {
+                case 0:
+                    // Changing description
+                    String newDesc = JOptionPane.showInputDialog(null, "Edit your pledge description: ", selectedPledge.getDescription());
+                    if (newDesc != null && !newDesc.trim().isEmpty()) {
+                        selectedPledge.setDescription(newDesc.trim());
+                    }
+                    break;
+                case 1:
+                    // Changing category
+                    String[] categories = {"Waste", "Food", "Energy", "Transport", "Shopping"};
+                    String newCategory = (String) JOptionPane.showInputDialog(
+                            null,
+                            "Select new category",
+                            "Edit Category",
+                            JOptionPane.QUESTION_MESSAGE,
+                            null,
+                            categories,
+                            selectedPledge.getCategory()
+                    );
+                    if (newCategory != null) {
+                        selectedPledge.setCategory(newCategory);
+                    }
+                    break;
+                case 2: // Changing "Target Date" or "Frequency" depending on pledge type
+                    if (pledgeTypeOneTime) {
+                        // Changing Target Date
+                        JDateChooser dateChooser = new JDateChooser();
+
+                        if (((OneTimePledge) selectedPledge).getTargetDate() != null) {
+                            dateChooser.setDate(((OneTimePledge) selectedPledge).getTargetDate());
+                        }
+                        Object[] params = {"Please choose your new target date\n", dateChooser};
+                        int newDate = JOptionPane.showConfirmDialog(
+                                null,
+                                params, // https://stackoverflow.com/questions/35347519/display-jdatechooser-in-joptionpane
+                                "Edit Target Date",
+                                JOptionPane.OK_CANCEL_OPTION
+                        );
+
+                        if (newDate == JOptionPane.OK_OPTION && dateChooser.getDate() != null) {
+                            ((OneTimePledge) selectedPledge).setTargetDate(dateChooser.getDate());
+                        }
+                    } else {
+                        // Changing Frequency
+                        String[] frequencies = {"Daily", "Weekly", "Monthly"};
+                        String newFrequency = (String) JOptionPane.showInputDialog(
+                                null,
+                                "Select new Frequency",
+                                "Edit Frequency",
+                                JOptionPane.QUESTION_MESSAGE,
+                                null,
+                                frequencies,
+                                ((OngoingPledge) selectedPledge).getFrequency()//casting to ongoing pledge object
+                        );
+                        if (newFrequency != null) {
+                            ((OngoingPledge) selectedPledge).setFrequency(newFrequency);
+                        }
+                    }
+                    break;
+                case 3:
+                    //cancel
+                    return;
+
+            }
+            refreshTable();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to edit");
+        }
     }//GEN-LAST:event_editPlgBTNActionPerformed
 
     private void searchPlgTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchPlgTFActionPerformed
@@ -466,7 +559,7 @@ public class PledgeGUI extends javax.swing.JFrame {
                 currentPlayer.removePledge(selectedRow);
                 refreshTable();
                 JOptionPane.showMessageDialog(null, "The Pledge: " + deletedPledge + "\nHas been deleted succesfully.");
-                
+
             } else if (result == JOptionPane.NO_OPTION) {
                 return;
             }

@@ -30,6 +30,14 @@ public class OneTimePledge extends Pledge {
         return completed;
     }
 
+    public Date getTargetDate() {
+        return targetDate;
+    }
+
+    public void setTargetDate(Date targetDate) {
+        this.targetDate = targetDate;
+    }
+
     @Override
     public String getDetails() {
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");

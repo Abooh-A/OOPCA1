@@ -27,6 +27,14 @@ public class OngoingPledge extends Pledge {
         return lengthKept;
     }
 
+    public String getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(String frequency) {
+        this.frequency = frequency;
+    }
+
     private String frequencyToMeasure() {
         if (frequency.equalsIgnoreCase("weekly")) {
             return "week(s)";
