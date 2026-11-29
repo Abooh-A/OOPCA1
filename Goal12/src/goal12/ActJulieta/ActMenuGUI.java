@@ -47,6 +47,9 @@ public class ActMenuGUI extends javax.swing.JFrame {
         
         recyclingPanel.listUnavailable();
         
+        errorMsgNameLBL.setText("");
+        errorMsgEircodeLBL.setText("");
+        
     }
 
 
@@ -291,6 +294,7 @@ public class ActMenuGUI extends javax.swing.JFrame {
         
         CardLayout cl = (CardLayout) sectionsPanel.getLayout();
         cl.show(sectionsPanel, "Recycling TODO");
+       
         
     }//GEN-LAST:event_recyclingBTNActionPerformed
 
@@ -347,8 +351,9 @@ public class ActMenuGUI extends javax.swing.JFrame {
                 //Send the details to the other GUIs
                 recyclingPanel.setUserInfo(myUser);
                 recyclingPanel.listAvailable();
-                //sustainablePanel.setUserInfo(myUser);
-                //add method to 
+                
+                sustainablePanel.setUserInfo(myUser);
+                sustainablePanel.userFunctAvailable();
                 
                 //clean fields:
                 nameTF.setText("");
@@ -382,9 +387,14 @@ public class ActMenuGUI extends javax.swing.JFrame {
     private void resetDetailsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetDetailsBTNActionPerformed
         // TODO add your handling code here:
         myUser = new User();
+        
         recyclingPanel.setUserInfo(myUser);
         recyclingPanel.listUnavailable();
         recyclingPanel.cleanFields();
+        
+        sustainablePanel.setUserInfo(myUser);
+        sustainablePanel.userFunctUnavailable();
+        
         
         userDetailsPanel.setVisible(false);
         sessionPanel.setVisible(true);
