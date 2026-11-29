@@ -9,7 +9,7 @@ import java.util.Date;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class OneTimePledge extends Pledge {
 

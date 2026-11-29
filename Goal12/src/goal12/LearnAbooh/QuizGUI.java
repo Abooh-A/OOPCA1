@@ -9,7 +9,7 @@ import javax.swing.JRadioButton;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class QuizGUI extends javax.swing.JFrame {
 

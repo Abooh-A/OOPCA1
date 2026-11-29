@@ -12,7 +12,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class FileManager {
 

@@ -9,7 +9,7 @@ import javax.swing.SwingUtilities;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class learnNavbar extends javax.swing.JPanel {
 

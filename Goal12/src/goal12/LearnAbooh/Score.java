@@ -6,7 +6,7 @@ package goal12.LearnAbooh;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 import java.io.Serializable;
 

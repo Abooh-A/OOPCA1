@@ -16,7 +16,7 @@ import javax.swing.table.JTableHeader;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class PledgeGUI extends javax.swing.JFrame {
 
