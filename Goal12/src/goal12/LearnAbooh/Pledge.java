@@ -34,4 +34,8 @@ public abstract class Pledge implements Displayable, Serializable {
     public void setCategory(String category) {
         this.category = category;
     }
+
+    public abstract void updateProgress();
+
+    public abstract String getType();
 }

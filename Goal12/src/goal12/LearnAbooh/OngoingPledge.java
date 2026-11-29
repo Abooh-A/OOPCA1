@@ -44,4 +44,14 @@ public class OngoingPledge extends Pledge {
         return frequency + ": kept " + lengthKept + " " + frequencyToMeasure();
     }
 
+    @Override
+    public void updateProgress() {
+        logLength();
+    }
+
+    @Override
+    public String getType() {
+        return "Ongoing Pledge";
+    }
+
 }

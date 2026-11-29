@@ -31,5 +31,15 @@ public class OneTimePledge extends Pledge {
     public String getDetails() {
         return "Target Date: " + targetDate + " - " + ((completed) ? "Done" : "Not Done"); //shorthand if else https://www.w3schools.com/java/java_conditions_shorthand.asp
     }
+    
+    @Override
+    public void updateProgress() {
+        markComplete();
+    }
+    
+    @Override
+    public String getType() {
+        return "One-time Pledge";
+    }
 
 }
