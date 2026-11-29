@@ -2,7 +2,7 @@
 
 <Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
-    <Component class="javax.swing.ButtonGroup" name="pledgeTypeBG">
+    <Component class="javax.swing.ButtonGroup" name="typeBG">
     </Component>
   </NonVisualComponents>
   <Properties>
@@ -201,7 +201,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="newPledgeTF" linkSize="3" min="-2" max="-2" attributes="0"/>
                                   <Group type="103" alignment="0" groupAlignment="0" attributes="0">
-                                      <Component id="pledgeCrteBTN" linkSize="3" min="-2" pref="147" max="-2" attributes="0"/>
+                                      <Component id="createBTN" linkSize="3" min="-2" pref="147" max="-2" attributes="0"/>
                                       <Component id="editPlgBTN" linkSize="3" alignment="1" min="-2" pref="147" max="-2" attributes="0"/>
                                       <Component id="deletePlgBTN" linkSize="3" alignment="1" min="-2" pref="147" max="-2" attributes="0"/>
                                       <Component id="updateBTN" linkSize="3" alignment="1" min="-2" pref="147" max="-2" attributes="0"/>
@@ -273,7 +273,7 @@
                           <Component id="frequencyLBL" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="pledgeCrteBTN" min="-2" max="-2" attributes="0"/>
+                      <Component id="createBTN" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="searchPlgTF" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
@@ -293,17 +293,17 @@
             <Component class="javax.swing.JRadioButton" name="ongoingPlgRB">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="pledgeTypeBG"/>
+                  <ComponentRef name="typeBG"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Ongoing Pledge"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="pledgeCrteBTN">
+            <Component class="javax.swing.JButton" name="createBTN">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Create Pledge"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pledgeCrteBTNActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="createBTNActionPerformed"/>
               </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="searchPlgTF">
@@ -342,13 +342,15 @@
                 <Property name="text" type="java.lang.String" value="New Pledge"/>
               </Properties>
               <Events>
+                <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="newPledgeTFFocusGained"/>
+                <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="newPledgeTFFocusLost"/>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="newPledgeTFActionPerformed"/>
               </Events>
             </Component>
             <Component class="javax.swing.JRadioButton" name="oneTimePlgRB">
               <Properties>
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
-                  <ComponentRef name="pledgeTypeBG"/>
+                  <ComponentRef name="typeBG"/>
                 </Property>
                 <Property name="selected" type="boolean" value="true"/>
                 <Property name="text" type="java.lang.String" value="One Time Pledge"/>
