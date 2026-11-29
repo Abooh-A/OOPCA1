@@ -179,6 +179,7 @@ public class PledgeGUI extends javax.swing.JFrame {
         deletePlgBTN.addActionListener(this::deletePlgBTNActionPerformed);
 
         updateBTN.setText("Update Progress");
+        updateBTN.addActionListener(this::updateBTNActionPerformed);
 
         searchBTN.setText("Search Pledge");
         searchBTN.addActionListener(this::searchBTNActionPerformed);
@@ -475,6 +476,20 @@ public class PledgeGUI extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_deletePlgBTNActionPerformed
+
+    private void updateBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBTNActionPerformed
+        // TODO add your handling code here:
+        // following the same pattern as deletePlgBTN
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            Pledge selectedPledge = currentPlayer.getPledgeList().get(selectedRow);//retrieving the pledge being updated
+            selectedPledge.updateProgress();
+            refreshTable();
+            JOptionPane.showMessageDialog(null, "The Progress of Pledge: " + selectedPledge.getDescription() + "\nHas been updated successfully.");
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to update");
+        }
+    }//GEN-LAST:event_updateBTNActionPerformed
 
     /**
      * @param args the command line arguments

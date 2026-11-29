@@ -339,6 +339,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Update Progress"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="updateBTNActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="searchBTN">
               <Properties>
