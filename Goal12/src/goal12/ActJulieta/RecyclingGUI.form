@@ -106,7 +106,7 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                       <Component id="listDisplayPanel" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="260" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="typeWastePanel" min="-2" max="-2" attributes="0"/>
@@ -214,12 +214,18 @@
         </Component>
         <Component class="javax.swing.JLabel" name="qOverLBL">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="horizontalAlignment" type="int" value="4"/>
             <Property name="text" type="java.lang.String" value="Over 500ml"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="qLessLBL">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="horizontalAlignment" type="int" value="4"/>
             <Property name="text" type="java.lang.String" value="150-500ml"/>
             <Property name="toolTipText" type="java.lang.String" value=""/>
@@ -257,10 +263,10 @@
                       <Component id="tableMsgLBL" max="32767" attributes="0"/>
                       <Group type="102" alignment="0" attributes="0">
                           <Component id="selectPlaceLBL" max="32767" attributes="0"/>
-                          <EmptySpace min="-2" max="-2" attributes="0"/>
-                          <Component id="userDistrictSearchBTN" min="-2" pref="103" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
-                          <Component id="allDistrictSearchBTN" min="-2" pref="98" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="userDistrictSearchBTN" min="-2" pref="138" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="allDistrictSearchBTN" min="-2" pref="125" max="-2" attributes="0"/>
                       </Group>
                       <Component id="tablePlacesArea" alignment="0" min="-2" pref="441" max="-2" attributes="0"/>
                   </Group>
@@ -294,7 +300,7 @@
         <Component class="javax.swing.JLabel" name="selectPlaceLBL">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Helvetica Neue" size="14" style="0"/>
+              <Font name="Helvetica Neue" size="16" style="0"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Select Place:"/>
           </Properties>
@@ -361,6 +367,9 @@
         </Container>
         <Component class="javax.swing.JButton" name="allDistrictSearchBTN">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="All Districts"/>
           </Properties>
           <Events>
@@ -369,6 +378,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="userDistrictSearchBTN">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Your District"/>
           </Properties>
           <Events>
@@ -521,6 +533,9 @@
         </Container>
         <Component class="javax.swing.JButton" name="deleteBTN">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Delete"/>
           </Properties>
           <Events>
@@ -529,6 +544,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="saveListBTN">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Save List"/>
           </Properties>
           <Events>
@@ -537,6 +555,9 @@
         </Component>
         <Component class="javax.swing.JButton" name="downloadFileBTN">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Download as a File"/>
           </Properties>
           <Events>
@@ -617,7 +638,7 @@
         <Component class="javax.swing.JLabel" name="generalInfoLBL">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Helvetica Neue" size="14" style="0"/>
+              <Font name="Helvetica Neue" size="14" style="2"/>
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="Waste Type Info Title"/>
@@ -668,9 +689,9 @@
                       <Component id="cleanBTN" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="typeWasteCB" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="wasteTypeLBL" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="wasteTypeLBL" min="-2" max="-2" attributes="0"/>
+                      <Component id="typeWasteCB" pref="29" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
@@ -680,6 +701,9 @@
       <SubComponents>
         <Component class="javax.swing.JComboBox" name="typeWasteCB">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="0"/>
+            </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
               <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(new String[] {})" type="code"/>
             </Property>
@@ -694,11 +718,17 @@
         </Component>
         <Component class="javax.swing.JLabel" name="wasteTypeLBL">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="16" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Type of Waste"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="rTitleLBL">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="16" style="0"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Add items to your Recycling list:"/>
           </Properties>
         </Component>

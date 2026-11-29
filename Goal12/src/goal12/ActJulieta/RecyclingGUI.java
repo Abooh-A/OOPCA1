@@ -8,6 +8,7 @@ import java.awt.Component;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import javax.swing.DefaultListModel;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -32,7 +33,9 @@ public class RecyclingGUI extends javax.swing.JPanel {
     
     //Preparing User Recycle List display:
     private DefaultListModel<String> listModel = new DefaultListModel<>();
-            
+    private SpinnerNumberModel spinnerL = new SpinnerNumberModel(0, 0, 100, 1);
+    private SpinnerNumberModel spinnerO = new SpinnerNumberModel(0, 0, 100, 1);
+    
     /**
      * Creates new form RecyclingGUI
      */
@@ -52,6 +55,10 @@ public class RecyclingGUI extends javax.swing.JPanel {
         for(int i = 0; i < wasteTypes.length; i++){
             typeWasteCB.addItem(wasteTypes[i]);
         }
+        
+
+        qLessSP.setModel(spinnerL);
+        qOverSP.setModel(spinnerO);
            
     }
     
@@ -120,7 +127,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         listModel.clear();
 
         for (Recycle r : listRecycle) {
-            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") + "</div></html>");
+            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") +  "<br> -------- </div></html>");
         }
     }
     
@@ -128,6 +135,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
     
     //Display Result in the table
     private void displayResultPlaces(ArrayList<Place> result){
+        tableMsgLBL.setText("");
 
         DefaultTableModel model = (DefaultTableModel) placesDisplayTBL.getModel();
         model.setRowCount(0);
@@ -297,9 +305,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
         resultOverHalfLitreLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
         resultOverHalfLitreLBL.setText("= *Result Deposit*");
 
+        qOverLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         qOverLBL.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         qOverLBL.setText("Over 500ml");
 
+        qLessLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         qLessLBL.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         qLessLBL.setText("150-500ml");
         qLessLBL.setToolTipText("");
@@ -357,7 +367,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        selectPlaceLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        selectPlaceLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         selectPlaceLBL.setText("Select Place:");
 
         placesDisplayTBL.setModel(new javax.swing.table.DefaultTableModel(
@@ -378,9 +388,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
         });
         tablePlacesArea.setViewportView(placesDisplayTBL);
 
+        allDistrictSearchBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         allDistrictSearchBTN.setText("All Districts");
         allDistrictSearchBTN.addActionListener(this::allDistrictSearchBTNActionPerformed);
 
+        userDistrictSearchBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         userDistrictSearchBTN.setText("Your District");
         userDistrictSearchBTN.addActionListener(this::userDistrictSearchBTNActionPerformed);
 
@@ -401,9 +413,9 @@ public class RecyclingGUI extends javax.swing.JPanel {
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, searchPlacesPanelLayout.createSequentialGroup()
                         .addComponent(selectPlaceLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(userDistrictSearchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(allDistrictSearchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(userDistrictSearchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(allDistrictSearchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(tablePlacesArea, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 441, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
@@ -442,12 +454,15 @@ public class RecyclingGUI extends javax.swing.JPanel {
         displayListLST.setValueIsAdjusting(true);
         displayArea.setViewportView(displayListLST);
 
+        deleteBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         deleteBTN.setText("Delete");
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
+        saveListBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         saveListBTN.setText("Save List");
         saveListBTN.addActionListener(this::saveListBTNActionPerformed);
 
+        downloadFileBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         downloadFileBTN.setText("Download as a File");
         downloadFileBTN.addActionListener(this::downloadFileBTNActionPerformed);
 
@@ -517,7 +532,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         generalInfoTA.setBorder(null);
         jScrollPane2.setViewportView(generalInfoTA);
 
-        generalInfoLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        generalInfoLBL.setFont(new java.awt.Font("Helvetica Neue", 2, 14)); // NOI18N
         generalInfoLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         generalInfoLBL.setText("Waste Type Info Title");
 
@@ -551,11 +566,14 @@ public class RecyclingGUI extends javax.swing.JPanel {
         addBTN.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         addBTN.addActionListener(this::addBTNActionPerformed);
 
+        typeWasteCB.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         typeWasteCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {}));
         typeWasteCB.addActionListener(this::typeWasteCBActionPerformed);
 
+        wasteTypeLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         wasteTypeLBL.setText("Type of Waste");
 
+        rTitleLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         rTitleLBL.setText("Add items to your Recycling list:");
 
         cleanBTN.setText("Clean Item");
@@ -586,9 +604,9 @@ public class RecyclingGUI extends javax.swing.JPanel {
                     .addComponent(rTitleLBL)
                     .addComponent(cleanBTN))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(typeWastePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(typeWasteCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(wasteTypeLBL))
+                .addGroup(typeWastePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(wasteTypeLBL)
+                    .addComponent(typeWasteCB, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -622,7 +640,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(29, 29, 29)
                         .addComponent(listDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(0, 260, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(typeWastePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -740,7 +758,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        if(typeWasteCB.getSelectedIndex() > 0){
+        if( (typeWasteCB.getSelectedIndex() > 0) && ( (placesDisplayTBL.getSelectedRow()>-1) || (!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)) )){
             
             Recycle tempR = new Recycle();
                
@@ -749,7 +767,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
             }
 
             tempR.setWasteType(typeWasteCB.getItemAt(typeWasteCB.getSelectedIndex()));
-            //Object rowNum = placesDisplayTBL.getSelectedRow();
 
 
             if(searchPlacesPanel.isVisible()){
@@ -758,8 +775,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
             }else{
                 tempR.setPlace(resultSearchGral.get(0));        
             }
-
-            //System.out.println(tempR.getWasteType());
 
             userInfo.addRecycleItem(tempR);
             System.out.println(userInfo.getListRecycle());
@@ -770,8 +785,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
             //update the display:
             displayUserRecycleList(userInfo.getListRecycle());
             deleteBTN.setEnabled(true);
-            //cleanFields();
+            cleanFields();
 
+            
+        }else{
+            listMsgLBL.setText("Select a Waste Type and choose/complete the info");
         }
              
     }//GEN-LAST:event_addBTNActionPerformed
