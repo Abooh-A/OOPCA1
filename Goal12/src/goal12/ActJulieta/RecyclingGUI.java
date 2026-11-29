@@ -758,17 +758,21 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        if( (typeWasteCB.getSelectedIndex() > 0) && ( ((placesDisplayTBL.getSelectedRow()>-1) || userInfo.getDistrict().equals("0")) )){
-            
+        
+        if( (typeWasteCB.getSelectedIndex() > 0) && ( ((placesDisplayTBL.getSelectedRow()>-1) || userInfo.getDistrict().equals("0")) || typeWasteCB.getSelectedIndex()==5)){
+
             Recycle tempR = new Recycle();
-               
+
             if(typeWasteCB.getSelectedIndex()==5){   
-                //if(!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)){
+                if(!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)){
                     tempR = (Deposit) drsResults;
+                }else{
+                    listMsgLBL.setText("Add bottles/cans first and press 'Calculate' ");
+                    return;
+                }
             }
 
             tempR.setWasteType(typeWasteCB.getItemAt(typeWasteCB.getSelectedIndex()));
-
 
             if(searchPlacesPanel.isVisible()){
                 int rowNum = placesDisplayTBL.getSelectedRow();
@@ -778,8 +782,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
             }
 
             userInfo.addRecycleItem(tempR);
-            System.out.println(userInfo.getListRecycle());
-
+            listMsgLBL.setText("Added");
 
             //confirmation
 
@@ -788,7 +791,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
             deleteBTN.setEnabled(true);
             cleanFields();
 
-            
         }else{
             listMsgLBL.setText("Select a Waste Type and choose/complete the info");
         }
