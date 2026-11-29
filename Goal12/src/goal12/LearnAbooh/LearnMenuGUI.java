@@ -16,6 +16,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
     private Player currentPlayer;
     private static Player savedPlayer; //static so that keeps the player when the menu is reopened from the either navbar
+    private FileManager fm;
 
     /**
      * Creates new form LearnGUI
@@ -25,7 +26,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        
+
         if (savedPlayer != null) {
             currentPlayer = savedPlayer;
             welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
@@ -201,14 +202,24 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     private void submitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBTNActionPerformed
         // TODO add your handling code here:
         String username = nameTF.getText().trim();
+        
         if (username.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Missing player name: Please enter a name before submitting.");
             return;
         }
+        username = username.substring(0, 1).toUpperCase() + username.substring(1).toLowerCase(); //https://www.baeldung.com/java-string-uppercase-first-letter
 
         Details details = new Details(username);
         currentPlayer = new Player(details);
         savedPlayer = currentPlayer;
+
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
+        fm.loadPledges(savedPlayer);
+        fm.loadScores(savedPlayer);
 
         welcomeMsgLBL.setText("Welcome, " + username);//https://www.geeksforgeeks.org/java/jlabel-java-swing/
     }//GEN-LAST:event_submitBTNActionPerformed

@@ -31,4 +31,11 @@ public class Details implements Displayable {
     public String getDetails() {
         return "Details:\nName: " + name + ",\nUser ID: " + userId;
     }
+    
+    public String[] getFileNames(){
+        String pledgeFile = name.toUpperCase() + "_pledges.dat";
+        String scoreFile = name.toUpperCase() + "_scores.dat";
+        String[] output = {pledgeFile, scoreFile};
+        return output;
+    }
 }

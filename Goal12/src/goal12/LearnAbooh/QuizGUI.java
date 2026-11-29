@@ -21,6 +21,7 @@ public class QuizGUI extends javax.swing.JFrame {
      * Creates new form QuizGUI
      */
     private Player currentPlayer;
+    private FileManager fm;
 
     public QuizGUI() {
         initComponents();
@@ -253,6 +254,7 @@ public class QuizGUI extends javax.swing.JFrame {
             //last question branch
             Score score = new Score(runningScore, quiz.getTotalPoints(), currentPlayer.getAttemptCount() + 1);
             currentPlayer.addScore(score);
+            fm.saveScores(currentPlayer);
 
             JOptionPane.showMessageDialog(this, score.getDetails());
 
@@ -266,8 +268,12 @@ public class QuizGUI extends javax.swing.JFrame {
         quizPB.setValue(0);
 
         quiz = new Quiz();
+
         String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
-        FileManager fm = new FileManager(questionFile, "pledgeFile", "scoreFile");
+        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
         fm.loadQuestions(quiz);
         quiz.shuffleAndLimit(10);//limiting num of questions to 10
 

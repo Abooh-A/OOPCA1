@@ -26,6 +26,7 @@ public class PledgeGUI extends javax.swing.JFrame {
      * Creates new form PledgeGUI
      */
     private Player currentPlayer;
+    private FileManager fm;
 
     public PledgeGUI() {
         initComponents();
@@ -40,7 +41,7 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         DefaultTableCellRenderer pledgeHeaderTableCellRenderer = (DefaultTableCellRenderer) pledgeHeader.getDefaultRenderer();
         pledgeHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
-        
+
         targetDateLBL.setVisible(true);
         targetDateDC.setVisible(true);
         frequencyLBL.setVisible(false);
@@ -52,6 +53,12 @@ public class PledgeGUI extends javax.swing.JFrame {
         this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
         this.currentPlayer = currentPlayer;
         learnNavbar.setPlayer(currentPlayer);
+
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
         refreshTable();
     }
 
@@ -364,6 +371,8 @@ public class PledgeGUI extends javax.swing.JFrame {
             }
             currentPlayer.addPledge(newPledge);
             refreshTable();
+            fm.savePledges(currentPlayer);
+
             newPledgeTF.setText("New Pledge");//resetting to default fieldtxt for next pledge entry
             newPledgeTF.setForeground(Color.gray);//changing colour back so default txt is greyed
         }
@@ -460,6 +469,7 @@ public class PledgeGUI extends javax.swing.JFrame {
 
             }
             refreshTable();
+            fm.savePledges(currentPlayer);
         } else {
             JOptionPane.showMessageDialog(null, "Please select a pledge to edit");
         }
@@ -565,6 +575,7 @@ public class PledgeGUI extends javax.swing.JFrame {
             if (result == JOptionPane.YES_OPTION) {
                 currentPlayer.removePledge(selectedRow);
                 refreshTable();
+                fm.savePledges(currentPlayer);
                 JOptionPane.showMessageDialog(null, "The Pledge: " + deletedPledge + "\nHas been deleted succesfully.");
 
             } else if (result == JOptionPane.NO_OPTION) {
@@ -585,6 +596,7 @@ public class PledgeGUI extends javax.swing.JFrame {
             Pledge selectedPledge = currentPlayer.getPledgeList().get(selectedRow);//retrieving the pledge being updated
             selectedPledge.updateProgress();
             refreshTable();
+            fm.savePledges(currentPlayer);
             JOptionPane.showMessageDialog(null, "The Progress of Pledge: " + selectedPledge.getDescription() + "\nHas been updated successfully.");
         } else {
             JOptionPane.showMessageDialog(null, "Please select a pledge to update");

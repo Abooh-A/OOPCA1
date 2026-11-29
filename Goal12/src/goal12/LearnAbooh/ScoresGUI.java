@@ -44,6 +44,7 @@ public class ScoresGUI extends javax.swing.JFrame {
         this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
         this.currentPlayer = currentPlayer;
         learnNavbar.setPlayer(currentPlayer);
+
         refreshTable();
     }
 
@@ -256,11 +257,11 @@ public class ScoresGUI extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) scoresTBL.getModel();
 
         model.setRowCount(0);
-        
+
         for (Score score : currentPlayer.getScoreList()) {
             String formattedScore = score.getPoints() + "/" + score.getTotalPoints();
             String formattedPercentage = String.format("%.2f%%", score.getPercentage());
-            
+
             model.addRow(new Object[]{
                 score.getAttemptNo(),
                 formattedScore,
@@ -269,6 +270,7 @@ public class ScoresGUI extends javax.swing.JFrame {
         }
         updateBestScoreDisplay();
     }
+
     private void updateBestScoreDisplay() {
         Score best = currentPlayer.getBestScore();
         if (best == null) {
