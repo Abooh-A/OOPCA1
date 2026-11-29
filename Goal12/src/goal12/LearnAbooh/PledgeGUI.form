@@ -223,7 +223,7 @@
                                   <Group type="102" alignment="1" attributes="0">
                                       <Component id="targetDateLBL" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="targetDateJDC" min="-2" max="-2" attributes="0"/>
+                                      <Component id="targetDateDC" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <EmptySpace min="15" pref="15" max="-2" attributes="0"/>
@@ -264,7 +264,7 @@
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="1" attributes="0">
-                          <Component id="targetDateJDC" min="-2" max="-2" attributes="0"/>
+                          <Component id="targetDateDC" min="-2" max="-2" attributes="0"/>
                           <Component id="targetDateLBL" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -339,6 +339,9 @@
             </Component>
             <Component class="javax.swing.JTextField" name="newPledgeTF">
               <Properties>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="80" green="80" id="gray" palette="1" red="80" type="palette"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="New Pledge"/>
               </Properties>
               <Events>
@@ -385,7 +388,7 @@
                 <Property name="text" type="java.lang.String" value="Target Date"/>
               </Properties>
             </Component>
-            <Component class="com.toedter.calendar.JDateChooser" name="targetDateJDC">
+            <Component class="com.toedter.calendar.JDateChooser" name="targetDateDC">
             </Component>
             <Component class="javax.swing.JComboBox" name="frequencyCB">
               <Properties>
