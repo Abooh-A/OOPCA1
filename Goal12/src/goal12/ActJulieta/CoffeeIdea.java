@@ -6,7 +6,7 @@ package goal12.ActJulieta;
 
 /**
  *
- * @author macbook
+ * @author Julieta Marina Sorrentino
  */
 public abstract class CoffeeIdea extends Idea{
     protected int timesPerWeek;

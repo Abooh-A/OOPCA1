@@ -6,7 +6,7 @@ package goal12.ActJulieta;
 
 /**
  *
- * @author macbook
+ * @author Julieta Marina Sorrentino
  */
 public abstract class EcoAction{
     protected String placeType;
@@ -19,8 +19,12 @@ public abstract class EcoAction{
     protected EcoAction() {
     }
     
+    
+    //SETTERS
+    protected void setPlaceType(String placeType) {
+        this.placeType = placeType;
+    }
+    
     //Others
-    
-    
-    
+    //protected abstract String displayDetails();
 }

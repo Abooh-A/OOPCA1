@@ -4,17 +4,18 @@
  */
 package goal12.ActJulieta;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Julieta Marina Sorrentino
  */
-public class Recycle extends EcoAction{
-    private String wasteType;
-    private Place place;
-    private String district;
+public class Recycle extends EcoAction implements Serializable{
+    protected String wasteType;
+    protected Place place;
+    protected String district;
 
-    //CONSTRUCTORS
-    
+    //CONSTRUCTORS   
     public Recycle() {
     }
 
@@ -44,7 +45,6 @@ public class Recycle extends EcoAction{
     }
     
     // GETTERS
-
     public String getWasteType() {
         return wasteType;
     }
@@ -53,5 +53,10 @@ public class Recycle extends EcoAction{
         return place;
     }
     
+    //Display Details:
+    //@Override
+    public String displayDetails(){
+        return "Waste Type: " + wasteType.toUpperCase() + "\n\tPlace: " + place.getName() + "\n\tAddress: " + place.getAddress() + "\n\t" + place.getInfo();
+    }
     
 }

@@ -44,9 +44,9 @@ public class CoffeeStamp extends CoffeeIdea implements SavingInterface{
     public String[] displayDetails(){
         String msg[] = new String [4];
     
-        msg[0] = "Having the app, with " + STAMPS_XFREE_COFFEE + " you get a coffee for free";
-        msg[1] = "If you bring your own cup, you get per coffee " + STAMPS_WITH_CUP;
-        msg[2] = "That means " + totalStampsPerWeek + " per week";
+        msg[0] = "Having the app, with " + STAMPS_XFREE_COFFEE + " stamps you get a coffee for free";
+        msg[1] = "If you bring your own cup, you get " + STAMPS_WITH_CUP + "per coffee";
+        msg[2] = "That means " + totalStampsPerWeek + " stamps per week for you";
         msg[3] = "You could get " + coffeesFree + " per week, with " + stampsLeftover + " stamps leftover for the following week";
         
         return msg;

@@ -6,7 +6,7 @@ package goal12.ActJulieta;
 
 /**
  *
- * @author macbook
+ * @author Julieta Marina Sorrentino
  */
 public class Idea extends EcoAction{
     // data members
@@ -21,6 +21,13 @@ public class Idea extends EcoAction{
         this.activity = activity;
         this.description = description;
     }
+
+    public Idea(String activity, String description) {
+        this.activity = activity;
+        this.description = description;
+    }
+    
+    
     
     // GETTERS
 

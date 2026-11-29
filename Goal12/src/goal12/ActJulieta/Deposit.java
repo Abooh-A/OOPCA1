@@ -55,5 +55,11 @@ public class Deposit extends Recycle implements SavingInterface{
         savingsDRS = depositLess + depositOver;
     }
     
+    //from abstract class
+    //Display Details:
+    @Override
+    public String displayDetails(){
+        return "Waste Type: " + wasteType.toUpperCase() + "\n\t" + place.getName() + "\n\t" + place.getInfo() + "\nTotal Bottles/Cans: " + (qLess+qOver) + "\nTotal Savings (approx): " + savingsDRS;
+    }
     
 }
