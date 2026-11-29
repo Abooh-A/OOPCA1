@@ -54,9 +54,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
            
     }
     
-    
-    
-    //METHODS:
+    //--------------METHODS------------------
     
     //CLEAN FIELD:
     public void cleanFields(){
@@ -78,12 +76,13 @@ public class RecyclingGUI extends javax.swing.JPanel {
         
     }
     
+    //--------------------------------
     //SETTER To get the User Information
     public void setUserInfo(User userInfo){
         this.userInfo = userInfo;
         //System.out.println(this.userInfo.getName());
     }
-    
+   
     //Make List available: -- Depending if the user is registered or not, after getting info from ActMainGUI
     public void listAvailable(){        
         LocalDate dateList = LocalDate.now();
@@ -114,7 +113,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
         listTitleTF.setText("My List");
     }
     
-    //--------------------------------
     //Display Result User Recycle List:
     private void displayUserRecycleList(ArrayList<Recycle> listRecycle) {
         listModel.clear();
@@ -123,6 +121,8 @@ public class RecyclingGUI extends javax.swing.JPanel {
             listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") + "</div></html>");
         }
     }
+    
+    //--------------------------------
     
     //Display Result in the table
     private void displayResultPlaces(ArrayList<Place> result){
@@ -195,6 +195,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         displayResultPlaces(resultSearch);
     } //add field for this
    
+    //--------------------------------
     
     /**
      * This method is called from within the constructor to initialize the form.

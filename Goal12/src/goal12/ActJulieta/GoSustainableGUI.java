@@ -86,35 +86,17 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         if(userInfo != null){
                     
             if(!userInfo.getDistrict().equals("0")){
-                //searchPlacesPanel.setVisible(true);
-                //generalInfoPanel.setVisible(false);
-
                 resultSearch = PlaceList.getInstance().searchPlaces(typesP, userInfo.getDistrict());
                 displayResultPlaces(resultSearch);
-                
-                //userDistrictSearchBTN.setEnabled(true);
-                
-            }else{
-                //General Info
-                //add the info somewhere and show it here.
-                //searchPlacesPanel.setVisible(false);
-                //generalInfoPanel.setVisible(true);
-                
-                resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
-                //generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
             }
 
         }else{
-            //searchPlacesPanel.setVisible(true);
-
             resultSearch = PlaceList.getInstance().searchPlaces(typesP);
             displayResultPlaces(resultSearch);
-                  
-            //generalInfoPanel.setVisible(true);
-            resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
-            //generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
         }
 
+        resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
+        //generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
     }
     
 
@@ -153,6 +135,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         tablePlacesArea = new javax.swing.JScrollPane();
         placesDisplayTBL = new javax.swing.JTable();
         allLocationBTN = new javax.swing.JButton();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        userDistrictSearchBTN = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(799, 556));
 
@@ -319,6 +303,10 @@ public class GoSustainableGUI extends javax.swing.JPanel {
 
         allLocationBTN.setText("ALL");
 
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        userDistrictSearchBTN.setText("UserD");
+
         javax.swing.GroupLayout planAndLocationPanelLayout = new javax.swing.GroupLayout(planAndLocationPanel);
         planAndLocationPanel.setLayout(planAndLocationPanelLayout);
         planAndLocationPanelLayout.setHorizontalGroup(
@@ -333,7 +321,11 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                             .addGroup(planAndLocationPanelLayout.createSequentialGroup()
                                 .addComponent(placesLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(allLocationBTN))
+                                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(userDistrictSearchBTN)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(allLocationBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(planAndLocationPanelLayout.createSequentialGroup()
                                 .addComponent(optionsCoffeeDiscountGRB, javax.swing.GroupLayout.PREFERRED_SIZE, 483, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 8, Short.MAX_VALUE)))))
@@ -348,7 +340,9 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(planAndLocationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(placesLBL)
-                    .addComponent(allLocationBTN))
+                    .addComponent(allLocationBTN)
+                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(userDistrictSearchBTN))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(tablePlacesArea, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE))
         );
@@ -389,7 +383,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(coffeePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(planAndLocationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(207, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -448,6 +442,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         // TODO add your handling code here:
         
         int opt = ideasCB.getSelectedIndex();
+        resultSearch = new ArrayList<>();
+        typesP = new ArrayList<>();
         
         if(opt!=1){ // hidden pannels 
             coffeePanel.setVisible(false);
@@ -463,26 +459,35 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         
         
         switch(opt){
-            case 1: //COFFEE (1)
-
+            case 1: //COFFEE (1) depending: only link or bakehouse
                 coffeePanel.setVisible(true);
 
                 break;
-            case 2: //WATER (2)
-
-                break;
-            case 3: //FOOD (3)
-                break;
+            case 2: //WATER (2) water_refill
+                typesP.add("water_refill");
                 
-            case 4: //BOOK (4)
+                
                 break;
-            case 5: //CLOTHES (5)
+            case 3: //FOOD (3) shop_refill
+                typesP.add("shop_refill");
+                
+                break;
+            case 4: //BOOK (4) library and bookshop_crawl 
+                typesP.add("library");
+                typesP.add("bookshop_crawl");
+                
+                break;
+            case 5: //CLOTHES (5) oxfam_shop
+                typesP.add("oxfam_shop");
+                
+                
                 break;
             
             default:
                 break;
         }
   
+        displaySearchPlaces(typesP);
         
         
     }//GEN-LAST:event_ideasCBActionPerformed
@@ -502,6 +507,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     private javax.swing.JLabel errorMsgCoffeeLBL;
     private javax.swing.JLabel ideaLBL;
     private javax.swing.JComboBox<String> ideasCB;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
@@ -515,5 +521,6 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     private javax.swing.JLabel subtitleSustainable;
     private javax.swing.JLabel subtitleSustainableLBL;
     private javax.swing.JScrollPane tablePlacesArea;
+    private javax.swing.JButton userDistrictSearchBTN;
     // End of variables declaration//GEN-END:variables
 }

@@ -67,7 +67,7 @@
                   </Group>
                   <Component id="planAndLocationPanel" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="24" max="32767" attributes="0"/>
+              <EmptySpace pref="207" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -320,7 +320,11 @@
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="placesLBL" min="-2" pref="147" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="allLocationBTN" min="-2" max="-2" attributes="0"/>
+                                  <Component id="jComboBox1" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="userDistrictSearchBTN" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
+                                  <Component id="allLocationBTN" min="-2" pref="77" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <Component id="optionsCoffeeDiscountGRB" min="-2" pref="483" max="-2" attributes="0"/>
@@ -343,6 +347,8 @@
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="placesLBL" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="allLocationBTN" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jComboBox1" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="userDistrictSearchBTN" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="tablePlacesArea" pref="214" max="32767" attributes="0"/>
@@ -486,6 +492,26 @@
         <Component class="javax.swing.JButton" name="allLocationBTN">
           <Properties>
             <Property name="text" type="java.lang.String" value="ALL"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="jComboBox1">
+          <Properties>
+            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+              <StringArray count="4">
+                <StringItem index="0" value="Item 1"/>
+                <StringItem index="1" value="Item 2"/>
+                <StringItem index="2" value="Item 3"/>
+                <StringItem index="3" value="Item 4"/>
+              </StringArray>
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JButton" name="userDistrictSearchBTN">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="UserD"/>
           </Properties>
         </Component>
       </SubComponents>
