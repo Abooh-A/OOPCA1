@@ -4,13 +4,17 @@
  */
 package goal12.LearnAbooh;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
 public class LearnMenuGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LearnMenuGUI.class.getName());
+
+    private Player currentPlayer;
 
     /**
      * Creates new form LearnGUI
@@ -20,6 +24,13 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+    }
+
+    public LearnMenuGUI(Player currentPlayer) {
+        this();
+        this.currentPlayer = currentPlayer;
+        welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
+
     }
 
     /**
@@ -38,8 +49,8 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         contentPNL = new javax.swing.JPanel();
         welcomeMsgLBL = new javax.swing.JLabel();
         usernamePNL = new javax.swing.JPanel();
-        usernameLBL = new javax.swing.JLabel();
-        usernameTF = new javax.swing.JTextField();
+        nameLBL = new javax.swing.JLabel();
+        nameTF = new javax.swing.JTextField();
         submitBTN = new javax.swing.JButton();
         navBtnsPNL = new javax.swing.JPanel();
         quizBTN = new javax.swing.JButton();
@@ -72,13 +83,13 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         usernamePNL.setBackground(new java.awt.Color(204, 0, 102));
         usernamePNL.setOpaque(false);
 
-        usernameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        usernameLBL.setText("Username");
-        usernamePNL.add(usernameLBL);
+        nameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        nameLBL.setText("Name");
+        usernamePNL.add(nameLBL);
 
-        usernameTF.setColumns(20);
-        usernameTF.setPreferredSize(new java.awt.Dimension(250, 36));
-        usernamePNL.add(usernameTF);
+        nameTF.setColumns(20);
+        nameTF.setPreferredSize(new java.awt.Dimension(250, 36));
+        usernamePNL.add(nameTF);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridy = 1;
@@ -161,27 +172,49 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
     private void quizBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizBTNActionPerformed
         // TODO add your handling code here:
-        QuizGUI myQuiz = new QuizGUI();
-        myQuiz.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            QuizGUI myQuiz = new QuizGUI(currentPlayer);
+            myQuiz.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_quizBTNActionPerformed
 
     private void pledgeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pledgeBTNActionPerformed
         // TODO add your handling code here:
-        PledgeGUI myPledge = new PledgeGUI();
-        myPledge.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            PledgeGUI myPledge = new PledgeGUI(currentPlayer);
+            myPledge.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_pledgeBTNActionPerformed
 
     private void submitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBTNActionPerformed
         // TODO add your handling code here:
+        String username = nameTF.getText().trim();
+        if (username.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Missing player name: Please enter a name before submitting.");
+            return;
+        }
+
+        Details details = new Details(username);
+        currentPlayer = new Player(details);
+
+        welcomeMsgLBL.setText("Welcome, " + username);//https://www.geeksforgeeks.org/java/jlabel-java-swing/
     }//GEN-LAST:event_submitBTNActionPerformed
 
     private void viewScoresBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewScoresBTNActionPerformed
         // TODO add your handling code here:
-        ScoresGUI myScores = new ScoresGUI();
-        myScores.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            ScoresGUI myScores = new ScoresGUI(currentPlayer);
+            myScores.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_viewScoresBTNActionPerformed
 
     /**
@@ -212,6 +245,8 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel contentPNL;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel nameLBL;
+    private javax.swing.JTextField nameTF;
     private javax.swing.JPanel navBtnsPNL;
     private goal12.Navbar navbar1;
     private javax.swing.JButton pledgeBTN;
@@ -219,9 +254,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     private javax.swing.JButton submitBTN;
     private javax.swing.JLabel titleLBL;
     private javax.swing.JPanel titlePNL;
-    private javax.swing.JLabel usernameLBL;
     private javax.swing.JPanel usernamePNL;
-    private javax.swing.JTextField usernameTF;
     private javax.swing.JButton viewScoresBTN;
     private javax.swing.JLabel welcomeMsgLBL;
     // End of variables declaration//GEN-END:variables

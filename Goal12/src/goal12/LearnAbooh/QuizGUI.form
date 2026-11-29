@@ -69,7 +69,7 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="titleLBL" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="32767" attributes="0"/>
-                  <Component id="learnNavbar2" min="-2" max="-2" attributes="0"/>
+                  <Component id="learnNavbar" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -80,7 +80,7 @@
                   <EmptySpace max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="2" attributes="0">
                       <Component id="titleLBL" alignment="2" min="-2" max="-2" attributes="0"/>
-                      <Component id="learnNavbar2" alignment="2" min="-2" max="-2" attributes="0"/>
+                      <Component id="learnNavbar" alignment="2" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
@@ -99,7 +99,7 @@
             <Property name="text" type="java.lang.String" value="LEARN - QUIZ"/>
           </Properties>
         </Component>
-        <Component class="goal12.LearnAbooh.learnNavbar" name="learnNavbar2">
+        <Component class="goal12.LearnAbooh.learnNavbar" name="learnNavbar">
         </Component>
       </SubComponents>
     </Container>

@@ -15,11 +15,18 @@ public class QuizGUI extends javax.swing.JFrame {
     /**
      * Creates new form QuizGUI
      */
+    private Player currentPlayer;
     public QuizGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+    }
+    
+    public QuizGUI(Player currentPlayer) {
+        this(); //Calling other constructor
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
     }
 
     /**
@@ -36,7 +43,7 @@ public class QuizGUI extends javax.swing.JFrame {
         jSpinner1 = new javax.swing.JSpinner();
         titlePNL = new javax.swing.JPanel();
         titleLBL = new javax.swing.JLabel();
-        learnNavbar2 = new goal12.LearnAbooh.learnNavbar();
+        learnNavbar = new goal12.LearnAbooh.learnNavbar();
         navbar1 = new goal12.Navbar();
         contentPNL = new javax.swing.JPanel();
         quizPNL = new javax.swing.JPanel();
@@ -66,7 +73,7 @@ public class QuizGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(titleLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(learnNavbar2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(learnNavbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         titlePNLLayout.setVerticalGroup(
@@ -75,7 +82,7 @@ public class QuizGUI extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(titlePNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(titleLBL)
-                    .addComponent(learnNavbar2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(learnNavbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -202,7 +209,7 @@ public class QuizGUI extends javax.swing.JFrame {
 
     private void viewScoresBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewScoresBTNActionPerformed
         // TODO add your handling code here:
-        ScoresGUI myScores = new ScoresGUI();
+        ScoresGUI myScores = new ScoresGUI(currentPlayer);
         myScores.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_viewScoresBTNActionPerformed
@@ -237,7 +244,7 @@ public class QuizGUI extends javax.swing.JFrame {
     private javax.swing.JPanel contentPNL;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JSpinner jSpinner1;
-    private goal12.LearnAbooh.learnNavbar learnNavbar2;
+    private goal12.LearnAbooh.learnNavbar learnNavbar;
     private goal12.Navbar navbar1;
     private javax.swing.JButton nextBTN;
     private javax.swing.JRadioButton option1RB;

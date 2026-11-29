@@ -21,6 +21,7 @@ public class ScoresGUI extends javax.swing.JFrame {
     /**
      * Creates new form ScoresGUI
      */
+    private Player currentPlayer;
     public ScoresGUI() {
         initComponents();
         setSize(900, 700);
@@ -34,6 +35,12 @@ public class ScoresGUI extends javax.swing.JFrame {
 
         DefaultTableCellRenderer scoresHeaderTableCellRenderer = (DefaultTableCellRenderer) scoresHeader.getDefaultRenderer();
         scoresHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+    }
+    
+    public ScoresGUI(Player currentPlayer) {
+        this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
     }
 
     /**

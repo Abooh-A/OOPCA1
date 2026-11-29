@@ -21,6 +21,7 @@ public class PledgeGUI extends javax.swing.JFrame {
     /**
      * Creates new form PledgeGUI
      */
+    private Player currentPlayer;
     public PledgeGUI() {
         initComponents();
         setSize(900, 700);
@@ -34,6 +35,11 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         DefaultTableCellRenderer pledgeHeaderTableCellRenderer = (DefaultTableCellRenderer) pledgeHeader.getDefaultRenderer();
         pledgeHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+    }
+    public PledgeGUI(Player currentPlayer) {
+        this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
     }
 
     /**

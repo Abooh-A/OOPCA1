@@ -11,10 +11,12 @@ package goal12.LearnAbooh;
 public class Details implements Displayable {
 
     private String name, userId;
-
-    public Details(String name, String userId) {
+    private static int playerCounter = 1;
+    
+    public Details(String name) {
         this.name = name;
-        this.userId = userId;
+        userId = "P-" + playerCounter + name.charAt(0);
+        playerCounter += 1;
     }
 
     public String getName() {
