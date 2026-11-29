@@ -4,20 +4,54 @@
  */
 package goal12.ActJulieta;
 
+import java.awt.CardLayout;
+
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Julieta Marina Sorrentino
  */
 public class ActMenuGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ActMenuGUI.class.getName());
 
+    private RecyclingGUI recyclingPanel;
+    private GoSustainableGUI sustainablePanel;
+    
+    //data members to output: 
+    private String msgVerify = "";
+    private String district = "";
+    
+    //Info Session User - only one 
+    public static User myUser;
+    
     /**
      * Creates new form ActMenuGUI
      */
     public ActMenuGUI() {
         initComponents();
+        
+        //Decide the same size for everyone
+        setSize(900, 800);
+        setLocationRelativeTo(null);
+        
+        recyclingPanel = new RecyclingGUI();
+        sustainablePanel = new GoSustainableGUI();
+        
+        userDetailsPanel.setVisible(false);
+        scrollArea.setVisible(false);
+        //sectionsPanel.setVisible(false);
+        
+        
+        sectionsPanel.add(recyclingPanel, "Recycling TODO");
+        sectionsPanel.add(sustainablePanel, "Go Sustainable");
+        
+        recyclingPanel.listUnavailable();
+        
+        errorMsgNameLBL.setText("");
+        errorMsgEircodeLBL.setText("");
+        
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,31 +62,346 @@ public class ActMenuGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        recyclingBTN = new javax.swing.JButton();
+        goSustainableBTN = new javax.swing.JButton();
+        navbar1 = new goal12.Navbar();
+        titleActPNL = new javax.swing.JPanel();
+        titleActLBL = new javax.swing.JLabel();
+        scrollArea = new javax.swing.JScrollPane();
+        sectionsPanel = new javax.swing.JPanel();
+        sessionPanel = new javax.swing.JPanel();
+        saveUserDetailsBTN = new javax.swing.JButton();
+        errorMsgEircodeLBL = new javax.swing.JLabel();
+        errorMsgNameLBL = new javax.swing.JLabel();
+        nameLBL = new javax.swing.JLabel();
+        eircodeLBL = new javax.swing.JLabel();
+        eircodeTF = new javax.swing.JTextField();
+        nameTF = new javax.swing.JTextField();
+        userDetailsPanel = new javax.swing.JPanel();
+        userDistrictLBL = new javax.swing.JLabel();
+        userNameLBL = new javax.swing.JLabel();
+        resetDetailsBTN = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setAlwaysOnTop(true);
+        setBounds(new java.awt.Rectangle(0, 30, 0, 0));
 
-        jLabel1.setText("Act");
+        recyclingBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        recyclingBTN.setText("Recycling-to-do");
+        recyclingBTN.addActionListener(this::recyclingBTNActionPerformed);
+
+        goSustainableBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        goSustainableBTN.setText("Go Sustainable");
+        goSustainableBTN.addActionListener(this::goSustainableBTNActionPerformed);
+
+        titleActPNL.setBackground(new java.awt.Color(162, 126, 234));
+        titleActPNL.setForeground(new java.awt.Color(255, 253, 253));
+
+        titleActLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 36)); // NOI18N
+        titleActLBL.setForeground(new java.awt.Color(242, 242, 242));
+        titleActLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        titleActLBL.setText("ACT");
+
+        javax.swing.GroupLayout titleActPNLLayout = new javax.swing.GroupLayout(titleActPNL);
+        titleActPNL.setLayout(titleActPNLLayout);
+        titleActPNLLayout.setHorizontalGroup(
+            titleActPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(titleActPNLLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(titleActLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(17, 17, 17))
+        );
+        titleActPNLLayout.setVerticalGroup(
+            titleActPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(titleActPNLLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(titleActLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
+
+        scrollArea.setBorder(null);
+
+        sectionsPanel.setAutoscrolls(true);
+        sectionsPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        sectionsPanel.setLayout(new java.awt.CardLayout());
+        scrollArea.setViewportView(sectionsPanel);
+        sectionsPanel.getAccessibleContext().setAccessibleDescription("");
+
+        sessionPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        sessionPanel.setMixingCutoutShape(null);
+
+        saveUserDetailsBTN.setText("Save Details");
+        saveUserDetailsBTN.addActionListener(this::saveUserDetailsBTNActionPerformed);
+
+        errorMsgEircodeLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
+        errorMsgEircodeLBL.setForeground(new java.awt.Color(204, 0, 51));
+        errorMsgEircodeLBL.setText("ddd");
+
+        errorMsgNameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
+        errorMsgNameLBL.setForeground(new java.awt.Color(204, 0, 51));
+        errorMsgNameLBL.setText("ddd");
+
+        nameLBL.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        nameLBL.setText("Name");
+
+        eircodeLBL.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        eircodeLBL.setText("Eircode");
+
+        nameTF.addActionListener(this::nameTFActionPerformed);
+
+        javax.swing.GroupLayout sessionPanelLayout = new javax.swing.GroupLayout(sessionPanel);
+        sessionPanel.setLayout(sessionPanelLayout);
+        sessionPanelLayout.setHorizontalGroup(
+            sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sessionPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(nameLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(eircodeLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(saveUserDetailsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(eircodeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 199, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(errorMsgEircodeLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(errorMsgNameLBL))
+                .addContainerGap())
+        );
+        sessionPanelLayout.setVerticalGroup(
+            sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sessionPanelLayout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addGroup(sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(errorMsgNameLBL)
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nameLBL))
+                .addGap(6, 6, 6)
+                .addGroup(sessionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(errorMsgEircodeLBL)
+                    .addComponent(eircodeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(eircodeLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(saveUserDetailsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        userDetailsPanel.setToolTipText("");
+        userDetailsPanel.setMixingCutoutShape(null);
+
+        userDistrictLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
+        userDistrictLBL.setForeground(new java.awt.Color(102, 102, 102));
+        userDistrictLBL.setText("district");
+
+        userNameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+        userNameLBL.setText("user name");
+
+        resetDetailsBTN.setText("Reset Details");
+        resetDetailsBTN.addActionListener(this::resetDetailsBTNActionPerformed);
+
+        javax.swing.GroupLayout userDetailsPanelLayout = new javax.swing.GroupLayout(userDetailsPanel);
+        userDetailsPanel.setLayout(userDetailsPanelLayout);
+        userDetailsPanelLayout.setHorizontalGroup(
+            userDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userDetailsPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(userDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(userNameLBL)
+                    .addComponent(userDistrictLBL))
+                .addGap(57, 57, 57)
+                .addComponent(resetDetailsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(39, Short.MAX_VALUE))
+        );
+        userDetailsPanelLayout.setVerticalGroup(
+            userDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userDetailsPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(userDetailsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(resetDetailsBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(userDetailsPanelLayout.createSequentialGroup()
+                        .addComponent(userNameLBL)
+                        .addGap(4, 4, 4)
+                        .addComponent(userDistrictLBL)))
+                .addContainerGap())
+        );
+
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(162, 126, 234));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("JULIETA MARINA SORRENTINO");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(titleActPNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(148, 148, 148)
-                .addComponent(jLabel1)
-                .addContainerGap(233, Short.MAX_VALUE))
+                .addGap(180, 180, 180)
+                .addComponent(navbar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(179, 179, 179))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(scrollArea)
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(245, 245, 245)
+                .addComponent(sessionPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(45, 45, 45))
+            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(103, 103, 103)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(userDetailsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(recyclingBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(81, 81, 81)
+                        .addComponent(goSustainableBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(104, 104, 104))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(63, 63, 63)
+                .addContainerGap()
+                .addComponent(navbar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
                 .addComponent(jLabel1)
-                .addContainerGap(220, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(titleActPNL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(sessionPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userDetailsPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(recyclingBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE)
+                    .addComponent(goSustainableBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 39, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(scrollArea, javax.swing.GroupLayout.DEFAULT_SIZE, 623, Short.MAX_VALUE)
+                .addGap(17, 17, 17))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void recyclingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_recyclingBTNActionPerformed
+        // TODO add your handling code here:
+        scrollArea.setVisible(true);
+        getContentPane().revalidate();
+        getContentPane().repaint(); 
+        //sectionsPanel.setVisible(true);
+        
+        CardLayout cl = (CardLayout) sectionsPanel.getLayout();
+        cl.show(sectionsPanel, "Recycling TODO");
+       
+        
+    }//GEN-LAST:event_recyclingBTNActionPerformed
+
+    private void goSustainableBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goSustainableBTNActionPerformed
+        // TODO add your handling code here:
+        scrollArea.setVisible(true);
+
+        getContentPane().revalidate(); 
+        getContentPane().repaint(); 
+        
+        CardLayout cl = (CardLayout) sectionsPanel.getLayout();
+        cl.show(sectionsPanel, "Go Sustainable");
+    }//GEN-LAST:event_goSustainableBTNActionPerformed
+
+    private void saveUserDetailsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveUserDetailsBTNActionPerformed
+        // TODO add your handling code here:
+        //clean fields (in case there is any all error message):
+        errorMsgNameLBL.setText("");
+        errorMsgEircodeLBL.setText("");
+        
+        User tempUser = new User();
+        
+        // only is the fields are not empty
+        if((nameTF.getText()).isEmpty() == false && (eircodeTF.getText()).isEmpty()== false){
+
+            tempUser.setEircode(eircodeTF.getText());
+            tempUser.setName(nameTF.getText());
+            tempUser.verificateEircode();
+
+            msgVerify = tempUser.getMsgVerify();
+            district = tempUser.getDistrict();
+            
+            // means it was verified: 
+            if(district.isEmpty() == false){
+                
+                // once the 'session' was open this field and buttons are not available
+                sessionPanel.setVisible(false);
+                
+                //save the session:
+                myUser = tempUser;
+                
+                //set the information in the labels: 
+                userNameLBL.setText(myUser.getName());
+                
+                if(district.equals("0")){
+                    userDistrictLBL.setText(msgVerify);
+                }else{
+                    userDistrictLBL.setText(myUser.getDistrict());
+                }
+                
+                // make the User Details Panel visible:
+                userDetailsPanel.setVisible(true);
+                
+                //Send the details to the other GUIs
+                recyclingPanel.setUserInfo(myUser);
+                recyclingPanel.listAvailable();
+                
+                sustainablePanel.setUserInfo(myUser);
+                sustainablePanel.userFunctAvailable();
+                
+                //clean fields:
+                nameTF.setText("");
+                eircodeTF.setText("");
+
+            }else{
+                errorMsgEircodeLBL.setText(msgVerify);
+                 
+            }// end if statement for open user session
+            
+
+            
+        }else{
+            if(nameTF.getText().isEmpty()){
+                errorMsgNameLBL.setText("You need to enter your name");
+            }
+            
+            if(eircodeTF.getText().isEmpty()){
+                errorMsgEircodeLBL.setText("You need to enter your eircode");
+            }
+                 
+        }
+
+        // end of saveUserDetails button   
+    }//GEN-LAST:event_saveUserDetailsBTNActionPerformed
+
+    private void nameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nameTFActionPerformed
+
+    private void resetDetailsBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resetDetailsBTNActionPerformed
+        // TODO add your handling code here:
+        myUser = new User();
+        
+        recyclingPanel.setUserInfo(myUser);
+        recyclingPanel.listUnavailable();
+        recyclingPanel.cleanFields();
+        
+        sustainablePanel.setUserInfo(myUser);
+        sustainablePanel.userFunctUnavailable();
+        
+        
+        userDetailsPanel.setVisible(false);
+        sessionPanel.setVisible(true);
+        
+    }//GEN-LAST:event_resetDetailsBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -80,6 +429,25 @@ public class ActMenuGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel eircodeLBL;
+    private javax.swing.JTextField eircodeTF;
+    private javax.swing.JLabel errorMsgEircodeLBL;
+    private javax.swing.JLabel errorMsgNameLBL;
+    private javax.swing.JButton goSustainableBTN;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel nameLBL;
+    private javax.swing.JTextField nameTF;
+    private goal12.Navbar navbar1;
+    private javax.swing.JButton recyclingBTN;
+    private javax.swing.JButton resetDetailsBTN;
+    private javax.swing.JButton saveUserDetailsBTN;
+    private javax.swing.JScrollPane scrollArea;
+    private javax.swing.JPanel sectionsPanel;
+    private javax.swing.JPanel sessionPanel;
+    private javax.swing.JLabel titleActLBL;
+    private javax.swing.JPanel titleActPNL;
+    private javax.swing.JPanel userDetailsPanel;
+    private javax.swing.JLabel userDistrictLBL;
+    private javax.swing.JLabel userNameLBL;
     // End of variables declaration//GEN-END:variables
 }
