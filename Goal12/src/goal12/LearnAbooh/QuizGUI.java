@@ -4,29 +4,35 @@
  */
 package goal12.LearnAbooh;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Obaapanin Abooh Agyekum <your.name at your.org>
  */
 public class QuizGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(QuizGUI.class.getName());
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(QuizGUI.class.getName());
+    private Quiz quiz;
+    private int currentIndex = 0;
+    private int runningScore = 0;
     /**
      * Creates new form QuizGUI
      */
     private Player currentPlayer;
+
     public QuizGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
     }
-    
+
     public QuizGUI(Player currentPlayer) {
         this(); //Calling other constructor
         this.currentPlayer = currentPlayer;
         learnNavbar.setPlayer(currentPlayer);
+        buildQuiz();
     }
 
     /**
@@ -213,6 +219,19 @@ public class QuizGUI extends javax.swing.JFrame {
         myScores.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_viewScoresBTNActionPerformed
+
+    private void buildQuiz() {
+        quiz = new Quiz();
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        FileManager fm = new FileManager(questionFile, "pledgeFile", "scoreFile");
+        fm.loadQuestions(quiz);
+
+        if (quiz.getQuestionCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Quiz could not be loaded");
+            nextBTN.setEnabled(false);
+            return;
+        }
+    }
 
     /**
      * @param args the command line arguments
