@@ -89,6 +89,9 @@
   <SubComponents>
     <Component class="javax.swing.JButton" name="recyclingBTN">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Helvetica Neue" size="14" style="0"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Recycling-to-do"/>
       </Properties>
       <Events>
@@ -97,6 +100,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="goSustainableBTN">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Helvetica Neue" size="14" style="0"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Go Sustainable"/>
       </Properties>
       <Events>

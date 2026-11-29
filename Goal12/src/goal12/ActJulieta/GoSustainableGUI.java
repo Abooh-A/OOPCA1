@@ -53,6 +53,9 @@ public class GoSustainableGUI extends javax.swing.JPanel {
             ideasCB.addItem(i.getActivity());
         }
         
+        //fields:
+        errorMsgCoffeeLBL.setText("");
+        locationMsgLBL.setText("");
         
         userDistrictSearchBTN.setVisible(false);
         
@@ -109,11 +112,11 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     }
     
     private void displaySearchPlaces(){
-
+        locationMsgLBL.setText("");
         resultSearch = PlaceList.getInstance().searchPlaces(typesP);
         
         if(resultSearch.isEmpty()){ // change this
-            System.out.println("No match founddd");
+            locationMsgLBL.setText("No match found");
         }else{
             displayResultPlaces(resultSearch);
         }
@@ -121,11 +124,11 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     }
     
     private void displayGralSearch(){
-    
+        locationMsgLBL.setText("");
         resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
   
         if(resultSearchGral.isEmpty()){ // change this
-            System.out.println("No match found for gral");
+            locationMsgLBL.setText("No information found");
             
         }else{
             generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
@@ -135,10 +138,11 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     
     
     private void displaySearchWDistrict(String district){
+        locationMsgLBL.setText("");
         resultSearch = PlaceList.getInstance().searchPlaces(typesP, district);
         
         if(resultSearch.isEmpty()){ // change this
-            System.out.println("No match founddd");
+            locationMsgLBL.setText("No results for the district");
         }else{
             displayResultPlaces(resultSearch);
         }
@@ -196,8 +200,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         subtitleSustainableLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         subtitleSustainableLBL.setText("GO SUSTAINABLE!");
 
+        ideaLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         ideaLBL.setText("Choose a plan");
-        ideaLBL.setPreferredSize(null);
         ideaLBL.setRequestFocusEnabled(false);
 
         subtitleSustainable.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
@@ -206,6 +210,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         subtitleSustainable.setText("Check the small changes you can make to transform your plan to sustainable friendly");
 
         buttonGroup1.add(stampsRB);
+        stampsRB.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         stampsRB.setText("Stamps for a Free Coffee");
         stampsRB.addActionListener(this::stampsRBActionPerformed);
 
@@ -219,11 +224,14 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         jScrollPane1.setViewportView(resultSavingsTA);
 
         buttonGroup1.add(discountRB);
+        discountRB.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         discountRB.setText("Discount on each Coffee");
         discountRB.addActionListener(this::discountRBActionPerformed);
 
+        avgPriceLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         avgPriceLBL.setText("Average Price per coffee");
 
+        calculateSavingBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         calculateSavingBTN.setText("Calculate Weekly Savings");
         calculateSavingBTN.addActionListener(this::calculateSavingBTNActionPerformed);
 
@@ -238,6 +246,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         resultSavingsTA1.setOpaque(false);
         jScrollPane2.setViewportView(resultSavingsTA1);
 
+        coffeesPerWeekLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         coffeesPerWeekLBL.setLabelFor(coffeesPerWeekTF);
         coffeesPerWeekLBL.setText("Coffees for week");
 
@@ -253,10 +262,10 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         coffeePanelLayout.setHorizontalGroup(
             coffeePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, coffeePanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(coffeePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(calculateSavingBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 242, Short.MAX_VALUE)
                     .addGroup(coffeePanelLayout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addGroup(coffeePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,10 +284,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(coffeePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(coffeesPerWeekTF)
-                                    .addComponent(avgPriceTF)))
-                            .addGroup(coffeePanelLayout.createSequentialGroup()
-                                .addComponent(errorMsgCoffeeLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 2, Short.MAX_VALUE)))))
+                                    .addComponent(avgPriceTF)))))
+                    .addComponent(errorMsgCoffeeLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -312,8 +319,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                         .addGap(18, 18, 18))))
         );
 
+        ideasCB.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         ideasCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {}));
-        ideasCB.setPreferredSize(null);
         ideasCB.setRequestFocusEnabled(false);
         ideasCB.addActionListener(this::ideasCBActionPerformed);
 
@@ -350,7 +357,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         planAndLocationPanelLayout.setVerticalGroup(
             planAndLocationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(planAndLocationPanelLayout.createSequentialGroup()
-                .addComponent(ideasCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(ideasCB, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(descriptionSection)
                 .addGap(12, 12, 12))
@@ -381,6 +388,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         });
         tablePlacesArea.setViewportView(placesDisplayTBL);
 
+        placesLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         placesLBL.setText("Locations");
 
         userDistrictSearchBTN.setText("UserD");
@@ -407,7 +415,8 @@ public class GoSustainableGUI extends javax.swing.JPanel {
         });
         tablePlacesArea1.setViewportView(placesDisplayTBL1);
 
-        locationMsgLBL.setFont(new java.awt.Font("Helvetica Neue", 2, 12)); // NOI18N
+        locationMsgLBL.setFont(new java.awt.Font("Helvetica Neue", 2, 13)); // NOI18N
+        locationMsgLBL.setForeground(new java.awt.Color(102, 0, 153));
         locationMsgLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         locationMsgLBL.setText("Location Msg");
 
@@ -439,9 +448,9 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                     .addComponent(allLocationBTN)
                     .addComponent(userDistrictSearchBTN))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(locationMsgLBL)
-                .addGap(3, 3, 3)
-                .addComponent(tablePlacesArea, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
+                .addComponent(locationMsgLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(tablePlacesArea, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -462,7 +471,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(ideaLBL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(ideaLBL))
                     .addComponent(coffeePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
@@ -480,8 +489,9 @@ public class GoSustainableGUI extends javax.swing.JPanel {
                 .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(ideaLBL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(6, 6, 6)
+                        .addComponent(ideaLBL)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(coffeePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(planAndLocationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)

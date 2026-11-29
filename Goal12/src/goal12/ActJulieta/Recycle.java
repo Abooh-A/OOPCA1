@@ -56,7 +56,16 @@ public class Recycle extends EcoAction implements Serializable{
     //Display Details:
     //@Override
     public String displayDetails(){
-        return "Waste Type: " + wasteType.toUpperCase() + "\n\tPlace: " + place.getName() + "\n\tAddress: " + place.getAddress() + "\n\t" + place.getInfo();
+        
+        String details;
+        
+        if(place.getAddress() == null){
+            details = "Waste Type: " + wasteType.toUpperCase() + "\n\tPlace: " + place.getName() + "\n\t" + place.getInfo() + "\n\tLink: " + place.getLink();
+        }else{
+            details = "Waste Type: " + wasteType.toUpperCase() + "\n\tPlace: " + place.getName() + "\n\tAddress: " + place.getAddress() + "\n\t" + place.getInfo();
+        }
+        
+        return details;
     }
     
 }

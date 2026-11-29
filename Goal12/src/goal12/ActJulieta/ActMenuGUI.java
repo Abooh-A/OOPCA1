@@ -87,9 +87,11 @@ public class ActMenuGUI extends javax.swing.JFrame {
         setAlwaysOnTop(true);
         setBounds(new java.awt.Rectangle(0, 30, 0, 0));
 
+        recyclingBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         recyclingBTN.setText("Recycling-to-do");
         recyclingBTN.addActionListener(this::recyclingBTNActionPerformed);
 
+        goSustainableBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         goSustainableBTN.setText("Go Sustainable");
         goSustainableBTN.addActionListener(this::goSustainableBTNActionPerformed);
 
