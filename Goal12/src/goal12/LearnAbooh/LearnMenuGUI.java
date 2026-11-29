@@ -15,6 +15,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LearnMenuGUI.class.getName());
 
     private Player currentPlayer;
+    private static Player savedPlayer; //static so that keeps the player when the menu is reopened from the either navbar
 
     /**
      * Creates new form LearnGUI
@@ -24,6 +25,11 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+        
+        if (savedPlayer != null) {
+            currentPlayer = savedPlayer;
+            welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
+        }
     }
 
     public LearnMenuGUI(Player currentPlayer) {
@@ -202,6 +208,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         Details details = new Details(username);
         currentPlayer = new Player(details);
+        savedPlayer = currentPlayer;
 
         welcomeMsgLBL.setText("Welcome, " + username);//https://www.geeksforgeeks.org/java/jlabel-java-swing/
     }//GEN-LAST:event_submitBTNActionPerformed
