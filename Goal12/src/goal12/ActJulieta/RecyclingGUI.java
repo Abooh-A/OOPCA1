@@ -16,173 +16,171 @@ import javax.swing.table.DefaultTableModel;
  * @author Julieta Marina Sorrentino
  */
 public class RecyclingGUI extends javax.swing.JPanel {
-    
+
     //List for WASTE TYPES:
-    private String[] wasteTypes = { "", "Glass", "Clothes", "Batteries", "Electronics", "DRS Bottles & Cans" };
-    
+    private String[] wasteTypes = {"", "Glass", "Clothes", "Batteries", "Electronics", "DRS Bottles & Cans"};
+
     //User Information will be stored in;
     public User userInfo;
-    
+
     //For searching and then Add
-    ArrayList<Place> resultSearch; 
-    ArrayList<String> typesP;
-    ArrayList<Place> resultSearchGral;
-    
+    private ArrayList<Place> resultSearch;
+    private ArrayList<String> typesP;
+    private ArrayList<Place> resultSearchGral;
+
     //For store results and then save:
-    Deposit drsResults = new Deposit();
-    
+    private Deposit drsResults = new Deposit();
+
     //Preparing User Recycle List display:
     private DefaultListModel<String> listModel = new DefaultListModel<>();
     private SpinnerNumberModel spinnerL = new SpinnerNumberModel(0, 0, 100, 1);
     private SpinnerNumberModel spinnerO = new SpinnerNumberModel(0, 0, 100, 1);
-    
+
     /**
      * Creates new form RecyclingGUI
      */
     public RecyclingGUI() {
         initComponents();
-        setSize(750,700);
-        
+        setSize(750, 700);
+
         //Panels that need to be hidden:
         drsPanel.setVisible(false);
         searchPlacesPanel.setVisible(false);
         generalInfoPanel.setVisible(false);
-        
+        loadPanel.setVisible(false);
+
         //clear the fields
         tableMsgLBL.setText("");
+        listMsgLBL.setText("");
 
         //Adding WASTE TYPES
-        for(int i = 0; i < wasteTypes.length; i++){
+        for (int i = 0; i < wasteTypes.length; i++) {
             typeWasteCB.addItem(wasteTypes[i]);
         }
-        
 
         qLessSP.setModel(spinnerL);
         qOverSP.setModel(spinnerO);
-           
+
     }
-    
+
     //--------------METHODS------------------
-    
     //CLEAN FIELD:
-    public void cleanFields(){
+    public void cleanFields() {
 
         generalInfoLBL.setText("");
-        generalInfoTA.setText("");      
+        generalInfoTA.setText("");
         listMsgLBL.setText("");
         tableMsgLBL.setText("");
-        
+
         qLessSP.setValue(0);
         qOverSP.setValue(0);
         resultLessHalfLitreLBL.setText("");
         resultOverHalfLitreLBL.setText("");
-        
-        
-        typeWasteCB.setSelectedIndex(0);    
-        
+
+        typeWasteCB.setSelectedIndex(0);
+
         DefaultTableModel modelTBL = (DefaultTableModel) placesDisplayTBL.getModel();
         modelTBL.setRowCount(0);
-        
+
     }
-    
+
     //--------------------------------
     //SETTER To get the User Information
-    public void setUserInfo(User userInfo){
+    public void setUserInfo(User userInfo) {
         this.userInfo = userInfo;
         //System.out.println(this.userInfo.getName());
     }
-   
+
     //Make List available: -- Depending if the user is registered or not, after getting info from ActMainGUI
-    public void listAvailable(){        
+    public void listAvailable() {
         LocalDate dateList = LocalDate.now();
         String nameList = userInfo.getName();
-        
+
         for (Component c : listDisplayPanel.getComponents()) {
             c.setEnabled(true);
         }
         addBTN.setEnabled(true);
         userDistrictSearchBTN.setEnabled(true);
-        
-        listMsgLBL.setText("");
+
+        registerMsgLBL.setText("");
         listTitleTF.setText(nameList + "_" + dateList);
-        
+
         deleteBTN.setEnabled(false);
     }
-    
-    public void listUnavailable(){
+
+    public void listUnavailable() {
         for (Component c : listDisplayPanel.getComponents()) {
             c.setEnabled(false);
         }
-        listMsgLBL.setText("To create your Recycling List, please register");
+        registerMsgLBL.setText("To create your Recycling List, please register");
         addBTN.setEnabled(false);
         userDistrictSearchBTN.setEnabled(false);
         listModel = new DefaultListModel<>();
-       
+
         displayListLST.setModel(listModel);
         listTitleTF.setText("My List");
     }
-    
+
     //Display Result User Recycle List:
     private void displayUserRecycleList(ArrayList<Recycle> listRecycle) {
         listModel.clear();
 
         for (Recycle r : listRecycle) {
-            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") +  "<br> \n-------- </div></html>");
+            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") + "<br> \n-------- </div></html>");
         }
     }
-    
+
     //--------------------------------
-    
     //Display Result in the table
-    private void displayResultPlaces(ArrayList<Place> result){
+    private void displayResultPlaces(ArrayList<Place> result) {
         tableMsgLBL.setText("");
 
         DefaultTableModel model = (DefaultTableModel) placesDisplayTBL.getModel();
         model.setRowCount(0);
-        
+
         //(String name, String address, String placeType, String district, String info, String link)
-        for(Place p: result){
-            model.addRow(new Object[]{ p.getName(), p.getAddress(), p.getPlaceType(), p.getDistrict(), p.getInfo(), p.getLink() });
+        for (Place p : result) {
+            model.addRow(new Object[]{p.getName(), p.getAddress(), p.getPlaceType(), p.getDistrict(), p.getInfo(), p.getLink()});
         }
-        
-        if(result.isEmpty()){ // change this
+
+        if (result.isEmpty()) { // change this
             tableMsgLBL.setText("No results found");
         }
-        
+
     }
-    
+
     //Display Result in Search:
     //from switch
-    private void displaySearchPlaces(ArrayList<String> typesP){
-        
-        if(userInfo != null){
-                    
-            if(!userInfo.getDistrict().equals("0")){
+    private void displaySearchPlaces(ArrayList<String> typesP) {
+
+        if (userInfo != null) {
+
+            if (!userInfo.getDistrict().equals("0")) {
                 searchPlacesPanel.setVisible(true);
                 generalInfoPanel.setVisible(false);
 
                 resultSearch = PlaceList.getInstance().searchPlaces(typesP, userInfo.getDistrict());
                 displayResultPlaces(resultSearch);
-                
+
                 userDistrictSearchBTN.setEnabled(true);
-                
-            }else{
+
+            } else {
                 //General Info
                 //add the info somewhere and show it here.
                 searchPlacesPanel.setVisible(false);
                 generalInfoPanel.setVisible(true);
-                
+
                 resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
                 generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
                 generalInfoLBL.setText(resultSearchGral.get(0).getName());
             }
 
-        }else{
+        } else {
             searchPlacesPanel.setVisible(true);
 
             resultSearch = PlaceList.getInstance().searchPlaces(typesP);
             displayResultPlaces(resultSearch);
-                  
+
             generalInfoPanel.setVisible(true);
             resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
             generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
@@ -190,25 +188,20 @@ public class RecyclingGUI extends javax.swing.JPanel {
         }
 
     }
-    
+
     //from buttons filters:
-    private void displayPlacesByDistrictNType(ArrayList<String> typesP){
+    private void displayPlacesByDistrictNType(ArrayList<String> typesP) {
         resultSearch = PlaceList.getInstance().searchPlaces(typesP, userInfo.getDistrict());
         displayResultPlaces(resultSearch);
     }
-    
-    private void displayPlacesByType(ArrayList<String> typesP){
+
+    private void displayPlacesByType(ArrayList<String> typesP) {
         resultSearch = PlaceList.getInstance().searchPlaces(typesP);
         displayResultPlaces(resultSearch);
     }
-    
-    private void filterByDistrict(ArrayList<String> typesP, String district){
-        resultSearch = PlaceList.getInstance().searchPlaces(typesP, district);
-        displayResultPlaces(resultSearch);
-    } //add field for this
-   
+
+
     //--------------------------------
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -221,8 +214,8 @@ public class RecyclingGUI extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        generalInfoTA = new javax.swing.JTextArea();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        generalInfoTA1 = new javax.swing.JTextArea();
         subtitleRecyclingLBL = new javax.swing.JLabel();
         drsPanel = new javax.swing.JPanel();
         jSeparator1 = new javax.swing.JSeparator();
@@ -252,6 +245,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
         saveListBTN = new javax.swing.JButton();
         downloadFileBTN = new javax.swing.JButton();
         listMsgLBL = new javax.swing.JLabel();
+        loadBTN = new javax.swing.JButton();
+        loadPanel = new javax.swing.JPanel();
+        nameLoadFileLBL = new javax.swing.JLabel();
+        confirmLoadBTN = new javax.swing.JButton();
+        nameLoadFileTF = new javax.swing.JTextField();
         generalInfoPanel = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         generalInfoTA = new javax.swing.JTextArea();
@@ -263,6 +261,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
         wasteTypeLBL = new javax.swing.JLabel();
         rTitleLBL = new javax.swing.JLabel();
         cleanBTN = new javax.swing.JButton();
+        registerMsgLBL = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -288,14 +287,14 @@ public class RecyclingGUI extends javax.swing.JPanel {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        generalInfoTA.setEditable(false);
-        generalInfoTA.setColumns(20);
-        generalInfoTA.setLineWrap(true);
-        generalInfoTA.setRows(5);
-        generalInfoTA.setText("Body with information");
-        generalInfoTA.setWrapStyleWord(true);
-        generalInfoTA.setBorder(null);
-        jScrollPane2.setViewportView(generalInfoTA);
+        generalInfoTA1.setEditable(false);
+        generalInfoTA1.setColumns(20);
+        generalInfoTA1.setLineWrap(true);
+        generalInfoTA1.setRows(5);
+        generalInfoTA1.setText("Body with information");
+        generalInfoTA1.setWrapStyleWord(true);
+        generalInfoTA1.setBorder(null);
+        jScrollPane3.setViewportView(generalInfoTA1);
 
         subtitleRecyclingLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 21)); // NOI18N
         subtitleRecyclingLBL.setForeground(new java.awt.Color(162, 126, 234));
@@ -471,6 +470,45 @@ public class RecyclingGUI extends javax.swing.JPanel {
         listMsgLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         listMsgLBL.setText("List msg");
 
+        loadBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        loadBTN.setText("Load a List");
+        loadBTN.addActionListener(this::loadBTNActionPerformed);
+
+        nameLoadFileLBL.setText("Name of the File (.dat)");
+
+        confirmLoadBTN.setText("CONFIRM");
+        confirmLoadBTN.addActionListener(this::confirmLoadBTNActionPerformed);
+
+        javax.swing.GroupLayout loadPanelLayout = new javax.swing.GroupLayout(loadPanel);
+        loadPanel.setLayout(loadPanelLayout);
+        loadPanelLayout.setHorizontalGroup(
+            loadPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(loadPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(loadPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(loadPanelLayout.createSequentialGroup()
+                        .addComponent(nameLoadFileTF)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loadPanelLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(nameLoadFileLBL)
+                        .addGap(50, 50, 50))
+                    .addGroup(loadPanelLayout.createSequentialGroup()
+                        .addComponent(confirmLoadBTN)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+        );
+        loadPanelLayout.setVerticalGroup(
+            loadPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(loadPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(nameLoadFileLBL)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(nameLoadFileTF, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(confirmLoadBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout listDisplayPanelLayout = new javax.swing.GroupLayout(listDisplayPanel);
         listDisplayPanel.setLayout(listDisplayPanelLayout);
         listDisplayPanelLayout.setHorizontalGroup(
@@ -485,9 +523,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
                                 .addGap(84, 84, 84)
                                 .addComponent(saveListBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(displayArea, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, listDisplayPanelLayout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(downloadFileBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(listDisplayPanelLayout.createSequentialGroup()
                                 .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -498,7 +533,13 @@ public class RecyclingGUI extends javax.swing.JPanel {
                         .addGap(1, 1, 1))
                     .addGroup(listDisplayPanelLayout.createSequentialGroup()
                         .addComponent(listMsgLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addContainerGap(19, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, listDisplayPanelLayout.createSequentialGroup()
+                        .addComponent(loadPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(listDisplayPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(downloadFileBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
+                            .addComponent(loadBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
         );
         listDisplayPanelLayout.setVerticalGroup(
             listDisplayPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -512,15 +553,23 @@ public class RecyclingGUI extends javax.swing.JPanel {
                     .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(listMsgLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(displayArea, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(listDisplayPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(deleteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(saveListBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(downloadFileBTN)
-                .addContainerGap())
+                    .addComponent(saveListBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(listDisplayPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(listDisplayPanelLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(downloadFileBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(loadBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, listDisplayPanelLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                        .addComponent(loadPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14))))
         );
 
         generalInfoTA.setEditable(false);
@@ -610,6 +659,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
+        registerMsgLBL.setFont(new java.awt.Font("Helvetica Neue", 2, 13)); // NOI18N
+        registerMsgLBL.setForeground(new java.awt.Color(102, 0, 153));
+        registerMsgLBL.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        registerMsgLBL.setText("List msg");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -623,7 +677,9 @@ public class RecyclingGUI extends javax.swing.JPanel {
                     .addComponent(drsPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 441, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(generalInfoPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 426, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, Short.MAX_VALUE)
-                .addComponent(listDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(listDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(registerMsgLBL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(25, 25, 25))
             .addGroup(layout.createSequentialGroup()
                 .addGap(114, 114, 114)
@@ -638,9 +694,10 @@ public class RecyclingGUI extends javax.swing.JPanel {
                 .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addComponent(listDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 260, Short.MAX_VALUE))
+                        .addGap(1, 1, 1)
+                        .addComponent(registerMsgLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(listDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(typeWastePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -658,11 +715,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private void downloadFileBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_downloadFileBTNActionPerformed
         // TODO add your handling code here:
 
-        if(!userInfo.getListRecycle().isEmpty()) {
+        if (!userInfo.getListRecycle().isEmpty()) {
             //userInfo.saveListTxt(listTitleTF.getText());
-            
+
             listMsgLBL.setText(userInfo.saveListTxt(listTitleTF.getText()));
-        }else{
+        } else {
             listMsgLBL.setText("Your list is empty.");
         }
     }//GEN-LAST:event_downloadFileBTNActionPerformed
@@ -671,69 +728,68 @@ public class RecyclingGUI extends javax.swing.JPanel {
         // TODO add your handling code here:
         resultSearch = new ArrayList<>();
         typesP = new ArrayList<>();
-        
+
         int opt = typeWasteCB.getSelectedIndex();
-        
-        
-        if(opt!=5){ // hidden pannels 
+
+        if (opt != 5) { // hidden pannels 
             drsPanel.setVisible(false);
         }
-        
+
         //Depending on the waste type choosen:
-        switch(opt){
+        switch (opt) {
             case 1: //GLASS (1)
                 typesP.add("glass");
                 displaySearchPlaces(typesP);
 
                 break;
-                
+
             case 2: //CLOTHES (2) oxfam_shop and oxfam_bank
                 typesP.add("oxfam_bank");
                 typesP.add("oxfam_shop");
                 displaySearchPlaces(typesP);
 
                 break;
-                
+
             case 3, 4: //BATTERIES && ELECTRONICS (3) electronics
                 typesP.add("electronics");
                 displaySearchPlaces(typesP);
-                
+
                 break;
-                
+
             case 5: //DRS BOTTLES/CANS (4)
                 drsPanel.setVisible(true);
                 searchPlacesPanel.setVisible(false);
-                
+
                 typesP.add("DRS");
                 generalInfoPanel.setVisible(true);
                 resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
                 generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
-                          
+                generalInfoLBL.setText(resultSearchGral.get(0).getName());
+
                 break;
-            
+
             default:
                 break;
         }
-               
 
-        
+
     }//GEN-LAST:event_typeWasteCBActionPerformed
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        
+
         int delIndex = displayListLST.getSelectedIndex();
-        
+
         userInfo.deleteRecycleItem(delIndex);
-        
+
         listMsgLBL.setText("Your Item has been deleted");
-        
+
         displayUserRecycleList(userInfo.getListRecycle());
-        
-        if(userInfo.getListRecycle().isEmpty()){
+
+        if (userInfo.getListRecycle().isEmpty()) {
             deleteBTN.setEnabled(false);
         }
-        
+
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     private void calculateDepositBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculateDepositBTNActionPerformed
@@ -741,7 +797,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
         //resultLessHalfLitreLBL.setText("");
         //resultOverHalfLitreLBL.setText("");
-        
         int qLess;
         int qOver;
 
@@ -751,24 +806,24 @@ public class RecyclingGUI extends javax.swing.JPanel {
         Deposit tempDep = new Deposit(qLess, qOver);
         tempDep.calculateSavings();
 
-        resultLessHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositLess()) );
-        resultOverHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositOver()) );
-        
+        resultLessHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositLess()));
+        resultOverHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositOver()));
+
         drsResults = tempDep;
 
     }//GEN-LAST:event_calculateDepositBTNActionPerformed
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        
-        if( (typeWasteCB.getSelectedIndex() > 0) && ( ((placesDisplayTBL.getSelectedRow()>-1) || userInfo.getDistrict().equals("0")) || typeWasteCB.getSelectedIndex()==5)){
+
+        if ((typeWasteCB.getSelectedIndex() > 0) && (((placesDisplayTBL.getSelectedRow() > -1) || userInfo.getDistrict().equals("0")) || typeWasteCB.getSelectedIndex() == 5)) {
 
             Recycle tempR = new Recycle();
 
-            if(typeWasteCB.getSelectedIndex()==5){   
-                if(!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)){
+            if (typeWasteCB.getSelectedIndex() == 5) {
+                if (!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)) {
                     tempR = (Deposit) drsResults;
-                }else{
+                } else {
                     listMsgLBL.setText("Add bottles/cans first and press 'Calculate' ");
                     return;
                 }
@@ -776,27 +831,26 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
             tempR.setWasteType(typeWasteCB.getItemAt(typeWasteCB.getSelectedIndex()));
 
-            if(searchPlacesPanel.isVisible()){
+            if (searchPlacesPanel.isVisible()) {
                 int rowNum = placesDisplayTBL.getSelectedRow();
                 tempR.setPlace(resultSearch.get(rowNum));
-            }else{
-                tempR.setPlace(resultSearchGral.get(0));        
+            } else {
+                tempR.setPlace(resultSearchGral.get(0));
             }
 
             userInfo.addRecycleItem(tempR);
             listMsgLBL.setText("Added");
 
             //confirmation
-
             //update the display:
             displayUserRecycleList(userInfo.getListRecycle());
             deleteBTN.setEnabled(true);
             cleanFields();
 
-        }else{
+        } else {
             listMsgLBL.setText("Select a Waste Type and choose/complete the info");
         }
-             
+
     }//GEN-LAST:event_addBTNActionPerformed
 
     private void listTitleTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listTitleTFActionPerformed
@@ -805,21 +859,21 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
     private void saveListBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListBTNActionPerformed
         // TODO add your handling code here:
-        
-        if(!userInfo.getListRecycle().isEmpty()) {
+
+        if (!userInfo.getListRecycle().isEmpty()) {
             //userInfo.saveListDat(listTitleTF.getText());
-            
+
             listMsgLBL.setText(userInfo.saveListDat(listTitleTF.getText()));
-        }else{
+        } else {
             listMsgLBL.setText("Your list is empty. Cannot be saved");
         }
-        
+
     }//GEN-LAST:event_saveListBTNActionPerformed
 
     private void userDistrictSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDistrictSearchBTNActionPerformed
         // TODO add your handling code here:
         displayPlacesByDistrictNType(typesP);
-        
+
     }//GEN-LAST:event_userDistrictSearchBTNActionPerformed
 
     private void allDistrictSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allDistrictSearchBTNActionPerformed
@@ -835,19 +889,38 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
         // TODO add your handling code here:
         ArrayList<Recycle> searchR = userInfo.searchByWasteType(searchTF.getText().trim());
-        
-        if(!searchR.isEmpty()){
+
+        if (!searchR.isEmpty()) {
             displayUserRecycleList(searchR);
-        }else{
+        } else {
             listMsgLBL.setText("No results");
         }
-        
+
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void allBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allBTNActionPerformed
         // TODO add your handling code here:
-        displayUserRecycleList(userInfo.getListRecycle());     
+        displayUserRecycleList(userInfo.getListRecycle());
     }//GEN-LAST:event_allBTNActionPerformed
+
+    private void loadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadBTNActionPerformed
+        // TODO add your handling code here:
+        loadPanel.setVisible(true);
+
+    }//GEN-LAST:event_loadBTNActionPerformed
+
+    private void confirmLoadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmLoadBTNActionPerformed
+        // TODO add your handling code here:
+        String nameList = nameLoadFileTF.getText();
+
+        listMsgLBL.setText(userInfo.loadList(nameList));
+
+        displayUserRecycleList(userInfo.getListRecycle());
+        if (!userInfo.getListRecycle().isEmpty()) {
+            listTitleTF.setText(nameList);
+        }
+        loadPanel.setVisible(false);
+    }//GEN-LAST:event_confirmLoadBTNActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -856,6 +929,7 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private javax.swing.JButton allDistrictSearchBTN;
     private javax.swing.JButton calculateDepositBTN;
     private javax.swing.JButton cleanBTN;
+    private javax.swing.JButton confirmLoadBTN;
     private javax.swing.JButton deleteBTN;
     private javax.swing.JScrollPane displayArea;
     private javax.swing.JList<String> displayListLST;
@@ -864,9 +938,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private javax.swing.JLabel generalInfoLBL;
     private javax.swing.JPanel generalInfoPanel;
     private javax.swing.JTextArea generalInfoTA;
+    private javax.swing.JTextArea generalInfoTA1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
@@ -874,12 +950,17 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private javax.swing.JPanel listDisplayPanel;
     private javax.swing.JLabel listMsgLBL;
     private javax.swing.JTextField listTitleTF;
+    private javax.swing.JButton loadBTN;
+    private javax.swing.JPanel loadPanel;
+    private javax.swing.JLabel nameLoadFileLBL;
+    private javax.swing.JTextField nameLoadFileTF;
     private javax.swing.JTable placesDisplayTBL;
     private javax.swing.JLabel qLessLBL;
     private javax.swing.JSpinner qLessSP;
     private javax.swing.JLabel qOverLBL;
     private javax.swing.JSpinner qOverSP;
     private javax.swing.JLabel rTitleLBL;
+    private javax.swing.JLabel registerMsgLBL;
     private javax.swing.JLabel resultLessHalfLitreLBL;
     private javax.swing.JLabel resultOverHalfLitreLBL;
     private javax.swing.JButton saveListBTN;

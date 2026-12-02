@@ -64,6 +64,6 @@ public abstract class CoffeeIdea extends Idea{
     
 
     //Abstract
-    public abstract String[] displayDetails();
+    protected abstract String[] displayDetails();
     
 }
