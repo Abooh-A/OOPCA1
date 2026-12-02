@@ -16,102 +16,99 @@ import javax.swing.table.DefaultTableModel;
  * @author Julieta Marina Sorrentino
  */
 public class RecyclingGUI extends javax.swing.JPanel {
-    
+
     //List for WASTE TYPES:
-    private String[] wasteTypes = { "", "Glass", "Clothes", "Batteries", "Electronics", "DRS Bottles & Cans" };
-    
+    private String[] wasteTypes = {"", "Glass", "Clothes", "Batteries", "Electronics", "DRS Bottles & Cans"};
+
     //User Information will be stored in;
     public User userInfo;
-    
+
     //For searching and then Add
-    ArrayList<Place> resultSearch; 
-    ArrayList<String> typesP;
-    ArrayList<Place> resultSearchGral;
-    
+    private ArrayList<Place> resultSearch;
+    private ArrayList<String> typesP;
+    private ArrayList<Place> resultSearchGral;
+
     //For store results and then save:
-    Deposit drsResults = new Deposit();
-    
+    private Deposit drsResults = new Deposit();
+
     //Preparing User Recycle List display:
     private DefaultListModel<String> listModel = new DefaultListModel<>();
     private SpinnerNumberModel spinnerL = new SpinnerNumberModel(0, 0, 100, 1);
     private SpinnerNumberModel spinnerO = new SpinnerNumberModel(0, 0, 100, 1);
-    
+
     /**
      * Creates new form RecyclingGUI
      */
     public RecyclingGUI() {
         initComponents();
-        setSize(750,700);
-        
+        setSize(750, 700);
+
         //Panels that need to be hidden:
         drsPanel.setVisible(false);
         searchPlacesPanel.setVisible(false);
         generalInfoPanel.setVisible(false);
         loadPanel.setVisible(false);
-        
+
         //clear the fields
         tableMsgLBL.setText("");
         listMsgLBL.setText("");
 
         //Adding WASTE TYPES
-        for(int i = 0; i < wasteTypes.length; i++){
+        for (int i = 0; i < wasteTypes.length; i++) {
             typeWasteCB.addItem(wasteTypes[i]);
         }
-        
 
         qLessSP.setModel(spinnerL);
         qOverSP.setModel(spinnerO);
-           
+
     }
-    
+
     //--------------METHODS------------------
-    
     //CLEAN FIELD:
-    public void cleanFields(){
+    public void cleanFields() {
 
         generalInfoLBL.setText("");
-        generalInfoTA.setText("");      
+        generalInfoTA.setText("");
         listMsgLBL.setText("");
         tableMsgLBL.setText("");
-        
+
         qLessSP.setValue(0);
         qOverSP.setValue(0);
         resultLessHalfLitreLBL.setText("");
         resultOverHalfLitreLBL.setText("");
-        
-        
-        typeWasteCB.setSelectedIndex(0);    
-        
+
+        typeWasteCB.setSelectedIndex(0);
+
         DefaultTableModel modelTBL = (DefaultTableModel) placesDisplayTBL.getModel();
         modelTBL.setRowCount(0);
-        
+
     }
-    
+
     //--------------------------------
     //SETTER To get the User Information
-    public void setUserInfo(User userInfo){
+    public void setUserInfo(User userInfo) {
         this.userInfo = userInfo;
         //System.out.println(this.userInfo.getName());
     }
-   
+
     //Make List available: -- Depending if the user is registered or not, after getting info from ActMainGUI
-    public void listAvailable(){        
+    public void listAvailable() {
         LocalDate dateList = LocalDate.now();
         String nameList = userInfo.getName();
-        
+
         for (Component c : listDisplayPanel.getComponents()) {
             c.setEnabled(true);
         }
         addBTN.setEnabled(true);
         userDistrictSearchBTN.setEnabled(true);
-        
+
         registerMsgLBL.setText("");
         listTitleTF.setText(nameList + "_" + dateList);
-        
+
         deleteBTN.setEnabled(false);
     }
-    
-    public void listUnavailable(){
+
+    public void listUnavailable() {
         for (Component c : listDisplayPanel.getComponents()) {
             c.setEnabled(false);
         }
@@ -119,72 +116,71 @@ public class RecyclingGUI extends javax.swing.JPanel {
         addBTN.setEnabled(false);
         userDistrictSearchBTN.setEnabled(false);
         listModel = new DefaultListModel<>();
-       
+
         displayListLST.setModel(listModel);
         listTitleTF.setText("My List");
     }
-    
+
     //Display Result User Recycle List:
     private void displayUserRecycleList(ArrayList<Recycle> listRecycle) {
         listModel.clear();
 
         for (Recycle r : listRecycle) {
-            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") +  "<br> \n-------- </div></html>");
+            listModel.addElement("<html><div style='width:250px'>" + r.displayDetails().replace("\n", "<br>") + "<br> \n-------- </div></html>");
         }
     }
-    
+
     //--------------------------------
-    
     //Display Result in the table
-    private void displayResultPlaces(ArrayList<Place> result){
+    private void displayResultPlaces(ArrayList<Place> result) {
         tableMsgLBL.setText("");
 
         DefaultTableModel model = (DefaultTableModel) placesDisplayTBL.getModel();
         model.setRowCount(0);
-        
+
         //(String name, String address, String placeType, String district, String info, String link)
-        for(Place p: result){
-            model.addRow(new Object[]{ p.getName(), p.getAddress(), p.getPlaceType(), p.getDistrict(), p.getInfo(), p.getLink() });
+        for (Place p : result) {
+            model.addRow(new Object[]{p.getName(), p.getAddress(), p.getPlaceType(), p.getDistrict(), p.getInfo(), p.getLink()});
         }
-        
-        if(result.isEmpty()){ // change this
+
+        if (result.isEmpty()) { // change this
             tableMsgLBL.setText("No results found");
         }
-        
+
     }
-    
+
     //Display Result in Search:
     //from switch
-    private void displaySearchPlaces(ArrayList<String> typesP){
-        
-        if(userInfo != null){
-                    
-            if(!userInfo.getDistrict().equals("0")){
+    private void displaySearchPlaces(ArrayList<String> typesP) {
+
+        if (userInfo != null) {
+
+            if (!userInfo.getDistrict().equals("0")) {
                 searchPlacesPanel.setVisible(true);
                 generalInfoPanel.setVisible(false);
 
                 resultSearch = PlaceList.getInstance().searchPlaces(typesP, userInfo.getDistrict());
                 displayResultPlaces(resultSearch);
-                
+
                 userDistrictSearchBTN.setEnabled(true);
-                
-            }else{
+
+            } else {
                 //General Info
                 //add the info somewhere and show it here.
                 searchPlacesPanel.setVisible(false);
                 generalInfoPanel.setVisible(true);
-                
+
                 resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
                 generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
                 generalInfoLBL.setText(resultSearchGral.get(0).getName());
             }
 
-        }else{
+        } else {
             searchPlacesPanel.setVisible(true);
 
             resultSearch = PlaceList.getInstance().searchPlaces(typesP);
             displayResultPlaces(resultSearch);
-                  
+
             generalInfoPanel.setVisible(true);
             resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
             generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
@@ -192,25 +188,20 @@ public class RecyclingGUI extends javax.swing.JPanel {
         }
 
     }
-    
+
     //from buttons filters:
-    private void displayPlacesByDistrictNType(ArrayList<String> typesP){
+    private void displayPlacesByDistrictNType(ArrayList<String> typesP) {
         resultSearch = PlaceList.getInstance().searchPlaces(typesP, userInfo.getDistrict());
         displayResultPlaces(resultSearch);
     }
-    
-    private void displayPlacesByType(ArrayList<String> typesP){
+
+    private void displayPlacesByType(ArrayList<String> typesP) {
         resultSearch = PlaceList.getInstance().searchPlaces(typesP);
         displayResultPlaces(resultSearch);
     }
-    
-    private void filterByDistrict(ArrayList<String> typesP, String district){
-        resultSearch = PlaceList.getInstance().searchPlaces(typesP, district);
-        displayResultPlaces(resultSearch);
-    } //add field for this
-   
+
+
     //--------------------------------
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -724,11 +715,11 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private void downloadFileBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_downloadFileBTNActionPerformed
         // TODO add your handling code here:
 
-        if(!userInfo.getListRecycle().isEmpty()) {
+        if (!userInfo.getListRecycle().isEmpty()) {
             //userInfo.saveListTxt(listTitleTF.getText());
-            
+
             listMsgLBL.setText(userInfo.saveListTxt(listTitleTF.getText()));
-        }else{
+        } else {
             listMsgLBL.setText("Your list is empty.");
         }
     }//GEN-LAST:event_downloadFileBTNActionPerformed
@@ -737,70 +728,68 @@ public class RecyclingGUI extends javax.swing.JPanel {
         // TODO add your handling code here:
         resultSearch = new ArrayList<>();
         typesP = new ArrayList<>();
-        
+
         int opt = typeWasteCB.getSelectedIndex();
-        
-        
-        if(opt!=5){ // hidden pannels 
+
+        if (opt != 5) { // hidden pannels 
             drsPanel.setVisible(false);
         }
-        
+
         //Depending on the waste type choosen:
-        switch(opt){
+        switch (opt) {
             case 1: //GLASS (1)
                 typesP.add("glass");
                 displaySearchPlaces(typesP);
 
                 break;
-                
+
             case 2: //CLOTHES (2) oxfam_shop and oxfam_bank
                 typesP.add("oxfam_bank");
                 typesP.add("oxfam_shop");
                 displaySearchPlaces(typesP);
 
                 break;
-                
+
             case 3, 4: //BATTERIES && ELECTRONICS (3) electronics
                 typesP.add("electronics");
                 displaySearchPlaces(typesP);
-                
+
                 break;
-                
+
             case 5: //DRS BOTTLES/CANS (4)
                 drsPanel.setVisible(true);
                 searchPlacesPanel.setVisible(false);
-                
+
                 typesP.add("DRS");
                 generalInfoPanel.setVisible(true);
                 resultSearchGral = PlaceList.getInstance().searchGralInfo(typesP);
                 generalInfoTA.setText(resultSearchGral.get(0).getGralInfo());
                 generalInfoLBL.setText(resultSearchGral.get(0).getName());
-                          
+
                 break;
-            
+
             default:
                 break;
         }
-               
 
-        
+
     }//GEN-LAST:event_typeWasteCBActionPerformed
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        
+
         int delIndex = displayListLST.getSelectedIndex();
-        
+
         userInfo.deleteRecycleItem(delIndex);
-        
+
         listMsgLBL.setText("Your Item has been deleted");
-        
+
         displayUserRecycleList(userInfo.getListRecycle());
-        
-        if(userInfo.getListRecycle().isEmpty()){
+
+        if (userInfo.getListRecycle().isEmpty()) {
             deleteBTN.setEnabled(false);
         }
-        
+
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     private void calculateDepositBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculateDepositBTNActionPerformed
@@ -808,7 +797,6 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
         //resultLessHalfLitreLBL.setText("");
         //resultOverHalfLitreLBL.setText("");
-        
         int qLess;
         int qOver;
 
@@ -818,24 +806,24 @@ public class RecyclingGUI extends javax.swing.JPanel {
         Deposit tempDep = new Deposit(qLess, qOver);
         tempDep.calculateSavings();
 
-        resultLessHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositLess()) );
-        resultOverHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositOver()) );
-        
+        resultLessHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositLess()));
+        resultOverHalfLitreLBL.setText("= €" + String.valueOf(tempDep.getDepositOver()));
+
         drsResults = tempDep;
 
     }//GEN-LAST:event_calculateDepositBTNActionPerformed
 
     private void addBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBTNActionPerformed
         // TODO add your handling code here:
-        
-        if( (typeWasteCB.getSelectedIndex() > 0) && ( ((placesDisplayTBL.getSelectedRow()>-1) || userInfo.getDistrict().equals("0")) || typeWasteCB.getSelectedIndex()==5)){
+
+        if ((typeWasteCB.getSelectedIndex() > 0) && (((placesDisplayTBL.getSelectedRow() > -1) || userInfo.getDistrict().equals("0")) || typeWasteCB.getSelectedIndex() == 5)) {
 
             Recycle tempR = new Recycle();
 
-            if(typeWasteCB.getSelectedIndex()==5){   
-                if(!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)){
+            if (typeWasteCB.getSelectedIndex() == 5) {
+                if (!qLessSP.getValue().equals(0) || !qOverSP.getValue().equals(0)) {
                     tempR = (Deposit) drsResults;
-                }else{
+                } else {
                     listMsgLBL.setText("Add bottles/cans first and press 'Calculate' ");
                     return;
                 }
@@ -843,27 +831,26 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
             tempR.setWasteType(typeWasteCB.getItemAt(typeWasteCB.getSelectedIndex()));
 
-            if(searchPlacesPanel.isVisible()){
+            if (searchPlacesPanel.isVisible()) {
                 int rowNum = placesDisplayTBL.getSelectedRow();
                 tempR.setPlace(resultSearch.get(rowNum));
-            }else{
-                tempR.setPlace(resultSearchGral.get(0));        
+            } else {
+                tempR.setPlace(resultSearchGral.get(0));
             }
 
             userInfo.addRecycleItem(tempR);
             listMsgLBL.setText("Added");
 
             //confirmation
-
             //update the display:
             displayUserRecycleList(userInfo.getListRecycle());
             deleteBTN.setEnabled(true);
             cleanFields();
 
-        }else{
+        } else {
             listMsgLBL.setText("Select a Waste Type and choose/complete the info");
         }
-             
+
     }//GEN-LAST:event_addBTNActionPerformed
 
     private void listTitleTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_listTitleTFActionPerformed
@@ -872,21 +859,21 @@ public class RecyclingGUI extends javax.swing.JPanel {
 
     private void saveListBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListBTNActionPerformed
         // TODO add your handling code here:
-        
-        if(!userInfo.getListRecycle().isEmpty()) {
+
+        if (!userInfo.getListRecycle().isEmpty()) {
             //userInfo.saveListDat(listTitleTF.getText());
-            
+
             listMsgLBL.setText(userInfo.saveListDat(listTitleTF.getText()));
-        }else{
+        } else {
             listMsgLBL.setText("Your list is empty. Cannot be saved");
         }
-        
+
     }//GEN-LAST:event_saveListBTNActionPerformed
 
     private void userDistrictSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userDistrictSearchBTNActionPerformed
         // TODO add your handling code here:
         displayPlacesByDistrictNType(typesP);
-        
+
     }//GEN-LAST:event_userDistrictSearchBTNActionPerformed
 
     private void allDistrictSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allDistrictSearchBTNActionPerformed
@@ -902,34 +889,34 @@ public class RecyclingGUI extends javax.swing.JPanel {
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
         // TODO add your handling code here:
         ArrayList<Recycle> searchR = userInfo.searchByWasteType(searchTF.getText().trim());
-        
-        if(!searchR.isEmpty()){
+
+        if (!searchR.isEmpty()) {
             displayUserRecycleList(searchR);
-        }else{
+        } else {
             listMsgLBL.setText("No results");
         }
-        
+
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void allBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_allBTNActionPerformed
         // TODO add your handling code here:
-        displayUserRecycleList(userInfo.getListRecycle());     
+        displayUserRecycleList(userInfo.getListRecycle());
     }//GEN-LAST:event_allBTNActionPerformed
 
     private void loadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadBTNActionPerformed
         // TODO add your handling code here:
         loadPanel.setVisible(true);
-        
+
     }//GEN-LAST:event_loadBTNActionPerformed
 
     private void confirmLoadBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmLoadBTNActionPerformed
         // TODO add your handling code here:
         String nameList = nameLoadFileTF.getText();
-      
+
         listMsgLBL.setText(userInfo.loadList(nameList));
-        
+
         displayUserRecycleList(userInfo.getListRecycle());
-        if(!userInfo.getListRecycle().isEmpty()){
+        if (!userInfo.getListRecycle().isEmpty()) {
             listTitleTF.setText(nameList);
         }
         loadPanel.setVisible(false);

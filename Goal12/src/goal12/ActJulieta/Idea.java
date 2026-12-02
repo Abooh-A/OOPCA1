@@ -44,10 +44,4 @@ public class Idea extends EcoAction{
     }
     
     
-    // SETTERS 
-
-    public void setPlaceType(String placeType) {
-        this.placeType = placeType;
-    }
-    
 }

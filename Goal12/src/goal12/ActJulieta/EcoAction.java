@@ -28,5 +28,4 @@ public abstract class EcoAction implements Serializable{
     }
     
     //Others
-    //protected abstract String displayDetails();
 }
