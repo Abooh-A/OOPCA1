@@ -4,11 +4,13 @@
  */
 package goal12.ActJulieta;
 
+import java.io.Serializable;
+
 /**
  *
  * @author Julieta Marina Sorrentino
  */
-public abstract class EcoAction{
+public abstract class EcoAction implements Serializable{
     protected String placeType;
     
     //CONSTRUCTORS

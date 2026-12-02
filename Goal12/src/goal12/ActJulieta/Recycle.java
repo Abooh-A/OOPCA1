@@ -4,13 +4,12 @@
  */
 package goal12.ActJulieta;
 
-import java.io.Serializable;
 
 /**
  *
  * @author Julieta Marina Sorrentino
  */
-public class Recycle extends EcoAction implements Serializable{
+public class Recycle extends EcoAction{
     protected String wasteType;
     protected Place place;
     protected String district;
