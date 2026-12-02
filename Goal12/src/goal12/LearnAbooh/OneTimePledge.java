@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum
- */
 public class OneTimePledge extends Pledge {
 
     private boolean completed;

@@ -1,7 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
 import java.io.BufferedReader;
@@ -15,10 +16,6 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum
- */
 public class FileManager { //Handling all file input/output for learn section
 
     private String questionFile, pledgeFile, scoreFile;

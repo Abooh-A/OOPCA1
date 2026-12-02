@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
 import java.awt.Window;
 import javax.swing.SwingUtilities;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum
- */
 public class learnNavbar extends javax.swing.JPanel {
 
     /**

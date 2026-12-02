@@ -1,13 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package goal12.LearnAbooh;
-
 /**
  *
  * @author Obaapanin Abooh Agyekum
  */
+
+package goal12.LearnAbooh;
+
 import java.io.Serializable;
 
 public class Score implements Displayable, Serializable {
