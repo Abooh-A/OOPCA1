@@ -1,39 +1,48 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
- */
 public class ScoresGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ScoresGUI.class.getName());
 
     /**
      * Creates new form ScoresGUI
      */
+    private Player currentPlayer;
+
     public ScoresGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        
+
         JTableHeader scoresHeader = scoresTBL.getTableHeader();
         scoresHeader.setFont(scoresHeader.getFont().deriveFont(Font.BOLD, 20f));
-        scoresHeader.setBackground(new Color(0,102,204));
+        scoresHeader.setBackground(new Color(0, 102, 204));
         scoresHeader.setForeground(Color.white);
 
         DefaultTableCellRenderer scoresHeaderTableCellRenderer = (DefaultTableCellRenderer) scoresHeader.getDefaultRenderer();
         scoresHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+    }
+
+    public ScoresGUI(Player currentPlayer) {
+        this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
+
+        refreshTable();
     }
 
     /**
@@ -55,8 +64,9 @@ public class ScoresGUI extends javax.swing.JFrame {
         scoresTBL = new javax.swing.JTable();
         controlPNL = new javax.swing.JPanel();
         searchBTN = new javax.swing.JButton();
-        deleteBTN = new javax.swing.JButton();
         searchTF = new javax.swing.JTextField();
+        bestScoreDisplayLBL = new javax.swing.JLabel();
+        searchDisplayLBL = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -95,15 +105,27 @@ public class ScoresGUI extends javax.swing.JFrame {
 
         scoresTBL.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
+
             },
             new String [] {
-                "Attempt", "Score"
+                "Attempt", "Score", "Percentage"
             }
-        ));
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Object.class, java.lang.Object.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         scoresTblSP.setViewportView(scoresTBL);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -121,9 +143,16 @@ public class ScoresGUI extends javax.swing.JFrame {
         searchBTN.setText("Search Quiz Attempt");
         searchBTN.addActionListener(this::searchBTNActionPerformed);
 
-        deleteBTN.setText("Delete Quiz Attempt");
-
-        searchTF.setText("search");
+        searchTF.setForeground(java.awt.Color.gray);
+        searchTF.setText("Enter search number");
+        searchTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                searchTFFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                searchTFFocusLost(evt);
+            }
+        });
         searchTF.addActionListener(this::searchTFActionPerformed);
 
         javax.swing.GroupLayout controlPNLLayout = new javax.swing.GroupLayout(controlPNL);
@@ -135,19 +164,22 @@ public class ScoresGUI extends javax.swing.JFrame {
                 .addGroup(controlPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(searchBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(deleteBTN))
+                    .addComponent(bestScoreDisplayLBL)
+                    .addComponent(searchDisplayLBL))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         controlPNLLayout.setVerticalGroup(
             controlPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(controlPNLLayout.createSequentialGroup()
-                .addGap(62, 62, 62)
+                .addGap(23, 23, 23)
+                .addComponent(bestScoreDisplayLBL)
+                .addGap(22, 22, 22)
                 .addComponent(searchTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(searchBTN)
-                .addGap(65, 65, 65)
-                .addComponent(deleteBTN)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(searchDisplayLBL)
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -180,11 +212,57 @@ public class ScoresGUI extends javax.swing.JFrame {
 
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
         // TODO add your handling code here:
+        String input = searchTF.getText().trim();
+
+        try {
+            int attempt = Integer.parseInt(input);
+            double result = currentPlayer.findScoreByAttempt(attempt);
+
+            if (result == -1) {
+                JOptionPane.showMessageDialog(this, "Attempt not found");
+            } else {
+                // Works because scores are never deleted, so attempt numbers line up with rows
+                int rowIndex = attempt - 1;
+                scoresTBL.setRowSelectionInterval(rowIndex, rowIndex);
+                scoresTBL.scrollRectToVisible(scoresTBL.getCellRect(rowIndex, 0, true));
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Please enter an attempt number");
+        }
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void searchTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchTFActionPerformed
+
+    private void searchTFFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchTFFocusGained
+        // TODO add your handling code here:
+        if ("Enter search number".equalsIgnoreCase(searchTF.getText())) {//ignoring case just in case but should work with standard .equals as default txt is exact
+            searchTF.setText("");
+            searchTF.setForeground(Color.black);//changing the colour so user text looks normal not greyed
+        }
+    }//GEN-LAST:event_searchTFFocusGained
+
+    private void searchTFFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchTFFocusLost
+        // TODO add your handling code here:
+        if (searchTF.getText().trim().isEmpty()) { //refilling the default text in case user didnt type anything
+            searchTF.setText("Enter search number");
+            searchTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_searchTFFocusLost
+    private void refreshTable() {
+        TableHelper.fillTable(scoresTBL, new ArrayList<Displayable>(currentPlayer.getScoreList()));
+        updateBestScoreDisplay();
+    }
+
+    private void updateBestScoreDisplay() {
+        Score best = currentPlayer.getBestScore();
+        if (best == null) {
+            bestScoreDisplayLBL.setText("Best Score: No scores yet");
+        } else {
+            bestScoreDisplayLBL.setText("Best Score: " + best.getDetails());
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -212,14 +290,15 @@ public class ScoresGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel bestScoreDisplayLBL;
     private javax.swing.JPanel contentPNL;
     private javax.swing.JPanel controlPNL;
-    private javax.swing.JButton deleteBTN;
     private goal12.LearnAbooh.learnNavbar learnNavbar;
     private goal12.Navbar navbar;
     private javax.swing.JTable scoresTBL;
     private javax.swing.JScrollPane scoresTblSP;
     private javax.swing.JButton searchBTN;
+    private javax.swing.JLabel searchDisplayLBL;
     private javax.swing.JTextField searchTF;
     private javax.swing.JLabel titleLBL;
     private javax.swing.JPanel titlePNL;

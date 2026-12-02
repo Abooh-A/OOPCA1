@@ -1,0 +1,30 @@
+MC|What is the most effective first step in the waste hierarchy to reduce your environmental footprint?|2|Reduce;Reuse;Recycle;Recover|0
+TF|Buying locally grown, seasonal produce helps reduce carbon emissions from transportation and refrigeration.|1|true
+MC|Which of the following is the best way to reduce single-use plastic waste when grocery shopping?|2|Bring reusable cloth bags;Ask for double plastic bags;Buy individually wrapped produce;Use disposable paper bags|0
+TF|You should throw old electronics like smartphones and laptops in your regular household trash bin.|1|false
+MC|What does the term 'fast fashion' refer to in the context of SDG 12?|2|Inexpensive clothing produced rapidly in response to trends;Athletic wear designed for runners;Clothes made from 100% organic cotton;Secondhand clothing sold at thrift stores|0
+TF|Planning meals ahead of time and making a shopping list helps prevent household food waste.|1|true
+MC|How can consumers extend the lifespan of their household appliances and electronics?|2|Repair them instead of immediately replacing them;Leave them plugged in at all times;Wash them with harsh chemical cleaners;Upgrade to a new model every year|0
+TF|'Best Before' dates on food packaging indicate when food becomes unsafe to eat, rather than when it is at peak quality.|1|false
+MC|Which habit saves the most water and energy when doing laundry at home?|2|Washing full loads in cold water;Washing small loads in hot water;Using extra laundry detergent;Running the dryer for two cycles|0
+TF|Composting food scraps and yard waste reduces methane emissions from landfills and creates nutrient-rich soil.|1|true
+MC|What is a 'circular economy' model that consumers can support?|2|A system where products are reused, repaired, and recycled continuously;An economy based solely on round coins;Buying products and throwing them away after one use;Shipping waste to other countries|0
+TF|Choosing products with minimal or biodegradable packaging directly supports responsible production and consumption.|1|true
+MC|Which of the following is a sustainable alternative to buying bottled water daily?|2|Using a refillable stainless steel or glass water bottle;Buying water in larger plastic jugs;Drinking only canned sodas;Throwing plastic bottles in the general waste bin|0
+TF|Leaving food scraps in your recycling bin can contaminate the entire batch of recyclable materials.|1|true
+MC|What is the best way to handle clothes you no longer wear that are still in good condition?|2|Donate, swap, or sell them secondhand;Burn them in the backyard;Throw them in the regular trash;Bury them in the garden|0
+TF|Switching to LED lightbulbs reduces household energy consumption and lasts longer than traditional incandescent bulbs.|1|true
+MC|When shopping for paper or wood products, what certification indicates they come from responsibly managed forests?|2|FSC (Forest Stewardship Council);FDA (Food and Drug Administration);FIFA;NASA|0
+TF|Unplugging electronics or using smart power strips prevents 'vampire' or standby energy waste.|1|true
+MC|How can consumers reduce waste when ordering takeout or delivery food?|2|Opt out of disposable cutlery, napkins, and condiment packets;Order extra plastic utensils for later;Always request single-use plastic containers;Throw away leftover food immediately|0
+TF|Buying items in bulk generally creates more packaging waste per unit than buying individually wrapped travel sizes.|1|false
+MC|What should you do with hazardous household waste like batteries, paint, and motor oil?|2|Take them to a designated hazardous waste collection facility;Pour them down the kitchen sink;Put them in the curbside recycling bin;Mix them with garden compost|0
+TF|Renting or borrowing tools, party supplies, and formal wear instead of buying them supports sustainable consumption.|1|true
+MC|Which dietary shift has the most significant positive impact on reducing resource use and emissions?|2|Eating more plant-based meals and reducing meat consumption;Eating only imported exotic fruits;Buying pre-cut vegetables in plastic trays;Drinking bottled smoothies every day|0
+TF|Rinsing out food jars and cans before placing them in the recycling bin helps improve recycling quality.|1|true
+MC|What is 'greenwashing' that consumers should watch out for when shopping?|2|Misleading claims that make a product seem more eco-friendly than it is;Washing clothes with eco-friendly detergent;Painting factories green to blend into nature;Using rainwater to wash cars|0
+TF|Digital receipts, e-books, and online billing help reduce paper consumption and deforestation.|1|true
+MC|How can a consumer best utilize 'ugly' or imperfectly shaped fruits and vegetables at the market?|2|Buy and eat them as they are just as nutritious as standard produce;Avoid them because they are spoiled;Compost them immediately without eating;Demand the store throw them away|0
+TF|Sharing rides, biking, or using public transit reduces personal fossil fuel consumption.|1|true
+MC|What is the primary goal of UN Sustainable Development Goal 12?|2|Ensure sustainable consumption and production patterns;Build more shopping malls worldwide;Increase global plastic manufacturing;Eliminate all international trade|0
+TF|Small daily changes in how consumers buy, use, and dispose of goods can collectively drive businesses toward greener practices.|1|true

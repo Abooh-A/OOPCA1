@@ -1,25 +1,37 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package goal12.LearnAbooh;
-
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
-public class QuizGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(QuizGUI.class.getName());
 
+package goal12.LearnAbooh;
+
+import javax.swing.JOptionPane;
+import javax.swing.JRadioButton;
+
+public class QuizGUI extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(QuizGUI.class.getName());
+    private Quiz quiz;
+    private int currentIndex = 0;
+    private int runningScore = 0;
     /**
      * Creates new form QuizGUI
      */
+    private Player currentPlayer;
+    private FileManager fm;
+
     public QuizGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+    }
+
+    public QuizGUI(Player currentPlayer) {
+        this(); //Calling other constructor
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
+        buildQuiz();
     }
 
     /**
@@ -33,9 +45,10 @@ public class QuizGUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         answersBtnG = new javax.swing.ButtonGroup();
+        jSpinner1 = new javax.swing.JSpinner();
         titlePNL = new javax.swing.JPanel();
         titleLBL = new javax.swing.JLabel();
-        learnNavbar2 = new goal12.LearnAbooh.learnNavbar();
+        learnNavbar = new goal12.LearnAbooh.learnNavbar();
         navbar1 = new goal12.Navbar();
         contentPNL = new javax.swing.JPanel();
         quizPNL = new javax.swing.JPanel();
@@ -47,6 +60,7 @@ public class QuizGUI extends javax.swing.JFrame {
         option4RB = new javax.swing.JRadioButton();
         nextBTN = new javax.swing.JButton();
         viewScoresBTN = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -64,7 +78,7 @@ public class QuizGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(titleLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(learnNavbar2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(learnNavbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         titlePNLLayout.setVerticalGroup(
@@ -73,7 +87,7 @@ public class QuizGUI extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(titlePNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(titleLBL)
-                    .addComponent(learnNavbar2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(learnNavbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -108,6 +122,7 @@ public class QuizGUI extends javax.swing.JFrame {
 
         nextBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         nextBTN.setText("Next Question");
+        nextBTN.addActionListener(this::nextBTNActionPerformed);
 
         javax.swing.GroupLayout quizPNLLayout = new javax.swing.GroupLayout(quizPNL);
         quizPNL.setLayout(quizPNLLayout);
@@ -165,23 +180,34 @@ public class QuizGUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(15, 0, 0, 0);
         contentPNL.add(viewScoresBTN, gridBagConstraints);
 
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 204));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("OBAAPANIN AKOSUA ABOOH AGYEKUM");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(titlePNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(navbar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(contentPNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(contentPNL, javax.swing.GroupLayout.DEFAULT_SIZE, 692, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(navbar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(titlePNL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(contentPNL, javax.swing.GroupLayout.PREFERRED_SIZE, 592, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(contentPNL, javax.swing.GroupLayout.DEFAULT_SIZE, 569, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -189,10 +215,94 @@ public class QuizGUI extends javax.swing.JFrame {
 
     private void viewScoresBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewScoresBTNActionPerformed
         // TODO add your handling code here:
-        ScoresGUI myScores = new ScoresGUI();
+        ScoresGUI myScores = new ScoresGUI(currentPlayer);
         myScores.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_viewScoresBTNActionPerformed
+
+    private void nextBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBTNActionPerformed
+        // TODO add your handling code here:
+        JRadioButton[] buttons = {option1RB, option2RB, option3RB, option4RB};
+        int selected = -1;
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i].isVisible() && buttons[i].isSelected()) {
+                selected = i;
+                break;
+            }
+        }
+
+        if (selected == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an answer");
+            return;
+        }
+
+        Question currentQuestion = quiz.getQuestion(currentIndex);
+        if (currentQuestion.checkAnswer(selected)) {
+            runningScore += currentQuestion.getPoints();
+        }
+
+        currentIndex++;
+        quizPB.setValue(currentIndex);
+
+        if (currentIndex < quiz.getQuestionCount()) {
+            showQuestion();
+        } else {
+            //last question branch
+            Score score = new Score(runningScore, quiz.getTotalPoints(), currentPlayer.getAttemptCount() + 1);
+            currentPlayer.addScore(score);
+            fm.saveScores(currentPlayer);
+
+            JOptionPane.showMessageDialog(this, score.getDetails());
+
+            buildQuiz();
+        }
+    }//GEN-LAST:event_nextBTNActionPerformed
+
+    private void buildQuiz() {
+        currentIndex = 0;
+        runningScore = 0;
+        quizPB.setValue(0);
+
+        quiz = new Quiz();
+
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
+        fm.loadQuestions(quiz);
+        quiz.shuffleAndLimit(10);//limiting num of questions to 10
+
+        if (quiz.getQuestionCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Quiz could not be loaded");
+            nextBTN.setEnabled(false);
+            return;
+        }
+        quizPB.setMaximum(quiz.getQuestionCount());
+        showQuestion();
+    }
+
+    private void showQuestion() {
+        Question question = quiz.getQuestion(currentIndex);
+
+        questionLBL.setText("<html>" + question.getText() + "</html>");//https://stackoverflow.com/questions/2420742/make-a-jlabel-wrap-its-text-by-setting-a-max-width
+
+        String[] options = question.getOptions();
+        JRadioButton[] buttons = {option1RB, option2RB, option3RB, option4RB};
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (options != null && i < options.length) {
+                buttons[i].setText(options[i]);
+                buttons[i].setVisible(true);
+            } else {
+                buttons[i].setText("");
+                buttons[i].setVisible(false);
+            }
+        }
+
+        answersBtnG.clearSelection();
+    }
 
     /**
      * @param args the command line arguments
@@ -222,7 +332,9 @@ public class QuizGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup answersBtnG;
     private javax.swing.JPanel contentPNL;
-    private goal12.LearnAbooh.learnNavbar learnNavbar2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JSpinner jSpinner1;
+    private goal12.LearnAbooh.learnNavbar learnNavbar;
     private goal12.Navbar navbar1;
     private javax.swing.JButton nextBTN;
     private javax.swing.JRadioButton option1RB;

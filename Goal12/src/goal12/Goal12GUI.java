@@ -81,7 +81,8 @@ public class Goal12GUI extends javax.swing.JFrame {
         homePNL.add(sdgLBL, gridBagConstraints);
 
         studNames.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
-        studNames.setText("Abooh Agyekum 25749691 | Eesha Penkey 25312961 | Julieta Sorrentino 24217115");
+        studNames.setText("<html><nobr><b><font color=\"#0066CC\">Abooh Agyekum</font></b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eesha Penkey&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Julieta Sorrentino</nobr></html>");
+        studNames.setToolTipText("");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridy = 5;
         homePNL.add(studNames, gridBagConstraints);
