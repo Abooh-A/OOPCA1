@@ -2,14 +2,14 @@
  *
  * @author Obaapanin Abooh Agyekum
  */
-
 package goal12.LearnAbooh;
 
 import java.io.Serializable;
 
-public class Score implements Displayable, Serializable {
+public class Score implements Displayable, Serializable, Searchable {
 
     private int points, totalPoints, attemptNo;
+    private static final long serialVersionUID = 1L;
 
     public Score(int points, int totalPoints, int attemptNo) {
         this.points = points;
@@ -45,6 +45,11 @@ public class Score implements Displayable, Serializable {
         } else {
             return "Quiz Generation Error - Please try again";
         }
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        return String.valueOf(attemptNo).equals(keyword.trim());
     }
 
 }

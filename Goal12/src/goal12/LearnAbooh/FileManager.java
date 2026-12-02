@@ -2,7 +2,6 @@
  *
  * @author Obaapanin Abooh Agyekum
  */
-
 package goal12.LearnAbooh;
 
 import java.io.BufferedReader;
@@ -11,6 +10,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
@@ -21,7 +21,7 @@ public class FileManager { //Handling all file input/output for learn section
     private String questionFile, pledgeFile, scoreFile;
 
     public FileManager(String questionFile, String pledgeFile, String scoreFile) {
-    // passing in file paths so the class can work with all the files
+        // passing in file paths so the class can work with all the files
         this.questionFile = questionFile;
         this.pledgeFile = pledgeFile;
         this.scoreFile = scoreFile;
@@ -113,6 +113,8 @@ public class FileManager { //Handling all file input/output for learn section
             for (Pledge p : loadedList) {
                 player.addPledge(p);
             }
+        } catch (InvalidClassException er) { //ran ito this error but should be prevented by serialVersionUIDs added but adding a specific instruction in case
+            JOptionPane.showMessageDialog(null, "Saved pledges are from an older version and can't be loaded. Please delete " + pledgeFile + " and restart.");
         } catch (ClassNotFoundException | IOException er) {
             JOptionPane.showMessageDialog(null, "Error loading file: " + er);
         }
@@ -155,6 +157,8 @@ public class FileManager { //Handling all file input/output for learn section
             for (Score s : loadedList) {
                 player.addScore(s);
             }
+        } catch (InvalidClassException er) {
+            JOptionPane.showMessageDialog(null, "Saved scores are from an older version and can't be loaded. Please delete " + scoreFile + " and restart.");
         } catch (ClassNotFoundException | IOException er) {
             JOptionPane.showMessageDialog(null, "Error loading file: " + er);
         }

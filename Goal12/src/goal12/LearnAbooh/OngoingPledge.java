@@ -9,6 +9,7 @@ public class OngoingPledge extends Pledge {
 
     private String frequency;
     private int lengthKept;
+    private static final long serialVersionUID = 1L;
 
     public OngoingPledge(String description, String category, String frequency) {
         super(description, category);

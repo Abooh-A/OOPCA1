@@ -12,6 +12,7 @@ public class OneTimePledge extends Pledge {
 
     private boolean completed;
     private Date targetDate;
+    private static final long serialVersionUID = 1L;
 
     public OneTimePledge(String description, String category, Date targetDate) {
         super(description, category);

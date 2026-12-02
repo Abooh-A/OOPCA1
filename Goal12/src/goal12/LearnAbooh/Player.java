@@ -2,7 +2,6 @@
  *
  * @author Obaapanin Abooh Agyekum
  */
-
 package goal12.LearnAbooh;
 
 import java.util.ArrayList;
@@ -41,7 +40,7 @@ public class Player {
 
     public double findScoreByAttempt(int attemptNo) {
         for (Score score : scoreList) {//for-each loop
-            if (score.getAttemptNo() == attemptNo) {
+            if (score.matches(String.valueOf(attemptNo))) {
                 return score.getPercentage();
             }
         }
@@ -105,8 +104,8 @@ public class Player {
 
         for (int i = 0; i < pledgeList.size(); i++) {
             Pledge currentPledge = pledgeList.get(i);
-            if (currentPledge != null && currentPledge.getDescription() != null) {
-                if (currentPledge.getDescription().toLowerCase().contains(keyword)) {
+            if (currentPledge != null) {
+                if (currentPledge.matches(keyword)) {
                     return i;
                 }
             }
