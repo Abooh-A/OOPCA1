@@ -52,4 +52,10 @@ public class Score implements Displayable, Serializable, Searchable {
         return String.valueOf(attemptNo).equals(keyword.trim());
     }
 
+    @Override
+    public Object[] toTableRow() {
+        String formattedScore = points + "/" + totalPoints;
+        String formattedPercentage = String.format("%.2f%%", getPercentage());
+        return new Object[]{attemptNo, formattedScore, formattedPercentage};
+    }
 }

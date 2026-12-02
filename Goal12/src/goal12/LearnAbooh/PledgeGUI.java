@@ -8,11 +8,11 @@ package goal12.LearnAbooh;
 import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
 import java.util.Date;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
 /**
@@ -492,19 +492,7 @@ public class PledgeGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_searchPlgTFActionPerformed
 
     private void refreshTable() {
-        //Clear out table 
-        //code snippet based on: https://ateraimemo.com/en/Swing/ClearTable.html
-        DefaultTableModel model = (DefaultTableModel) pledgeTBL.getModel(); //casting table to DefaultTableModel type
-        model.setRowCount(0);
-
-        for (Pledge pledge : currentPlayer.getPledgeList()) {//for-each loop repopulting the table
-            model.addRow(new Object[]{
-                pledge.getDescription(),
-                pledge.getCategory(),
-                pledge.getType(),
-                pledge.getDetails()
-            });
-        }
+        TableHelper.fillTable(pledgeTBL, new ArrayList<Displayable>(currentPlayer.getPledgeList()));
     }
 
     private void newPledgeTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newPledgeTFActionPerformed

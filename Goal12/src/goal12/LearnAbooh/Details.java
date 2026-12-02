@@ -4,7 +4,7 @@
  */
 package goal12.LearnAbooh;
 
-public class Details implements Displayable {
+public class Details {
 
     private String name, userId;
     private static int playerCounter = 1;
@@ -21,11 +21,6 @@ public class Details implements Displayable {
 
     public String getUserId() {
         return userId;
-    }
-
-    @Override
-    public String getDetails() {
-        return "Details:\nName: " + name + ",\nUser ID: " + userId;
     }
     
     public String[] getFileNames(){

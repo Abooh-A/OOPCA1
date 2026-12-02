@@ -41,4 +41,9 @@ public abstract class Pledge implements Displayable, Serializable, Searchable {
     public boolean matches(String keyword) {
         return description.toLowerCase().contains(keyword.toLowerCase());
     }
+
+    @Override
+    public Object[] toTableRow() {
+        return new Object[]{description, category, getType(), getDetails()};
+    }
 }

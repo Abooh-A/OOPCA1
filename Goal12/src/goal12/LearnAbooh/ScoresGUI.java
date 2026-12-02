@@ -7,10 +7,10 @@ package goal12.LearnAbooh;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
 public class ScoresGUI extends javax.swing.JFrame {
@@ -251,20 +251,7 @@ public class ScoresGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_searchTFFocusLost
     private void refreshTable() {
-        DefaultTableModel model = (DefaultTableModel) scoresTBL.getModel();
-
-        model.setRowCount(0);
-
-        for (Score score : currentPlayer.getScoreList()) {
-            String formattedScore = score.getPoints() + "/" + score.getTotalPoints();
-            String formattedPercentage = String.format("%.2f%%", score.getPercentage());
-
-            model.addRow(new Object[]{
-                score.getAttemptNo(),
-                formattedScore,
-                formattedPercentage
-            });
-        }
+        TableHelper.fillTable(scoresTBL, new ArrayList<Displayable>(currentPlayer.getScoreList()));
         updateBestScoreDisplay();
     }
 
