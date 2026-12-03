@@ -8,7 +8,7 @@ import java.time.LocalDate;
  *
  * @author Eesha Penkey 
  */
-public abstract class LogEntry {
+public abstract class LogEntry implements Savable{
 
     // protected so the child classes can use them directly
     protected int id;              // unique number, used to find the entry when deleting
@@ -37,7 +37,6 @@ public abstract class LogEntry {
     public double getWasteKg() { return 0.0; } //only discarded items create waste
     public boolean isAcquisition() { return true; } // True if the entry is something the user acquired (used for circularity). 
     public boolean isCircular() { return false; } // True if the acquired item was second-hand or repaired. 
-    public abstract String toFileString(); //One line for the data file: TYPE|id|category|itemType|weightKg|date|extra 
     
     //The fields shared by every entry, in file format. 
     protected String baseFields() { 

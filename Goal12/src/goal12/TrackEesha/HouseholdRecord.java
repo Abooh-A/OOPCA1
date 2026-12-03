@@ -8,7 +8,7 @@ package goal12.TrackEesha;
  *
  * @author Eesha Penkey
  */
-public class HouseholdRecord {
+public class HouseholdRecord implements Savable{
 
     private int householdSize;
     private String category;
@@ -37,6 +37,7 @@ public class HouseholdRecord {
     public double getPerCapitaWasteKg() { return wasteKg / householdSize; }
 
     // One line for the community file: size|category|totalKg|wasteKg|circularityPercent
+    @Override
     public String toFileString() {
         return householdSize + "|" + category + "|" + totalKg + "|" + wasteKg + "|" + circularityPercent;
     }

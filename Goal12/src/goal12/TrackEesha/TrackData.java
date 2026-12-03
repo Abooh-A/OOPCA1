@@ -54,4 +54,17 @@ public class TrackData {
             || "bottles / bags".equals(itemType)
             || "foil / trays".equals(itemType);
     }
+    
+    //shared helper to call it from both
+    public static boolean saveAll(String fileName, java.util.List<? extends Savable> items) {
+    try (java.io.PrintWriter out = new java.io.PrintWriter(new java.io.FileWriter(fileName))) {
+        for (Savable item : items) {
+            out.println(item.toFileString());
+        }
+        return true;
+    } catch (java.io.IOException e) {
+        System.out.println("Could not save " + fileName + ": " + e.getMessage());
+        return false;
+    }
+}
 }
