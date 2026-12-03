@@ -15,7 +15,7 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     
     //Info Ideas for Display:
     //(String activity, String description, String placeType)
-    ArrayList<Idea> infoIdeas = new ArrayList<>();
+    private ArrayList<Idea> infoIdeas = new ArrayList<>();
     
     private void loadIdeas(){
         infoIdeas.add(new Idea("Grab a coffee", "Bring your own reusable cup.\nMany cafés give a discount or extra loyalty stamps when you do, and you save a disposable cup every time."));
@@ -29,9 +29,9 @@ public class GoSustainableGUI extends javax.swing.JPanel {
     public User userInfo;
     
     //For Searches:
-    ArrayList<Place> resultSearch = new ArrayList<>();
-    ArrayList<String> typesP = new ArrayList<>();
-    ArrayList<Place> resultSearchGral = new ArrayList<>();
+    private ArrayList<Place> resultSearch = new ArrayList<>();
+    private ArrayList<String> typesP = new ArrayList<>();
+    private ArrayList<Place> resultSearchGral = new ArrayList<>();
 
     /**
      * Creates new form GoSustainableGUI

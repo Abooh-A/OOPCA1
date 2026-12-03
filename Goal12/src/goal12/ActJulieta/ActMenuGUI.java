@@ -324,7 +324,7 @@ public class ActMenuGUI extends javax.swing.JFrame {
 
             tempUser.setEircode(eircodeTF.getText());
             tempUser.setName(nameTF.getText());
-            tempUser.verificateEircode();
+            tempUser.verifyEircode();
 
             msgVerify = tempUser.getMsgVerify();
             district = tempUser.getDistrict();
