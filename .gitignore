@@ -6,3 +6,5 @@
 /Goal12/dist/
 
 .DS_Store
+*pledges.dat
+*scores.dat

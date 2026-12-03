@@ -1,16 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package goal12.LearnAbooh;
-
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
+
+package goal12.LearnAbooh;
+
+import javax.swing.JOptionPane;
+
 public class LearnMenuGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LearnMenuGUI.class.getName());
+
+    private Player currentPlayer;
+    private static Player savedPlayer; //static so that keeps the player when the menu is reopened from the either navbar
+    private FileManager fm;
 
     /**
      * Creates new form LearnGUI
@@ -20,6 +23,22 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        if (savedPlayer != null) {
+            currentPlayer = savedPlayer;
+            welcomeMsgLBL.setText("Welcome, " + currentPlayer.getName());
+            
+            quizBTN.setEnabled(true);
+            pledgeBTN.setEnabled(true);
+            viewScoresBTN.setEnabled(true);
+        }
+    }
+
+    public LearnMenuGUI(Player currentPlayer) {
+        this();
+        this.currentPlayer = currentPlayer;
+        welcomeMsgLBL.setText("Welcome, " + currentPlayer.getName());
+
     }
 
     /**
@@ -38,13 +57,14 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         contentPNL = new javax.swing.JPanel();
         welcomeMsgLBL = new javax.swing.JLabel();
         usernamePNL = new javax.swing.JPanel();
-        usernameLBL = new javax.swing.JLabel();
-        usernameTF = new javax.swing.JTextField();
+        nameLBL = new javax.swing.JLabel();
+        nameTF = new javax.swing.JTextField();
         submitBTN = new javax.swing.JButton();
         navBtnsPNL = new javax.swing.JPanel();
         quizBTN = new javax.swing.JButton();
         pledgeBTN = new javax.swing.JButton();
         viewScoresBTN = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,13 +91,13 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         usernamePNL.setBackground(new java.awt.Color(204, 0, 102));
         usernamePNL.setOpaque(false);
 
-        usernameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        usernameLBL.setText("Username");
-        usernamePNL.add(usernameLBL);
+        nameLBL.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        nameLBL.setText("Name");
+        usernamePNL.add(nameLBL);
 
-        usernameTF.setColumns(20);
-        usernameTF.setPreferredSize(new java.awt.Dimension(250, 36));
-        usernamePNL.add(usernameTF);
+        nameTF.setColumns(20);
+        nameTF.setPreferredSize(new java.awt.Dimension(250, 36));
+        usernamePNL.add(nameTF);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridy = 1;
@@ -97,6 +117,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         quizBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         quizBTN.setText("QUIZ");
+        quizBTN.setEnabled(false);
         quizBTN.setMaximumSize(new java.awt.Dimension(193, 35));
         quizBTN.setMinimumSize(new java.awt.Dimension(193, 35));
         quizBTN.setPreferredSize(new java.awt.Dimension(193, 35));
@@ -105,6 +126,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         pledgeBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         pledgeBTN.setText("PLEDGE");
+        pledgeBTN.setEnabled(false);
         pledgeBTN.setMaximumSize(new java.awt.Dimension(193, 35));
         pledgeBTN.setMinimumSize(new java.awt.Dimension(193, 35));
         pledgeBTN.setPreferredSize(new java.awt.Dimension(193, 35));
@@ -118,21 +140,29 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         viewScoresBTN.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         viewScoresBTN.setText("VIEW SCORES");
+        viewScoresBTN.setEnabled(false);
         viewScoresBTN.addActionListener(this::viewScoresBTNActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridy = 4;
         contentPNL.add(viewScoresBTN, gridBagConstraints);
+
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 204));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("OBAAPANIN AKOSUA ABOOH AGYEKUM");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(titlePNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(contentPNL, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(navbar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(navbar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
-            .addComponent(contentPNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,8 +170,10 @@ public class LearnMenuGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(navbar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addGap(1, 1, 1)
                 .addComponent(titlePNL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(contentPNL, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(156, 156, 156))
         );
@@ -151,27 +183,62 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
     private void quizBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizBTNActionPerformed
         // TODO add your handling code here:
-        QuizGUI myQuiz = new QuizGUI();
-        myQuiz.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            QuizGUI myQuiz = new QuizGUI(currentPlayer);
+            myQuiz.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_quizBTNActionPerformed
 
     private void pledgeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pledgeBTNActionPerformed
         // TODO add your handling code here:
-        PledgeGUI myPledge = new PledgeGUI();
-        myPledge.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            PledgeGUI myPledge = new PledgeGUI(currentPlayer);
+            myPledge.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_pledgeBTNActionPerformed
 
     private void submitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBTNActionPerformed
         // TODO add your handling code here:
+        String username = nameTF.getText().trim();
+        
+        if (username.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Missing player name: Please enter a name before submitting.");
+            return;
+        }
+        username = username.substring(0, 1).toUpperCase() + username.substring(1).toLowerCase(); //https://www.baeldung.com/java-string-uppercase-first-letter
+
+        currentPlayer = new Player(username);
+        savedPlayer = currentPlayer;
+
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        String[] filenames = currentPlayer.getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
+        fm.loadPledges(savedPlayer);
+        fm.loadScores(savedPlayer);
+
+        welcomeMsgLBL.setText("Welcome, " + username);//https://www.geeksforgeeks.org/java/jlabel-java-swing/
+        quizBTN.setEnabled(true);
+        pledgeBTN.setEnabled(true);
+        viewScoresBTN.setEnabled(true);
     }//GEN-LAST:event_submitBTNActionPerformed
 
     private void viewScoresBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewScoresBTNActionPerformed
         // TODO add your handling code here:
-        ScoresGUI myScores = new ScoresGUI();
-        myScores.setVisible(true);
-        this.dispose();
+        if (currentPlayer != null) {
+            ScoresGUI myScores = new ScoresGUI(currentPlayer);
+            myScores.setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please enter a player before continuing");
+        }
     }//GEN-LAST:event_viewScoresBTNActionPerformed
 
     /**
@@ -201,6 +268,9 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel contentPNL;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel nameLBL;
+    private javax.swing.JTextField nameTF;
     private javax.swing.JPanel navBtnsPNL;
     private goal12.Navbar navbar1;
     private javax.swing.JButton pledgeBTN;
@@ -208,9 +278,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     private javax.swing.JButton submitBTN;
     private javax.swing.JLabel titleLBL;
     private javax.swing.JPanel titlePNL;
-    private javax.swing.JLabel usernameLBL;
     private javax.swing.JPanel usernamePNL;
-    private javax.swing.JTextField usernameTF;
     private javax.swing.JButton viewScoresBTN;
     private javax.swing.JLabel welcomeMsgLBL;
     // End of variables declaration//GEN-END:variables

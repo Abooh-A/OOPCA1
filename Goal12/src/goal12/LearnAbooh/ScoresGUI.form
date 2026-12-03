@@ -122,13 +122,19 @@
             <Component class="javax.swing.JTable" name="scoresTBL">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="2" rowCount="4">
-                    <Column editable="true" title="Attempt" type="java.lang.Object"/>
-                    <Column editable="true" title="Score" type="java.lang.Object"/>
+                  <Table columnCount="3" rowCount="0">
+                    <Column editable="false" title="Attempt" type="java.lang.Object"/>
+                    <Column editable="false" title="Score" type="java.lang.Object"/>
+                    <Column editable="false" title="Percentage" type="java.lang.String"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
+                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                      <Title/>
+                      <Editor/>
+                      <Renderer/>
+                    </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                       <Title/>
                       <Editor/>
@@ -169,7 +175,8 @@
                       <Group type="103" groupAlignment="2" attributes="0">
                           <Component id="searchTF" alignment="2" min="-2" pref="150" max="-2" attributes="0"/>
                           <Component id="searchBTN" alignment="2" max="32767" attributes="0"/>
-                          <Component id="deleteBTN" alignment="2" min="-2" max="-2" attributes="0"/>
+                          <Component id="bestScoreDisplayLBL" alignment="2" min="-2" max="-2" attributes="0"/>
+                          <Component id="searchDisplayLBL" alignment="2" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                   </Group>
@@ -178,13 +185,15 @@
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="62" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+                      <Component id="bestScoreDisplayLBL" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                       <Component id="searchTF" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="searchBTN" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="65" max="-2" attributes="0"/>
-                      <Component id="deleteBTN" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="searchDisplayLBL" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace pref="71" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -198,18 +207,22 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchBTNActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="deleteBTN">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="Delete Quiz Attempt"/>
-              </Properties>
-            </Component>
             <Component class="javax.swing.JTextField" name="searchTF">
               <Properties>
-                <Property name="text" type="java.lang.String" value="search"/>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="80" green="80" id="gray" palette="1" red="80" type="palette"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Enter search number"/>
               </Properties>
               <Events>
+                <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="searchTFFocusGained"/>
+                <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="searchTFFocusLost"/>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchTFActionPerformed"/>
               </Events>
+            </Component>
+            <Component class="javax.swing.JLabel" name="bestScoreDisplayLBL">
+            </Component>
+            <Component class="javax.swing.JLabel" name="searchDisplayLBL">
             </Component>
           </SubComponents>
         </Container>

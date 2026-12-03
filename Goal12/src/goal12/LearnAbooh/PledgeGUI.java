@@ -1,39 +1,66 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
+import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.awt.Font;
+import java.util.ArrayList;
+import java.util.Date;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
 /**
  *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
+ * @author Obaapanin Abooh Agyekum
  */
 public class PledgeGUI extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PledgeGUI.class.getName());
 
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PledgeGUI.class.getName());
+    // JDateChooserhttps://www.youtube.com/watch?v=LxV4h4if9Cc
     /**
      * Creates new form PledgeGUI
      */
+    private Player currentPlayer;
+    private FileManager fm;
+
     public PledgeGUI() {
         initComponents();
         setSize(900, 700);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        
+
         JTableHeader pledgeHeader = pledgeTBL.getTableHeader();
         pledgeHeader.setFont(pledgeHeader.getFont().deriveFont(Font.BOLD, 20f));
-        pledgeHeader.setBackground(new Color(0,102,204));
+        pledgeHeader.setBackground(new Color(0, 102, 204));
         pledgeHeader.setForeground(Color.white);
 
         DefaultTableCellRenderer pledgeHeaderTableCellRenderer = (DefaultTableCellRenderer) pledgeHeader.getDefaultRenderer();
         pledgeHeaderTableCellRenderer.setHorizontalAlignment(JLabel.CENTER);
+
+        targetDateLBL.setVisible(true);
+        targetDateDC.setVisible(true);
+        frequencyLBL.setVisible(false);
+        frequencyCB.setVisible(false);
+
+    }
+
+    public PledgeGUI(Player currentPlayer) {
+        this(); //Calling Constructor from other Constructor https://www.w3schools.com/java/java_this.asp
+        this.currentPlayer = currentPlayer;
+        learnNavbar.setPlayer(currentPlayer);
+
+        String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
+        String[] filenames = currentPlayer.getFileNames();
+
+        fm = new FileManager(questionFile, filenames[0], filenames[1]);
+
+        refreshTable();
     }
 
     /**
@@ -46,7 +73,7 @@ public class PledgeGUI extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        pledgeTypeBG = new javax.swing.ButtonGroup();
+        typeBG = new javax.swing.ButtonGroup();
         navbar1 = new goal12.Navbar();
         titlePNL = new javax.swing.JPanel();
         titleLBL = new javax.swing.JLabel();
@@ -56,7 +83,7 @@ public class PledgeGUI extends javax.swing.JFrame {
         pledgeTBL = new javax.swing.JTable();
         controlsPNL = new javax.swing.JPanel();
         ongoingPlgRB = new javax.swing.JRadioButton();
-        pledgeCrteBTN = new javax.swing.JButton();
+        createBTN = new javax.swing.JButton();
         searchPlgTF = new javax.swing.JTextField();
         editPlgBTN = new javax.swing.JButton();
         deletePlgBTN = new javax.swing.JButton();
@@ -64,6 +91,13 @@ public class PledgeGUI extends javax.swing.JFrame {
         searchBTN = new javax.swing.JButton();
         newPledgeTF = new javax.swing.JTextField();
         oneTimePlgRB = new javax.swing.JRadioButton();
+        categoryCB = new javax.swing.JComboBox<>();
+        categoryLBL = new javax.swing.JLabel();
+        targetDateLBL = new javax.swing.JLabel();
+        targetDateDC = new com.toedter.calendar.JDateChooser();
+        frequencyCB = new javax.swing.JComboBox<>();
+        frequencyLBL = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -80,7 +114,7 @@ public class PledgeGUI extends javax.swing.JFrame {
             .addGroup(titlePNLLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(titleLBL)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 302, Short.MAX_VALUE)
                 .addComponent(learnNavbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -104,15 +138,21 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         pledgeTBL.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+
             },
             new String [] {
-                "Pledge", "Type", "Progress"
+                "Pledge", "Category", "Type", "Progress"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        pledgeTBL.setToolTipText("");
         pledgeTBL.setMinimumSize(new java.awt.Dimension(600, 500));
         pledgeTblSP.setViewportView(pledgeTBL);
 
@@ -128,29 +168,64 @@ public class PledgeGUI extends javax.swing.JFrame {
         controlsPNL.setBackground(new java.awt.Color(255, 51, 51));
         controlsPNL.setOpaque(false);
 
-        pledgeTypeBG.add(ongoingPlgRB);
+        typeBG.add(ongoingPlgRB);
         ongoingPlgRB.setText("Ongoing Pledge");
+        ongoingPlgRB.addActionListener(this::ongoingPlgRBActionPerformed);
 
-        pledgeCrteBTN.setText("Create Pledge");
-        pledgeCrteBTN.addActionListener(this::pledgeCrteBTNActionPerformed);
+        createBTN.setText("Create Pledge");
+        createBTN.addActionListener(this::createBTNActionPerformed);
 
+        searchPlgTF.setForeground(java.awt.Color.gray);
         searchPlgTF.setText("Enter pledge to search");
+        searchPlgTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                searchPlgTFFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                searchPlgTFFocusLost(evt);
+            }
+        });
         searchPlgTF.addActionListener(this::searchPlgTFActionPerformed);
 
         editPlgBTN.setText("Edit Pledge");
         editPlgBTN.addActionListener(this::editPlgBTNActionPerformed);
 
         deletePlgBTN.setText("Delete Pledge");
+        deletePlgBTN.addActionListener(this::deletePlgBTNActionPerformed);
 
         updateBTN.setText("Update Progress");
+        updateBTN.addActionListener(this::updateBTNActionPerformed);
 
         searchBTN.setText("Search Pledge");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
 
+        newPledgeTF.setForeground(java.awt.Color.gray);
         newPledgeTF.setText("New Pledge");
+        newPledgeTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                newPledgeTFFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                newPledgeTFFocusLost(evt);
+            }
+        });
         newPledgeTF.addActionListener(this::newPledgeTFActionPerformed);
 
-        pledgeTypeBG.add(oneTimePlgRB);
+        typeBG.add(oneTimePlgRB);
+        oneTimePlgRB.setSelected(true);
         oneTimePlgRB.setText("One Time Pledge");
+        oneTimePlgRB.addActionListener(this::oneTimePlgRBActionPerformed);
+
+        categoryCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Waste", "Food", "Energy", "Transport", "Shopping" }));
+        categoryCB.addActionListener(this::categoryCBActionPerformed);
+
+        categoryLBL.setText("Category");
+
+        targetDateLBL.setText("Target Date");
+
+        frequencyCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Daily", "Weekly", "Monthly" }));
+
+        frequencyLBL.setText("Frequency");
 
         javax.swing.GroupLayout controlsPNLLayout = new javax.swing.GroupLayout(controlsPNL);
         controlsPNL.setLayout(controlsPNLLayout);
@@ -158,36 +233,69 @@ public class PledgeGUI extends javax.swing.JFrame {
             controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(controlsPNLLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(pledgeCrteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(editPlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(deletePlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(updateBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(controlsPNLLayout.createSequentialGroup()
-                            .addGap(6, 6, 6)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                        .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(ongoingPlgRB)
-                                .addComponent(oneTimePlgRB)))
-                        .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(17, Short.MAX_VALUE))
+                                .addComponent(createBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(editPlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(deletePlgBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(updateBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(controlsPNLLayout.createSequentialGroup()
+                                    .addGap(6, 6, 6)
+                                    .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(ongoingPlgRB)
+                                        .addComponent(oneTimePlgRB)))
+                                .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                        .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(controlsPNLLayout.createSequentialGroup()
+                                .addComponent(targetDateLBL)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(targetDateDC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(controlsPNLLayout.createSequentialGroup()
+                                .addGap(15, 15, 15)
+                                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                                        .addComponent(categoryLBL)
+                                        .addGap(24, 24, 24)
+                                        .addComponent(categoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE))
+                                    .addGroup(controlsPNLLayout.createSequentialGroup()
+                                        .addComponent(frequencyLBL)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(frequencyCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
-        controlsPNLLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {deletePlgBTN, editPlgBTN, newPledgeTF, pledgeCrteBTN, searchBTN, searchPlgTF, updateBTN});
+        controlsPNLLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {createBTN, deletePlgBTN, editPlgBTN, newPledgeTF, searchBTN, searchPlgTF, updateBTN});
 
         controlsPNLLayout.setVerticalGroup(
             controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(controlsPNLLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
+                .addContainerGap()
                 .addComponent(newPledgeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(oneTimePlgRB)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ongoingPlgRB)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pledgeCrteBTN)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(categoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(categoryLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(targetDateDC, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(targetDateLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(controlsPNLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(frequencyCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(frequencyLBL))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(createBTN)
                 .addGap(18, 18, 18)
                 .addComponent(searchPlgTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -203,43 +311,313 @@ public class PledgeGUI extends javax.swing.JFrame {
 
         jPanel1.add(controlsPNL, new java.awt.GridBagConstraints());
 
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 204));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("OBAAPANIN AKOSUA ABOOH AGYEKUM");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(navbar1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(titlePNL, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 900, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(navbar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addGap(10, 10, 10)
                 .addComponent(titlePNL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(412, 412, 412))
+                .addGap(385, 385, 385))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void pledgeCrteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pledgeCrteBTNActionPerformed
+    private void createBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBTNActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_pledgeCrteBTNActionPerformed
+        if (newPledgeTF.getText().trim().equals("") || newPledgeTF.getText().trim().equals("New Pledge")) {//incase nothing is typed in or just a " " space is left
+            JOptionPane.showMessageDialog(null, "Please enter a pledge before submitting");
+        } else {
+            String newPledgeDesc = newPledgeTF.getText().trim();
+            String newPledgeCategory = (String) categoryCB.getSelectedItem();
+
+            Pledge newPledge;
+            if (oneTimePlgRB.isSelected()) {
+                Date targetDate;
+                if (targetDateDC.getDate() != null) {
+                    targetDate = targetDateDC.getDate();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Please select a date before submitting");
+                    return;
+                }
+                newPledge = new OneTimePledge(newPledgeDesc, newPledgeCategory, targetDate);
+            } else if (ongoingPlgRB.isSelected()) {
+                String newPledgeFrequency = (String) frequencyCB.getSelectedItem();
+                newPledge = new OngoingPledge(newPledgeDesc, newPledgeCategory, newPledgeFrequency);
+            } else {
+                JOptionPane.showMessageDialog(null, "Error: Please return to pledge GUI");//this cant happen but making sure it doesnt crash
+                return;
+            }
+            currentPlayer.addPledge(newPledge);
+            refreshTable();
+            fm.savePledges(currentPlayer);
+
+            newPledgeTF.setText("New Pledge");//resetting to default fieldtxt for next pledge entry
+            newPledgeTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_createBTNActionPerformed
 
     private void editPlgBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editPlgBTNActionPerformed
         // TODO add your handling code here:
+        //https://www.tutorialspoint.com/swingexamples/show_confirm_dialog_with_custom.htm
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            Pledge selectedPledge = currentPlayer.getPledgeList().get(selectedRow);
+            boolean pledgeTypeOneTime = selectedPledge instanceof OneTimePledge; //true for onetime false for ongoing
+            String[] options = {
+                "Description",
+                "Category",
+                (pledgeTypeOneTime) ? "Target Date" : "Frequency", // depending on pledge type
+                "Cancel"
+            };
+
+            int choice = JOptionPane.showOptionDialog(
+                    null,
+                    "What would you like to change?",
+                    "Edit Pledge",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[3]
+            );
+
+            switch (choice) {
+                case 0:
+                    // Changing description
+                    String newDesc = JOptionPane.showInputDialog(null, "Edit your pledge description: ", selectedPledge.getDescription());
+                    if (newDesc != null && !newDesc.trim().isEmpty()) {
+                        selectedPledge.setDescription(newDesc.trim());
+                    }
+                    break;
+                case 1:
+                    // Changing category
+                    String[] categories = {"Waste", "Food", "Energy", "Transport", "Shopping"};
+                    String newCategory = (String) JOptionPane.showInputDialog(
+                            null,
+                            "Select new category",
+                            "Edit Category",
+                            JOptionPane.QUESTION_MESSAGE,
+                            null,
+                            categories,
+                            selectedPledge.getCategory()
+                    );
+                    if (newCategory != null) {
+                        selectedPledge.setCategory(newCategory);
+                    }
+                    break;
+                case 2: // Changing "Target Date" or "Frequency" depending on pledge type
+                    if (pledgeTypeOneTime) {
+                        // Changing Target Date
+                        JDateChooser dateChooser = new JDateChooser();
+
+                        if (((OneTimePledge) selectedPledge).getTargetDate() != null) {
+                            dateChooser.setDate(((OneTimePledge) selectedPledge).getTargetDate());
+                        }
+                        Object[] params = {"Please choose your new target date\n", dateChooser};
+                        int newDate = JOptionPane.showConfirmDialog(
+                                null,
+                                params, // https://stackoverflow.com/questions/35347519/display-jdatechooser-in-joptionpane
+                                "Edit Target Date",
+                                JOptionPane.OK_CANCEL_OPTION
+                        );
+
+                        if (newDate == JOptionPane.OK_OPTION && dateChooser.getDate() != null) {
+                            ((OneTimePledge) selectedPledge).setTargetDate(dateChooser.getDate());
+                        }
+                    } else {
+                        // Changing Frequency
+                        String[] frequencies = {"Daily", "Weekly", "Monthly"};
+                        String newFrequency = (String) JOptionPane.showInputDialog(
+                                null,
+                                "Select new Frequency",
+                                "Edit Frequency",
+                                JOptionPane.QUESTION_MESSAGE,
+                                null,
+                                frequencies,
+                                ((OngoingPledge) selectedPledge).getFrequency()//casting to ongoing pledge object
+                        );
+                        if (newFrequency != null && !newFrequency.equals(((OngoingPledge) selectedPledge).getFrequency())) {
+
+                            int result = JOptionPane.showConfirmDialog(
+                                    null,
+                                    "Would you like your length kept to reset to 0? ",
+                                    "Edit Frequency",
+                                    JOptionPane.YES_NO_OPTION
+                            );
+                            if (result == JOptionPane.YES_OPTION) {
+                                ((OngoingPledge) selectedPledge).resetLengthKept();
+                            }
+                            ((OngoingPledge) selectedPledge).setFrequency(newFrequency);
+
+                        }
+                    }
+                    break;
+                case 3:
+                    //cancel
+                    return;
+
+            }
+            refreshTable();
+            fm.savePledges(currentPlayer);
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to edit");
+        }
     }//GEN-LAST:event_editPlgBTNActionPerformed
 
     private void searchPlgTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchPlgTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchPlgTFActionPerformed
 
+    private void refreshTable() {
+        TableHelper.fillTable(pledgeTBL, new ArrayList<Utilities>(currentPlayer.getPledgeList()));
+    }
+
     private void newPledgeTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newPledgeTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_newPledgeTFActionPerformed
+
+    private void categoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_categoryCBActionPerformed
+
+    private void newPledgeTFFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_newPledgeTFFocusGained
+        // TODO add your handling code here:
+        //based on https://stackoverflow.com/questions/16947532/focus-gained-and-focus-lost-java
+        // clearing out txt when user clicks on box to avoid user having to backspace
+        if ("New Pledge".equalsIgnoreCase(newPledgeTF.getText())) {//ignoring case just in case but should work with standard .equals as default txt is exact
+            newPledgeTF.setText("");
+            newPledgeTF.setForeground(Color.black);//changing the colour so user text looks normal not greyed
+        }
+    }//GEN-LAST:event_newPledgeTFFocusGained
+
+    private void newPledgeTFFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_newPledgeTFFocusLost
+        // TODO add your handling code here:
+        if (newPledgeTF.getText().trim().isEmpty()) { //refilling the default text in case user didnt type anything
+            newPledgeTF.setText("New Pledge");
+            newPledgeTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_newPledgeTFFocusLost
+
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+        if (searchPlgTF.getText().trim().equals("") || searchPlgTF.getText().trim().equals("Enter pledge to search")) {//incase nothing is typed in or just a " " space is left
+            JOptionPane.showMessageDialog(null, "Please enter a pledge to search");
+        } else {
+            String searchKeyword = searchPlgTF.getText().trim();
+            int foundIndex = currentPlayer.findPledge(searchKeyword);
+            if (foundIndex >= 0) {
+                pledgeTBL.setRowSelectionInterval(foundIndex, foundIndex);
+                pledgeTBL.scrollRectToVisible(pledgeTBL.getCellRect(foundIndex, 0, true));
+                return;
+            }//better to check in advance before switch for the rest
+            switch (foundIndex) {
+                case -1:
+                    JOptionPane.showMessageDialog(null, "Please enter a pledge to search"); //should never happen due to first check
+                    break;
+                case -2:
+                    JOptionPane.showMessageDialog(null, "There are currently no pledges.\nPlease make a pledge.\nHelp save our Planet!!");
+                    break;
+                case -3:
+                    JOptionPane.showMessageDialog(null, "Pledge not found.");
+                    break;
+                //no default as no other cases possible
+            }
+        }
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void searchPlgTFFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchPlgTFFocusGained
+        // TODO add your handling code here:
+        if ("Enter pledge to search".equalsIgnoreCase(searchPlgTF.getText())) {//ignoring case just in case but should work with standard .equals as default txt is exact
+            searchPlgTF.setText("");
+            searchPlgTF.setForeground(Color.black);//changing the colour so user text looks normal not greyed
+        }
+    }//GEN-LAST:event_searchPlgTFFocusGained
+
+    private void searchPlgTFFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_searchPlgTFFocusLost
+        // TODO add your handling code here:
+        if (searchPlgTF.getText().trim().isEmpty()) { //refilling the default text in case user didnt type anything
+            searchPlgTF.setText("Enter pledge to search");
+            searchPlgTF.setForeground(Color.gray);//changing colour back so default txt is greyed
+        }
+    }//GEN-LAST:event_searchPlgTFFocusLost
+
+    private void deletePlgBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletePlgBTNActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            String deletedPledge = currentPlayer.getPledgeList().get(selectedRow).getDescription();//retrieving the desctription of the pledge being deleted
+            //confirming deletion //https://www.tutorialspoint.com/swingexamples/show_confirm_dialog_with_yesno.htm
+            int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete the pledge: " + deletedPledge, "Delete Pledge", JOptionPane.YES_NO_OPTION);
+
+            if (result == JOptionPane.YES_OPTION) {
+                currentPlayer.removePledge(selectedRow);
+                refreshTable();
+                fm.savePledges(currentPlayer);
+                JOptionPane.showMessageDialog(null, "The Pledge: " + deletedPledge + "\nHas been deleted succesfully.");
+
+            } else if (result == JOptionPane.NO_OPTION) {
+                return;
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to delete");
+        }
+
+    }//GEN-LAST:event_deletePlgBTNActionPerformed
+
+    private void updateBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBTNActionPerformed
+        // TODO add your handling code here:
+        // following the same pattern as deletePlgBTN
+        int selectedRow = pledgeTBL.getSelectedRow();
+        if (selectedRow >= 0) {
+            Pledge selectedPledge = currentPlayer.getPledgeList().get(selectedRow);//retrieving the pledge being updated
+            selectedPledge.updateProgress();
+            refreshTable();
+            fm.savePledges(currentPlayer);
+            JOptionPane.showMessageDialog(null, "The Progress of Pledge: " + selectedPledge.getDescription() + "\nHas been updated successfully.");
+        } else {
+            JOptionPane.showMessageDialog(null, "Please select a pledge to update");
+        }
+    }//GEN-LAST:event_updateBTNActionPerformed
+
+    private void oneTimePlgRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_oneTimePlgRBActionPerformed
+        // TODO add your handling code here:
+        targetDateLBL.setVisible(true);
+        targetDateDC.setVisible(true);
+        frequencyLBL.setVisible(false);
+        frequencyCB.setVisible(false);
+    }//GEN-LAST:event_oneTimePlgRBActionPerformed
+
+    private void ongoingPlgRBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ongoingPlgRBActionPerformed
+        // TODO add your handling code here:
+        targetDateLBL.setVisible(false);
+        targetDateDC.setVisible(false);
+        frequencyLBL.setVisible(true);
+        frequencyCB.setVisible(true);
+    }//GEN-LAST:event_ongoingPlgRBActionPerformed
 
     /**
      * @param args the command line arguments
@@ -267,41 +645,30 @@ public class PledgeGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel contentPNL;
-    private javax.swing.JPanel contentPNL1;
+    private javax.swing.JComboBox<String> categoryCB;
+    private javax.swing.JLabel categoryLBL;
     private javax.swing.JPanel controlsPNL;
+    private javax.swing.JButton createBTN;
     private javax.swing.JButton deletePlgBTN;
     private javax.swing.JButton editPlgBTN;
+    private javax.swing.JComboBox<String> frequencyCB;
+    private javax.swing.JLabel frequencyLBL;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private goal12.LearnAbooh.learnNavbar learnNavbar;
     private goal12.Navbar navbar1;
     private javax.swing.JTextField newPledgeTF;
-    private javax.swing.JButton nextBTN;
-    private javax.swing.JButton nextBTN1;
     private javax.swing.JRadioButton oneTimePlgRB;
     private javax.swing.JRadioButton ongoingPlgRB;
-    private javax.swing.JRadioButton option1RB;
-    private javax.swing.JRadioButton option1RB1;
-    private javax.swing.JRadioButton option2RB;
-    private javax.swing.JRadioButton option2RB1;
-    private javax.swing.JRadioButton option3RB;
-    private javax.swing.JRadioButton option3RB1;
-    private javax.swing.JRadioButton option4RB;
-    private javax.swing.JRadioButton option4RB1;
-    private javax.swing.JButton pledgeCrteBTN;
     private javax.swing.JTable pledgeTBL;
     private javax.swing.JScrollPane pledgeTblSP;
-    private javax.swing.ButtonGroup pledgeTypeBG;
-    private javax.swing.JLabel questionLBL;
-    private javax.swing.JLabel questionLBL1;
-    private javax.swing.JProgressBar quizPB;
-    private javax.swing.JProgressBar quizPB1;
-    private javax.swing.JPanel quizPNL;
-    private javax.swing.JPanel quizPNL1;
     private javax.swing.JButton searchBTN;
     private javax.swing.JTextField searchPlgTF;
+    private com.toedter.calendar.JDateChooser targetDateDC;
+    private javax.swing.JLabel targetDateLBL;
     private javax.swing.JLabel titleLBL;
     private javax.swing.JPanel titlePNL;
+    private javax.swing.ButtonGroup typeBG;
     private javax.swing.JButton updateBTN;
     // End of variables declaration//GEN-END:variables
 }

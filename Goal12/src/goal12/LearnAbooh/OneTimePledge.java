@@ -1,0 +1,55 @@
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
+ */
+
+package goal12.LearnAbooh;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+public class OneTimePledge extends Pledge {
+
+    private boolean completed;
+    private Date targetDate;
+    private static final long serialVersionUID = 1L;
+
+    public OneTimePledge(String description, String category, Date targetDate) {
+        super(description, category);
+        completed = false;
+        this.targetDate = targetDate;
+    }
+
+    public void markComplete() {
+        completed = true;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public Date getTargetDate() {
+        return targetDate;
+    }
+
+    public void setTargetDate(Date targetDate) {
+        this.targetDate = targetDate;
+    }
+
+    @Override
+    public String getDetails() {
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        return "Target Date: " + dateFormat.format(targetDate) + " - " + ((completed) ? "Done" : "Not Done"); //shorthand if else https://www.w3schools.com/java/java_conditions_shorthand.asp
+    }
+
+    @Override
+    public void updateProgress() {
+        markComplete();
+    }
+
+    @Override
+    public String getType() {
+        return "One-time Pledge";
+    }
+
+}

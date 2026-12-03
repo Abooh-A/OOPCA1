@@ -1,23 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12.LearnAbooh;
 
 import java.awt.Window;
 import javax.swing.SwingUtilities;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
- */
 public class learnNavbar extends javax.swing.JPanel {
 
     /**
      * Creates new form learnNavbar
      */
+    private Player currentPlayer;
     public learnNavbar() {
         initComponents();
+    }
+    public void setPlayer(Player currentPlayer) {
+        this.currentPlayer = currentPlayer;
     }
 
     /**
@@ -51,7 +52,7 @@ public class learnNavbar extends javax.swing.JPanel {
 
     private void quizBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizBTNActionPerformed
         // TODO add your handling code here:
-        QuizGUI myQuiz = new QuizGUI();
+        QuizGUI myQuiz = new QuizGUI(currentPlayer);
         myQuiz.setVisible(true);
         
         Window currentFrame = SwingUtilities.getWindowAncestor(this);
@@ -61,7 +62,7 @@ public class learnNavbar extends javax.swing.JPanel {
 
     private void lMenuBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lMenuBTNActionPerformed
         // TODO add your handling code here:
-        LearnMenuGUI myLMenu = new LearnMenuGUI();
+        LearnMenuGUI myLMenu = new LearnMenuGUI(currentPlayer);
         myLMenu.setVisible(true);
         
         Window currentFrame = SwingUtilities.getWindowAncestor(this);
@@ -71,7 +72,7 @@ public class learnNavbar extends javax.swing.JPanel {
     private void pledgeBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pledgeBTNActionPerformed
         // TODO add your handling code here:
         // TODO add your handling code here:
-        PledgeGUI myPledge = new PledgeGUI();
+        PledgeGUI myPledge = new PledgeGUI(currentPlayer);
         myPledge.setVisible(true);
         
         Window currentFrame = SwingUtilities.getWindowAncestor(this);
