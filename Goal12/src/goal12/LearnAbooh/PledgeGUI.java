@@ -56,7 +56,7 @@ public class PledgeGUI extends javax.swing.JFrame {
         learnNavbar.setPlayer(currentPlayer);
 
         String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
-        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+        String[] filenames = currentPlayer.getFileNames();
 
         fm = new FileManager(questionFile, filenames[0], filenames[1]);
 
