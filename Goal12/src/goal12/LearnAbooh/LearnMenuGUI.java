@@ -26,7 +26,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
 
         if (savedPlayer != null) {
             currentPlayer = savedPlayer;
-            welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
+            welcomeMsgLBL.setText("Welcome, " + currentPlayer.getName());
             
             quizBTN.setEnabled(true);
             pledgeBTN.setEnabled(true);
@@ -37,7 +37,7 @@ public class LearnMenuGUI extends javax.swing.JFrame {
     public LearnMenuGUI(Player currentPlayer) {
         this();
         this.currentPlayer = currentPlayer;
-        welcomeMsgLBL.setText("Welcome, " + currentPlayer.getPlayerDetails().getName());
+        welcomeMsgLBL.setText("Welcome, " + currentPlayer.getName());
 
     }
 
@@ -213,12 +213,11 @@ public class LearnMenuGUI extends javax.swing.JFrame {
         }
         username = username.substring(0, 1).toUpperCase() + username.substring(1).toLowerCase(); //https://www.baeldung.com/java-string-uppercase-first-letter
 
-        Details details = new Details(username);
-        currentPlayer = new Player(details);
+        currentPlayer = new Player(username);
         savedPlayer = currentPlayer;
 
         String questionFile = "src/goal12/LearnAbooh/SDG_12_Quiz_Questions.txt";
-        String[] filenames = currentPlayer.getPlayerDetails().getFileNames();
+        String[] filenames = currentPlayer.getFileNames();
 
         fm = new FileManager(questionFile, filenames[0], filenames[1]);
 

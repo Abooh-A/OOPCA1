@@ -30,5 +30,7 @@ public abstract class Question {
     public abstract String[] getOptions();
 
     public abstract boolean checkAnswer(int selectedAnswer);
+    
+    public abstract int getCorrectIndex(); 
 
 }

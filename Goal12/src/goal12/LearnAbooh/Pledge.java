@@ -6,7 +6,7 @@ package goal12.LearnAbooh;
 
 import java.io.Serializable;
 
-public abstract class Pledge implements Displayable, Serializable, Searchable {
+public abstract class Pledge implements Utilities, Serializable {
 
     protected String description, category;
     private static final long serialVersionUID = 1L; //to prevent Serializable error when classes change

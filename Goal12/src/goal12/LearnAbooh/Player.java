@@ -8,20 +8,34 @@ import java.util.ArrayList;
 
 public class Player {
 
-    private Details playerDetails;
+    private String name, userId;
+    private static int playerCounter = 1;
     private ArrayList<Score> scoreList;
     private int attemptCount;
     private ArrayList<Pledge> pledgeList;
 
-    public Player(Details playerDetails) {
-        this.playerDetails = playerDetails;
+    public Player(String name) {
+        this.name = name;
         attemptCount = 0;
         scoreList = new ArrayList<Score>();
         pledgeList = new ArrayList<Pledge>();
+        userId = "P-" + playerCounter + name.charAt(0);
+        playerCounter += 1;
     }
 
-    public Details getPlayerDetails() {
-        return playerDetails;
+    public String getName() {
+        return name;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public String[] getFileNames() {
+        String pledgeFile = name.toUpperCase() + "_pledges.dat";
+        String scoreFile = name.toUpperCase() + "_scores.dat";
+        String[] output = {pledgeFile, scoreFile};
+        return output;
     }
 
     //Score relevant methods

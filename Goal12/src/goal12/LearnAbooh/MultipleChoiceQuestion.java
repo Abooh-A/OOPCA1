@@ -25,5 +25,10 @@ public class MultipleChoiceQuestion extends Question {
     public boolean checkAnswer(int selectedAnswer) {
         return correctIndex == selectedAnswer;
     }
+    
+    @Override
+    public int getCorrectIndex(){
+        return correctIndex;
+    }
 
 }

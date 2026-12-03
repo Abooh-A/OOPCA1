@@ -4,8 +4,12 @@
  */
 package goal12.LearnAbooh;
 
-public interface Searchable {
+public interface Utilities {
 
+    public String getDetails();
+
+    public Object[] toTableRow();
+    
     public boolean matches(String keyword);
 
 }

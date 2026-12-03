@@ -27,4 +27,9 @@ public class TrueFalseQuestion extends Question {
             return false == correctAnswer; //checking if the correct answere is false
         }
     }
+    
+    @Override
+    public int getCorrectIndex(){
+        return (correctAnswer) ? 0 : 1;
+    }
 }
