@@ -6,7 +6,7 @@ package goal12.LearnAbooh;
 
 import java.io.Serializable;
 
-public class Score implements Displayable, Serializable, Searchable {
+public class Score implements Utilities, Serializable {
 
     private int points, totalPoints, attemptNo;
     private static final long serialVersionUID = 1L;

@@ -492,7 +492,7 @@ public class PledgeGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_searchPlgTFActionPerformed
 
     private void refreshTable() {
-        TableHelper.fillTable(pledgeTBL, new ArrayList<Displayable>(currentPlayer.getPledgeList()));
+        TableHelper.fillTable(pledgeTBL, new ArrayList<Utilities>(currentPlayer.getPledgeList()));
     }
 
     private void newPledgeTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_newPledgeTFActionPerformed

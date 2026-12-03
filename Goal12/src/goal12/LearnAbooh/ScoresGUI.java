@@ -251,7 +251,7 @@ public class ScoresGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_searchTFFocusLost
     private void refreshTable() {
-        TableHelper.fillTable(scoresTBL, new ArrayList<Displayable>(currentPlayer.getScoreList()));
+        TableHelper.fillTable(scoresTBL, new ArrayList<Utilities>(currentPlayer.getScoreList()));
         updateBestScoreDisplay();
     }
 
