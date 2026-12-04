@@ -1,6 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
 package goal12;
 import goal12.ActJulieta.ActMenuGUI;
@@ -9,10 +9,6 @@ import goal12.TrackEesha.TrackMenuGUI;
 import java.awt.Window;
 import javax.swing.SwingUtilities;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
- */
 public class Navbar extends javax.swing.JPanel {
 
     /**

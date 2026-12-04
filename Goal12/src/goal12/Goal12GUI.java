@@ -1,7 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+/**
+ *
+ * @author Obaapanin Abooh Agyekum
  */
+
 package goal12;
 
 import goal12.ActJulieta.ActMenuGUI;
@@ -10,10 +11,6 @@ import goal12.TrackEesha.TrackMenuGUI;
 import java.awt.Window;
 import javax.swing.SwingUtilities;
 
-/**
- *
- * @author Obaapanin Abooh Agyekum <your.name at your.org>
- */
 public class Goal12GUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Goal12GUI.class.getName());

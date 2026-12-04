@@ -1,13 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
-package goal12;
-
 /**
  *
- * @author macbook
+ * @author Julieta Marina Sorrentino
  */
+
+package goal12;
+
 public class Goal12App {
 
     /**
